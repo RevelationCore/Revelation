@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(node -e \":*)"
+      "Bash(node -e \":*)",
+      "Bash(python transform_blog.py)",
+      "Bash(python -c \":*)"
     ]
   }
 }

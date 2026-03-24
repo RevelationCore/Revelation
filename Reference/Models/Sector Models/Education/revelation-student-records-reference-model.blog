@@ -1,0 +1,2012 @@
+<main>
+  <section class="blog-article">
+    <h1>A Higher Education Enterprise Reference Model for Student Records</h1>
+    <p>This article presents an updated version of our Student Records Enterprise Reference Model, building on our
+      earlier blog, <a href='https://revelationcore.com/blogs/a-student-records-enterprise-reference-model.html'>A
+        Higher Education Enterprise Reference Model for Student Records</a>.</p>
+    <p>The updated model is intended as a working reference for architects and analysts operating around the Student
+      Information System (SIS). It extends the original scope beyond core SIS integrations to provide a fuller UK higher
+      education view spanning operational systems, statutory bodies, student support processes, examination operations,
+      and academic governance.</p>
+    <p>You can explore the interactive model here: <a
+        href='https://www.revelationcore.com/beta/index.html?model=/beta/reference/models/revelation-student-records-reference-model.json'><strong>View
+          the model in the Revelation EA tool</strong></a>.</p><img class='hero-image'
+      src='https://revelationcore.com/assets/svg/he-enterprise-reference-model-for-student-records.svg'
+      alt='Higher Education Student Records Enterprise Reference Model'>
+  </section>
+  <section class="blog-article">
+    <h2>What’s Changed in This Version</h2>
+    <p>The original accelerator described <strong>24 systems</strong> and <strong>26 core SIS flows</strong>. The
+      current reference model expands that scope to <strong>33 systems and actors</strong> and <strong>69
+        flows</strong>, turning the original integration-focused view into a broader enterprise reference for UK higher
+      education architecture.</p>
+    <ul>
+      <li><strong>Broader scope:</strong> the model now extends beyond core SIS integrations into analytics, research,
+        digital services, statutory reporting, student support, examinations, and academic governance.</li>
+      <li><strong>New systems and actors:</strong> additions include Student Wellbeing &amp; Disability, Exam
+        Scheduling, Academic Integrity, Exam Board, External Examiner, and UK sector bodies such as UCAS, HESA, the
+        Student Loans Company, and UK Visas &amp; Immigration.</li>
+      <li><strong>Expanded flow coverage:</strong> the original model ended at F026. The updated model adds flows for
+        analytics and warehousing, student evaluation, HR and payroll, research administration, content and service
+        management, statutory returns, wellbeing and adjustments, examinations, board ratification, external examining,
+        and academic misconduct.</li>
+      <li><strong>Clearer system-of-record boundaries:</strong> Student Records is now described explicitly as the
+        authoritative student record and outcome system, while source systems such as Finance, Wellbeing, Research
+        Proposals, and Academic Integrity retain ownership of their own business processes.</li>
+      <li><strong>UK-specific architecture:</strong> statutory and regulatory obligations are now modelled directly,
+        rather than assumed, including HESA returns, SLC confirmations, UKVI sponsor-compliance data, and UCAS
+        admissions exchange.</li>
+      <li><strong>Academic governance made explicit:</strong> the model now distinguishes between systems that process
+        and present data and actors that make formal academic decisions, supported by Exam Board and External Examiner
+        flows.</li>
+      <li><strong>Clearer student context treatment:</strong> reasonable adjustments and exceptional circumstances are modelled as distinct flows, with Student Records as the controlled distribution point for approved outcomes.</li>
+    </ul>
+  </section>
+  <section class="blog-article">
+    <h2>Model Overview</h2>
+    <p>Student Records sits at the centre of the model as the institutional system of record for the student academic
+      lifecycle. Around it are domain systems that originate or consume data: teaching and learning platforms,
+      operational services, analytics tooling, research systems, digital workplace services, and external statutory
+      bodies.</p>
+    <p>The updated model distinguishes three architectural roles:</p>
+    <ul>
+      <li><strong>Source and operational systems</strong>, such as the VLE, Timetabling, Finance, Attendance Monitoring,
+        Wellbeing, and Exam Scheduling.</li>
+      <li><strong>Core record systems</strong>, with Student Records consolidating the student’s authoritative
+        institutional record and ratified academic outcomes.</li>
+      <li><strong>Governance actors</strong>, such as the Exam Board and External Examiner, who review and ratify
+        outcomes rather than own operational processing.</li>
+    </ul>
+    <div class='callout callout-uk'>
+      <p><strong>UK architecture note:</strong> the model now embeds sector-specific obligations directly in the
+        reference architecture. That includes UCAS admissions exchange, HESA data returns and identifiers, Student Loans
+        Company confirmations, and UKVI sponsor-compliance flows. These are not optional embellishments in a UK context;
+        they are core integration considerations for an SIS landscape.</p>
+    </div>
+    <p>For architects, the main value of the model is not simply the application inventory. It is the assignment of
+      responsibility: which system originates data, which system owns the lasting institutional record, and which actors
+      apply judgement or assurance before outcomes are confirmed.</p>
+  </section>
+  <section class="blog-article">
+    <h2>Model Principles</h2>
+    <p>This model has been developed around a set of governing principles that reflect common practice in UK higher education. Understanding these principles helps architects apply the model appropriately and identify where local deviation may be justified.</p>
+    <h3>Student Records as system of record</h3>
+    <p>The SIS is the institutional system of record for the student academic lifecycle. It holds the authoritative data about who is enrolled, what they are studying, how they are progressing, and what outcomes have been confirmed. All other systems that generate or affect student data are expected to pass the relevant outcome to Student Records.</p>
+    <h3>Process ownership versus outcome ownership</h3>
+    <p>Other systems manage their domain processes and pass the confirmed outcome to Student Records. Finance manages billing; the fee liability and hold status sit in the SIS. Wellbeing manages adjustment cases; the approved outcome sits in the SIS. The Exam Board ratifies results; the ratified decision is written to and locked in the SIS. This principle prevents data fragmentation and ensures a single, auditable record for each student.</p>
+    <h3>SIS as distribution hub</h3>
+    <p>Because the SIS holds the authoritative record, it is also responsible for distributing confirmed outcomes to downstream operational systems. Attendance Monitoring receives approved adjustment thresholds from SIS rather than directly from Wellbeing. The VLE receives adjustment delivery requirements from SIS. This pattern reduces integration complexity and prevents divergent states across systems.</p>
+    <h3>Governance actors are not systems of record</h3>
+    <p>The Exam Board and External Examiner are modelled as actors rather than systems. They receive data, apply judgement, and return decisions — but they do not own records. This distinction preserves the integrity of the student record and reflects the governance reality that formal academic decisions are made by people, not systems.</p>
+    <h3>UK regulatory compliance as a first-class concern</h3>
+    <p>Statutory and regulatory obligations are treated as core integration requirements. HESA data returns, Student Loans Company confirmations, UKVI sponsor compliance data, and UCAS admissions exchange are first-class flows in this model because in a UK HE context they carry legal and financial consequences and must be planned for from the outset of any SIS programme.</p>
+    <h3>Local variation</h3>
+    <p>This model represents a generalised UK higher education architecture. Individual institutions will vary from this pattern. Some operate more lateral data flows between systems, with less centralisation through the SIS. Some have fewer or more systems, or use product suites that consolidate multiple capabilities. Some have integration middleware that alters the physical routing of data. The model is a reference for mapping, gap analysis, and programme planning — not a normative prescription. Institutions should adapt it to reflect their specific systems, history, and governance practice.</p>
+    <h3>Nature of information flows</h3>
+    <p>Flows in this model are logical rather than technical. The physical implementation of any flow may be a real-time API integration, a scheduled batch extract, a portal-based self-service action, a manual process carried out by registry or administrative staff, or an electronic file transfer. The model does not prescribe integration technology; it establishes what data should flow between which systems and who owns each element of the student record.</p>
+    <div class='toc'>
+      <h2>Contents</h2>
+      <div class='toc-section'>
+        <div class='toc-section-label'>Sections</div>
+        <div class='toc-grid'><a href='#systems'>Systems portfolio</a><a href='#flows'>Flow register</a><a
+            href='#detail'>Detailed flow reference</a></div>
+      </div>
+      <div class='toc-section'>
+        <div class='toc-section-label'>Core SIS Integrations (F001–F026)</div>
+        <div class='toc-grid'><a href='#F001'>F001 CM → SIS</a><a href='#F002'>F002 SIS → CM</a><a href='#F003'>F003 SIS
+            → TTB</a><a href='#F004'>F004 TTB → SIS</a><a href='#F005'>F005 CRM → SIS</a><a href='#F006'>F006 SIS →
+            CRM</a><a href='#F007'>F007 LIB → SIS</a><a href='#F008'>F008 SIS → LIB</a><a href='#F009'>F009 SIS →
+            FIN</a><a href='#F010'>F010 FIN → SIS</a><a href='#F011'>F011 EWP → SIS</a><a href='#F012'>F012 SIS →
+            EWP</a><a href='#F013'>F013 AM → SIS</a><a href='#F014'>F014 SIS → AM</a><a href='#F015'>F015 SIS →
+            VLE</a><a href='#F016'>F016 VLE → SIS</a><a href='#F017'>F017 SIS → ACC</a><a href='#F018'>F018 ACC →
+            SIS</a><a href='#F019'>F019 SIS → EST</a><a href='#F020'>F020 EST → SIS</a><a href='#F021'>F021 SIS →
+            IAM</a><a href='#F022'>F022 IAM → SIS</a><a href='#F023'>F023 SIS → EDRMS</a><a href='#F024'>F024 EDRMS →
+            SIS</a><a href='#F025'>F025 SIS → OIV</a><a href='#F026'>F026 OIV → SIS</a></div>
+      </div>
+      <div class='toc-section'>
+        <div class='toc-section-label'>Analytics, Administration &amp; Research (F027–F044)</div>
+        <div class='toc-grid'><a href='#F027'>F027 SIS → BI</a><a href='#F028'>F028 BI → SIS</a><a href='#F029'>F029 SIS
+            → DW</a><a href='#F030'>F030 DW → SIS</a><a href='#F031'>F031 SIS → SETS</a><a href='#F032'>F032 SETS →
+            SIS</a><a href='#F033'>F033 SIS → HR</a><a href='#F034'>F034 HR → SIS</a><a href='#F035'>F035 SIS →
+            PAY</a><a href='#F036'>F036 PAY → SIS</a><a href='#F037'>F037 SIS → CRIS</a><a href='#F038'>F038 CRIS →
+            SIS</a><a href='#F039'>F039 SIS → RP</a><a href='#F040'>F040 RP → SIS</a><a href='#F041'>F041 SIS →
+            CMS</a><a href='#F042'>F042 CMS → SIS</a><a href='#F043'>F043 SIS → ITSM</a><a href='#F044'>F044 ITSM →
+            SIS</a></div>
+      </div>
+      <div class='toc-section'>
+        <div class='toc-section-label'>UK Statutory &amp; Regulatory Flows (F045–F052)</div>
+        <div class='toc-grid'><a href='#F045'>F045 UCAS → SIS</a><a href='#F046'>F046 SIS → UCAS</a><a href='#F047'>F047
+            SIS → HESA</a><a href='#F048'>F048 HESA → SIS</a><a href='#F049'>F049 SIS → SLC</a><a href='#F050'>F050 SLC
+            → SIS</a><a href='#F051'>F051 SIS → UKVI</a><a href='#F052'>F052 UKVI → SIS</a></div>
+      </div>
+      <div class='toc-section'>
+        <div class='toc-section-label'>Wellbeing, Adjustments &amp; Student Context (F053, F055–F060)</div>
+        <div class='toc-grid'><a href='#F053'>F053 SIS → WELL</a><a href='#F055'>F055 VLE → BI</a><a href='#F056'>F056 AM → BI</a><a href='#F057'>F057 DW → BI</a><a href='#F058'>F058 CRM → EWP</a><a href='#F059'>F059 SIS → VLE</a><a href='#F060'>F060 SIS → AM</a></div>
+      </div>
+      <div class='toc-section'>
+        <div class='toc-section-label'>Examinations, Governance, Assurance &amp; Academic Integrity (F061–F070)</div>
+        <div class='toc-grid'><a href='#F061'>F061 SIS → EXAMS</a><a href='#F062'>F062 EXAMS → SIS</a><a href='#F063'>F063 WELL → SIS</a><a href='#F064'>F064 SIS → EXAMBOARD</a><a href='#F065'>F065 EXAMBOARD → SIS</a><a href='#F066'>F066 WELL → SIS</a><a href='#F067'>F067 SIS → EXTEX</a><a href='#F068'>F068 EXTEX → EXAMBOARD</a><a href='#F069'>F069 AI → SIS</a><a href='#F070'>F070 SIS → AI</a></div>
+      </div>
+    </div>
+  </section>
+  <section id="systems" class="blog-article anchor-scroll">
+    <h2>Systems Portfolio</h2>
+      <table class="data-entity-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Domain</th>
+            <th>Key capabilities</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ACC</strong></td>
+            <td>System</td>
+            <td>Accomm &amp; Conf Sys</td>
+            <td>Manage on-campus accommodation and external event bookings.</td>
+            <td><span class="domain d-campus">Campus &amp; Facilities</span></td>
+            <td>Room allocation; Conference/venue scheduling; Booking/payment processing; Resource allocation</td>
+          </tr>
+          <tr>
+            <td><strong>AM</strong></td>
+            <td>System</td>
+            <td>Attendance Monitoring</td>
+            <td>Track student attendance and engagement indicators and analyse learning activities.</td>
+            <td><span class="domain d-student">Student Lifecycle &amp; Experience</span></td>
+            <td>Attendance tracking; Engagement analytics; Early-warning alerts; Reporting/dashboards</td>
+          </tr>
+          <tr>
+            <td><strong>AI</strong></td>
+            <td>System</td>
+            <td>Academic Integrity</td>
+            <td>Manage academic misconduct allegations, investigation workflows, panel decisions, and penalties arising
+              from plagiarism, collusion, cheating, or other breaches of academic integrity regulations.</td>
+            <td><span class="domain d-teaching">Teaching &amp; Learning</span></td>
+            <td>Misconduct case management; Evidence handling; Investigation workflow; Panel decision recording; Penalty
+              determination; Outcome notification</td>
+          </tr>
+          <tr>
+            <td><strong>BI</strong></td>
+            <td>System</td>
+            <td>Business Intelligence</td>
+            <td>Provide data analysis, dashboards, and reporting across institution-wide data sets.</td>
+            <td><span class="domain d-analytics">Institutional Analytics &amp; Reporting</span></td>
+            <td>Data aggregation; Analytics &amp; dashboards; Predictive insights; Performance reporting</td>
+          </tr>
+          <tr>
+            <td><strong>CMS</strong></td>
+            <td>System</td>
+            <td>Content Mgmt Systems</td>
+            <td>Manage and publish digital content for websites, intranets, and portals.</td>
+            <td><span class="domain d-it">IT &amp; Digital Infrastructure</span></td>
+            <td>Web content creation; Content workflow; Version control; Publishing &amp; archiving</td>
+          </tr>
+          <tr>
+            <td><strong>CRIS</strong></td>
+            <td>System</td>
+            <td>CRIS</td>
+            <td>Centralise and track research outputs, publications, and researcher profiles.</td>
+            <td><span class="domain d-research">Research &amp; Innovation</span></td>
+            <td>Publications management; Researcher profiles; Compliance reporting; Collaboration tracking</td>
+          </tr>
+          <tr>
+            <td><strong>CRM</strong></td>
+            <td>System</td>
+            <td>CRM</td>
+            <td>Manage interactions and relationships with prospects, students, alumni, and partners.</td>
+            <td><span class="domain d-student">Student Lifecycle &amp; Experience</span></td>
+            <td>Lead management; Communication tracking; Recruitment &amp; marketing automation; Stakeholder engagement
+            </td>
+          </tr>
+          <tr>
+            <td><strong>CM</strong></td>
+            <td>System</td>
+            <td>Curriculum Mgmt</td>
+            <td>Define and maintain programmes, modules, and learning outcomes.</td>
+            <td><span class="domain d-academic">Academic &amp; Programme Management</span></td>
+            <td>Programme/module design; Curriculum change tracking; Learning outcome mapping; Approval workflows</td>
+          </tr>
+          <tr>
+            <td><strong>DW</strong></td>
+            <td>System</td>
+            <td>Data Warehouse</td>
+            <td>Consolidate institutional data from multiple sources for analysis and reporting.</td>
+            <td><span class="domain d-analytics">Institutional Analytics &amp; Reporting</span></td>
+            <td>Data extraction/ETL; Historical data storage; Centralised reporting; Integration with BI tools</td>
+          </tr>
+          <tr>
+            <td><strong>EDRMS</strong></td>
+            <td>System</td>
+            <td>EDRMS</td>
+            <td>Store, manage, and track electronic documents and records throughout their lifecycle.</td>
+            <td><span class="domain d-admin">Enterprise Administration</span></td>
+            <td>Document version control; Record retention policies; Secure access; Compliance &amp; auditing</td>
+          </tr>
+          <tr>
+            <td><strong>ESB</strong></td>
+            <td>System</td>
+            <td>Enterprise Service Bus</td>
+            <td>Facilitate system-to-system integration and message brokering between applications.</td>
+            <td><span class="domain d-it">IT &amp; Digital Infrastructure</span></td>
+            <td>Message routing; Data transformation; Enterprise integration patterns; Event-driven architecture</td>
+          </tr>
+          <tr>
+            <td><strong>EWP</strong></td>
+            <td>System</td>
+            <td>Enterprise Web Portal</td>
+            <td>Provide unified, role-based web access to institutional services and information.</td>
+            <td><span class="domain d-it">IT &amp; Digital Infrastructure</span></td>
+            <td>Single sign-on; Personalised dashboards; Self-service functionality; Communication tools</td>
+          </tr>
+          <tr>
+            <td><strong>EST</strong></td>
+            <td>System</td>
+            <td>Estates</td>
+            <td>Manage property portfolios, maintenance, space allocation, and campus infrastructure.</td>
+            <td><span class="domain d-campus">Campus &amp; Facilities</span></td>
+            <td>Facilities management; Room allocation; Maintenance scheduling; Capital project management</td>
+          </tr>
+          <tr>
+            <td><strong>EXAMS</strong></td>
+            <td>System</td>
+            <td>Exam Scheduling</td>
+            <td>Plan and manage the operational logistics of formal examinations, including timetabling, room
+              allocation, invigilation scheduling, seating plans, and candidate entry management.</td>
+            <td><span class="domain d-teaching">Teaching &amp; Learning</span></td>
+            <td>Exam timetabling; Room and invigilation allocation; Seating plan generation; Candidate entry management;
+              Accommodation logistics</td>
+          </tr>
+          <tr>
+            <td><strong>EXAMBOARD</strong></td>
+            <td>Actor</td>
+            <td>Exam Board</td>
+            <td>Formal academic decision-making body responsible for reviewing, confirming, and ratifying student
+              results in accordance with institutional regulations and sector expectations.</td>
+            <td><span class="domain d-teaching">Teaching &amp; Learning</span></td>
+            <td>Module result confirmation; Classification and award decisions; Progression and resit determinations;
+              Exceptional circumstances consideration; Outcome sign-off</td>
+          </tr>
+          <tr>
+            <td><strong>EXTEX</strong></td>
+            <td>Actor</td>
+            <td>External Examiner</td>
+            <td>Independent academic appointed from another UK higher education institution to assure standards
+              comparability and fairness of marking across cohorts.</td>
+            <td><span class="domain d-teaching">Teaching &amp; Learning</span></td>
+            <td>Sample review; Standards assurance; Pre-board scrutiny; Exam Board attendance; Annual reporting</td>
+          </tr>
+          <tr>
+            <td><strong>FIN</strong></td>
+            <td>System</td>
+            <td>Finance</td>
+            <td>Handle financial transactions, budgeting, accounting, and procurement.</td>
+            <td><span class="domain d-admin">Enterprise Administration</span></td>
+            <td>Accounts payable/receivable; Budgeting &amp; forecasting; Procurement; Financial reporting</td>
+          </tr>
+          <tr>
+            <td><strong>HESA</strong></td>
+            <td>Actor</td>
+            <td>HESA</td>
+            <td>Higher Education Statistics Agency — statutory body responsible for collecting and publishing data about
+              UK higher education.</td>
+            <td><span class="domain d-compliance">Compliance &amp; Regulatory Reporting</span></td>
+            <td>Statutory student data collection; HESA ID assignment; Data quality validation; Sector benchmarking</td>
+          </tr>
+          <tr>
+            <td><strong>HR</strong></td>
+            <td>System</td>
+            <td>HR</td>
+            <td>Support human resource processes including recruitment, performance, and payroll setup.</td>
+            <td><span class="domain d-admin">Enterprise Administration</span></td>
+            <td>Staff recruitment &amp; onboarding; Performance reviews; Training &amp; development; Leave management
+            </td>
+          </tr>
+          <tr>
+            <td><strong>IAM</strong></td>
+            <td>System</td>
+            <td>Identity &amp; Access Mgmt</td>
+            <td>Provision and manage user identities and access rights across enterprise systems.</td>
+            <td><span class="domain d-it">IT &amp; Digital Infrastructure</span></td>
+            <td>User provisioning; Authentication; Role-based access; Single sign-on</td>
+          </tr>
+          <tr>
+            <td><strong>ITSM</strong></td>
+            <td>System</td>
+            <td>IT Service Mgmt</td>
+            <td>Coordinate and track IT support, incidents, requests, and assets.</td>
+            <td><span class="domain d-it">IT &amp; Digital Infrastructure</span></td>
+            <td>Incident management; Service request tracking; Configuration &amp; asset management; Knowledge base</td>
+          </tr>
+          <tr>
+            <td><strong>LIB</strong></td>
+            <td>System</td>
+            <td>Library</td>
+            <td>Manage library resources, loans, and digital/electronic materials.</td>
+            <td><span class="domain d-teaching">Teaching &amp; Learning</span></td>
+            <td>Cataloguing; Circulation/loans; E-resource management; Discovery &amp; search services</td>
+          </tr>
+          <tr>
+            <td><strong>OIV</strong></td>
+            <td>System</td>
+            <td>Online ID Verification</td>
+            <td>Electronic identity verification service for student personal data and documents.</td>
+            <td><span class="domain d-student">Student Lifecycle &amp; Experience</span></td>
+            <td>Document scanning; ID matching; Fraud detection; Verification status updates</td>
+          </tr>
+          <tr>
+            <td><strong>PAY</strong></td>
+            <td>System</td>
+            <td>Payroll</td>
+            <td>Execute payroll runs, deductions, tax, and pension management for institutional employees and student
+              bursaries.</td>
+            <td><span class="domain d-admin">Enterprise Administration</span></td>
+            <td>Payroll calculation; Tax &amp; pension contributions; Bursary &amp; stipend processing; Compliance
+              reporting</td>
+          </tr>
+          <tr>
+            <td><strong>RP</strong></td>
+            <td>System</td>
+            <td>Research Proposals</td>
+            <td>Support the submission, management, and tracking of research funding and contracts.</td>
+            <td><span class="domain d-research">Research &amp; Innovation</span></td>
+            <td>Grant application workflow; Compliance checks; Award management; Contract tracking</td>
+          </tr>
+          <tr>
+            <td><strong>SETS</strong></td>
+            <td>System</td>
+            <td>Stud Eval Teach Soft</td>
+            <td>Collect and analyse student feedback on modules, lecturers, and teaching effectiveness.</td>
+            <td><span class="domain d-teaching">Teaching &amp; Learning</span></td>
+            <td>Feedback surveys; Data analysis &amp; reporting; Action tracking; Quality enhancement</td>
+          </tr>
+          <tr>
+            <td><strong>SIS</strong></td>
+            <td>System</td>
+            <td>Student Records</td>
+            <td>Core student records and academic administration platform managing student identity, enrolment, module
+              registration, academic record, assessment result aggregation, progression, and awards.</td>
+            <td><span class="domain d-student">Student Lifecycle &amp; Experience</span></td>
+            <td>Enrolment &amp; registration; Academic records &amp; result aggregation; Assessment processing and
+              validation; Moderation workflow support; Grades &amp; progression; Graduation &amp; award management;
+              Board data generation; Adjustment and exceptional circumstances outcome management; Post-ratification
+              record locking</td>
+          </tr>
+          <tr>
+            <td><strong>SLC</strong></td>
+            <td>Actor</td>
+            <td>Student Loans Company</td>
+            <td>Government-owned company administering student loans and grants on behalf of the UK government.</td>
+            <td><span class="domain d-compliance">Compliance &amp; Regulatory Reporting</span></td>
+            <td>Tuition fee loan processing; Maintenance loan administration; Enrolment confirmation; Overpayment
+              recovery</td>
+          </tr>
+          <tr>
+            <td><strong>TTB</strong></td>
+            <td>System</td>
+            <td>Timetabling</td>
+            <td>Create and manage academic timetables for classes, rooms, and other resources.</td>
+            <td><span class="domain d-teaching">Teaching &amp; Learning</span></td>
+            <td>Schedule generation; Room allocation; Conflict resolution; Calendar integration</td>
+          </tr>
+          <tr>
+            <td><strong>UCAS</strong></td>
+            <td>Actor</td>
+            <td>UCAS</td>
+            <td>Universities and Colleges Admissions Service — the national admissions processing body for UK higher
+              education.</td>
+            <td><span class="domain d-student">Student Lifecycle &amp; Experience</span></td>
+            <td>Application processing; Offer and acceptance management; Clearing coordination; Qualification
+              verification</td>
+          </tr>
+          <tr>
+            <td><strong>UKVI</strong></td>
+            <td>Actor</td>
+            <td>UK Visas &amp; Immigration</td>
+            <td>Home Office agency responsible for student visa compliance; institutions hold a Student sponsor licence.
+            </td>
+            <td><span class="domain d-compliance">Compliance &amp; Regulatory Reporting</span></td>
+            <td>CAS management; Attendance monitoring compliance; Visa status tracking; Sponsor compliance reporting
+            </td>
+          </tr>
+          <tr>
+            <td><strong>VLE</strong></td>
+            <td>System</td>
+            <td>Virtual Learning Env</td>
+            <td>Deliver and manage online learning content, assessments, and collaboration tools.</td>
+            <td><span class="domain d-teaching">Teaching &amp; Learning</span></td>
+            <td>Course content hosting; Online assessments; Discussion forums; Gradebook</td>
+          </tr>
+          <tr>
+            <td><strong>WELL</strong></td>
+            <td>System</td>
+            <td>Student Wellbeing &amp; Disability</td>
+            <td>Manage student wellbeing, disability declarations, mental health support, reasonable adjustments, and
+              exceptional circumstances casework.</td>
+            <td><span class="domain d-student">Student Lifecycle &amp; Experience</span></td>
+            <td>Disability assessment &amp; DSA; Reasonable adjustments management; Exceptional circumstances case
+              management; Mental health case management; Early intervention alerts</td>
+          </tr>
+        </tbody>
+      </table>
+  </section>
+  <section id="flows" class="blog-article anchor-scroll">
+    <h2>Flow Register</h2>
+      <table class="data-entity-table">
+        <thead>
+          <tr>
+            <th>Flow ID</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Flow name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href='#F001'><strong>F001</strong></a></td>
+            <td>Curriculum Mgmt</td>
+            <td>Student Records</td>
+            <td><a href='#F001'>Programme and module catalogue updates</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F002'><strong>F002</strong></a></td>
+            <td>Student Records</td>
+            <td>Curriculum Mgmt</td>
+            <td><a href='#F002'>Enrolment, completion, and performance metrics</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F003'><strong>F003</strong></a></td>
+            <td>Student Records</td>
+            <td>Timetabling</td>
+            <td><a href='#F003'>Student enrolment and module registration data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F004'><strong>F004</strong></a></td>
+            <td>Timetabling</td>
+            <td>Student Records</td>
+            <td><a href='#F004'>Finalised timetable and room allocation data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F005'><strong>F005</strong></a></td>
+            <td>CRM</td>
+            <td>Student Records</td>
+            <td><a href='#F005'>Applicant, offer, and admissions decision data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F006'><strong>F006</strong></a></td>
+            <td>Student Records</td>
+            <td>CRM</td>
+            <td><a href='#F006'>Student enrolment status and progression updates</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F007'><strong>F007</strong></a></td>
+            <td>Library</td>
+            <td>Student Records</td>
+            <td><a href='#F007'>Library loans, fines, and overdue notifications</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F008'><strong>F008</strong></a></td>
+            <td>Student Records</td>
+            <td>Library</td>
+            <td><a href='#F008'>Student enrolment status and access rights</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F009'><strong>F009</strong></a></td>
+            <td>Student Records</td>
+            <td>Finance</td>
+            <td><a href='#F009'>Enrolment and tuition fee liability data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F010'><strong>F010</strong></a></td>
+            <td>Finance</td>
+            <td>Student Records</td>
+            <td><a href='#F010'>Payment confirmations and financial hold status</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F011'><strong>F011</strong></a></td>
+            <td>Enterprise Web Portal</td>
+            <td>Student Records</td>
+            <td><a href='#F011'>Student self-service updates and module selections</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F012'><strong>F012</strong></a></td>
+            <td>Student Records</td>
+            <td>Enterprise Web Portal</td>
+            <td><a href='#F012'>Enrolment status, timetables, grades, and notifications</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F013'><strong>F013</strong></a></td>
+            <td>Attendance Monitoring</td>
+            <td>Student Records</td>
+            <td><a href='#F013'>Attendance records and absence alerts</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F014'><strong>F014</strong></a></td>
+            <td>Student Records</td>
+            <td>Attendance Monitoring</td>
+            <td><a href='#F014'>Student roster and academic calendar data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F015'><strong>F015</strong></a></td>
+            <td>Student Records</td>
+            <td>Virtual Learning Env</td>
+            <td><a href='#F015'>Student enrolment, course assignments, and term dates</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F016'><strong>F016</strong></a></td>
+            <td>Virtual Learning Env</td>
+            <td>Student Records</td>
+            <td><a href='#F016'>Assessment grades, completion status, and academic alerts</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F017'><strong>F017</strong></a></td>
+            <td>Student Records</td>
+            <td>Accomm &amp; Conf Sys</td>
+            <td><a href='#F017'>Student profiles, enrolment status, and programme details</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F018'><strong>F018</strong></a></td>
+            <td>Accomm &amp; Conf Sys</td>
+            <td>Student Records</td>
+            <td><a href='#F018'>Room allocation, booking status, and check-in/out records</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F019'><strong>F019</strong></a></td>
+            <td>Student Records</td>
+            <td>Estates</td>
+            <td><a href='#F019'>Enrolment volumes, timetable data, and occupancy forecasts</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F020'><strong>F020</strong></a></td>
+            <td>Estates</td>
+            <td>Student Records</td>
+            <td><a href='#F020'>Room allocation confirmations and availability updates</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F021'><strong>F021</strong></a></td>
+            <td>Student Records</td>
+            <td>Identity &amp; Access Mgmt</td>
+            <td><a href='#F021'>Student identity, enrolment status, and access eligibility</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F022'><strong>F022</strong></a></td>
+            <td>Identity &amp; Access Mgmt</td>
+            <td>Student Records</td>
+            <td><a href='#F022'>Credential updates, account locks, and role assignments</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F023'><strong>F023</strong></a></td>
+            <td>Student Records</td>
+            <td>EDRMS</td>
+            <td><a href='#F023'>Enrolment forms, transcripts, and graduation certificates</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F024'><strong>F024</strong></a></td>
+            <td>EDRMS</td>
+            <td>Student Records</td>
+            <td><a href='#F024'>Archived record confirmations, document links, and access logs</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F025'><strong>F025</strong></a></td>
+            <td>Student Records</td>
+            <td>Online ID Verification</td>
+            <td><a href='#F025'>Student identity data and verification request</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F026'><strong>F026</strong></a></td>
+            <td>Online ID Verification</td>
+            <td>Student Records</td>
+            <td><a href='#F026'>Verification outcome, confidence scores, and fraud flags</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F027'><strong>F027</strong></a></td>
+            <td>Student Records</td>
+            <td>Business Intelligence</td>
+            <td><a href='#F027'>Student performance, enrolment, and progression data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F028'><strong>F028</strong></a></td>
+            <td>Business Intelligence</td>
+            <td>Student Records</td>
+            <td><a href='#F028'>At-risk flags and predictive intervention alerts</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F029'><strong>F029</strong></a></td>
+            <td>Student Records</td>
+            <td>Data Warehouse</td>
+            <td><a href='#F029'>Bulk student data extracts for longitudinal warehousing</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F030'><strong>F030</strong></a></td>
+            <td>Data Warehouse</td>
+            <td>Student Records</td>
+            <td><a href='#F030'>Data quality reports and reconciliation alerts</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F031'><strong>F031</strong></a></td>
+            <td>Student Records</td>
+            <td>Stud Eval Teach Soft</td>
+            <td><a href='#F031'>Module roster and student registration data for survey distribution</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F032'><strong>F032</strong></a></td>
+            <td>Stud Eval Teach Soft</td>
+            <td>Student Records</td>
+            <td><a href='#F032'>Survey completion rates and aggregated feedback scores</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F033'><strong>F033</strong></a></td>
+            <td>Student Records</td>
+            <td>HR</td>
+            <td><a href='#F033'>Graduate Teaching Assistant records and student-staff roles</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F034'><strong>F034</strong></a></td>
+            <td>HR</td>
+            <td>Student Records</td>
+            <td><a href='#F034'>Academic supervisor and personal tutor assignments</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F035'><strong>F035</strong></a></td>
+            <td>Student Records</td>
+            <td>Payroll</td>
+            <td><a href='#F035'>Bursary-eligible student records and GTA payment authorisations</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F036'><strong>F036</strong></a></td>
+            <td>Payroll</td>
+            <td>Student Records</td>
+            <td><a href='#F036'>Bursary and stipend payment confirmations</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F037'><strong>F037</strong></a></td>
+            <td>Student Records</td>
+            <td>CRIS</td>
+            <td><a href='#F037'>Research student enrolment and researcher profile data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F038'><strong>F038</strong></a></td>
+            <td>CRIS</td>
+            <td>Student Records</td>
+            <td><a href='#F038'>Research degree milestones and publication records</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F039'><strong>F039</strong></a></td>
+            <td>Student Records</td>
+            <td>Research Proposals</td>
+            <td><a href='#F039'>Student researcher eligibility and supervisor assignment data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F040'><strong>F040</strong></a></td>
+            <td>Research Proposals</td>
+            <td>Student Records</td>
+            <td><a href='#F040'>Funded research studentship award records</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F041'><strong>F041</strong></a></td>
+            <td>Student Records</td>
+            <td>Content Mgmt Systems</td>
+            <td><a href='#F041'>Student cohort and programme data for content personalisation</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F042'><strong>F042</strong></a></td>
+            <td>Content Mgmt Systems</td>
+            <td>Student Records</td>
+            <td><a href='#F042'>Published regulatory and policy notifications</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F043'><strong>F043</strong></a></td>
+            <td>Student Records</td>
+            <td>IT Service Mgmt</td>
+            <td><a href='#F043'>Student identity and account data for incident context</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F044'><strong>F044</strong></a></td>
+            <td>IT Service Mgmt</td>
+            <td>Student Records</td>
+            <td><a href='#F044'>Service request outcomes affecting student account status</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F045'><strong>F045</strong></a></td>
+            <td>UCAS</td>
+            <td>Student Records</td>
+            <td><a href='#F045'>Application data, offer decisions, and clearing records</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F046'><strong>F046</strong></a></td>
+            <td>Student Records</td>
+            <td>UCAS</td>
+            <td><a href='#F046'>Enrolment confirmation and withdrawal notifications</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F047'><strong>F047</strong></a></td>
+            <td>Student Records</td>
+            <td>HESA</td>
+            <td><a href='#F047'>Statutory student data return</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F048'><strong>F048</strong></a></td>
+            <td>HESA</td>
+            <td>Student Records</td>
+            <td><a href='#F048'>Validation reports and HESA student identifiers</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F049'><strong>F049</strong></a></td>
+            <td>Student Records</td>
+            <td>Student Loans Company</td>
+            <td><a href='#F049'>Enrolment confirmation for tuition fee and maintenance loan release</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F050'><strong>F050</strong></a></td>
+            <td>Student Loans Company</td>
+            <td>Student Records</td>
+            <td><a href='#F050'>Loan entitlement, payment status, and overpayment notifications</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F051'><strong>F051</strong></a></td>
+            <td>Student Records</td>
+            <td>UK Visas &amp; Immigration</td>
+            <td><a href='#F051'>CAS creation requests and attendance compliance data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F052'><strong>F052</strong></a></td>
+            <td>UK Visas &amp; Immigration</td>
+            <td>Student Records</td>
+            <td><a href='#F052'>Visa status updates and sponsor compliance alerts</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F053'><strong>F053</strong></a></td>
+            <td>Student Records</td>
+            <td>Student Wellbeing &amp; Disability</td>
+            <td><a href='#F053'>Student profiles, disability declarations, and academic records</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F055'><strong>F055</strong></a></td>
+            <td>Virtual Learning Env</td>
+            <td>Business Intelligence</td>
+            <td><a href='#F055'>Learning analytics and digital engagement data</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F056'><strong>F056</strong></a></td>
+            <td>Attendance Monitoring</td>
+            <td>Business Intelligence</td>
+            <td><a href='#F056'>Attendance trends and engagement analytics</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F057'><strong>F057</strong></a></td>
+            <td>Data Warehouse</td>
+            <td>Business Intelligence</td>
+            <td><a href='#F057'>Consolidated multi-system data feeds for analytics</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F058'><strong>F058</strong></a></td>
+            <td>CRM</td>
+            <td>Enterprise Web Portal</td>
+            <td><a href='#F058'>Personalised communications and targeted content</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F059'><strong>F059</strong></a></td>
+            <td>Student Records</td>
+            <td>Virtual Learning Env</td>
+            <td><a href='#F059'>Approved adjustment outcomes for course content and assessment delivery</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F060'><strong>F060</strong></a></td>
+            <td>Student Records</td>
+            <td>Attendance Monitoring</td>
+            <td><a href='#F060'>Approved attendance adjustment outcomes</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F061'><strong>F061</strong></a></td>
+            <td>Student Records</td>
+            <td>Exam Scheduling</td>
+            <td><a href='#F061'>Student exam entries, module registrations, and approved examination accommodations</a>
+            </td>
+          </tr>
+          <tr>
+            <td><a href='#F062'><strong>F062</strong></a></td>
+            <td>Exam Scheduling</td>
+            <td>Student Records</td>
+            <td><a href='#F062'>Finalised exam timetables, seating plans, and candidate numbers</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F063'><strong>F063</strong></a></td>
+            <td>Student Wellbeing &amp; Disability</td>
+            <td>Student Records</td>
+            <td><a href='#F063'>Approved reasonable adjustment outcomes</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F064'><strong>F064</strong></a></td>
+            <td>Student Records</td>
+            <td>Exam Board</td>
+            <td><a href='#F064'>Board data, candidate result profiles, exceptional circumstances outcomes, approved
+                adjustment indicators, misconduct outcomes, and calculated recommendations</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F065'><strong>F065</strong></a></td>
+            <td>Exam Board</td>
+            <td>Student Records</td>
+            <td><a href='#F065'>Ratified academic decisions and board outcomes</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F066'><strong>F066</strong></a></td>
+            <td>Student Wellbeing &amp; Disability</td>
+            <td>Student Records</td>
+            <td><a href='#F066'>Approved exceptional circumstances outcomes</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F067'><strong>F067</strong></a></td>
+            <td>Student Records</td>
+            <td>External Examiner</td>
+            <td><a href='#F067'>Assessment sample access, candidate profiles, and pre-board calculations for external
+                review</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F068'><strong>F068</strong></a></td>
+            <td>External Examiner</td>
+            <td>Exam Board</td>
+            <td><a href='#F068'>Standards assurance confirmation and ratification input</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F069'><strong>F069</strong></a></td>
+            <td>Academic Integrity</td>
+            <td>Student Records</td>
+            <td><a href='#F069'>Academic misconduct outcomes and penalties</a></td>
+          </tr>
+          <tr>
+            <td><a href='#F070'><strong>F070</strong></a></td>
+            <td>Student Records</td>
+            <td>Academic Integrity</td>
+            <td><a href='#F070'>Student identity, module registrations, and submission context for misconduct case management</a></td>
+          </tr>
+        </tbody>
+      </table>
+  </section>
+  <section class="blog-article">
+    <h2>Detailed Flow Reference</h2>
+    <p class='small'>Each section below is intended as a practical architecture reference. The “Typical data exchanged”
+      list is illustrative rather than exhaustive, but reflects the principal data classes implied by the model and its
+      underlying process boundaries.</p>
+  <section id="F001" class="blog-article anchor-scroll">
+      <h3>F001: Curriculum Mgmt to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Programme and module catalogue updates &nbsp;|&nbsp;
+        <strong>From:</strong> Curriculum Mgmt &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> Curriculum Management is the official source of programmes, modules, and
+        prerequisites. This flow updates the Student Records catalogue with current academic structures, ensuring
+        consistent enrolment, registration, and progression records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Programme details</li>
+        <li>Module details</li>
+        <li>Prerequisite and co-requisite rules</li>
+        <li>Retired structures</li>
+        <li>Progression structures</li>
+      </ul>
+      <p><strong>Flow type:</strong> SOR intake — CM is the system of record for programme and module design; SIS consumes this catalogue to govern what students can register for.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F002" class="blog-article anchor-scroll">
+      <h3>F002: Student Records to Curriculum Mgmt</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Enrolment, completion, and performance metrics &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Curriculum Mgmt</div>
+      <p><strong>Description:</strong> Student Records provides enrolment, completion, and performance metrics to
+        Curriculum Management. These analytics inform data-driven updates to programmes, modules, and prerequisites.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Enrolment counts</li>
+        <li>Completion and outcome data</li>
+        <li>Grade distributions</li>
+        <li>Retention insights</li>
+        <li>Curriculum review metrics</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Analytics derived from SIS are read-only inputs to curriculum review; CM should not modify or override this data independently.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F003" class="blog-article anchor-scroll">
+      <h3>F003: Student Records to Timetabling</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student enrolment and module registration data &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Timetabling</div>
+      <p><strong>Description:</strong> Student Records provides key enrolment information needed by the Timetabling
+        system to create accurate class schedules.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student roster</li>
+        <li>Programme and module registrations</li>
+        <li>Enrolment volumes</li>
+        <li>Timetabling constraints</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Timetabling must consume enrolment data from SIS; independently maintained student lists in the timetabling system create divergence risk and inaccurate room and resource allocation.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F004" class="blog-article anchor-scroll">
+      <h3>F004: Timetabling to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Finalised timetable and room allocation data &nbsp;|&nbsp;
+        <strong>From:</strong> Timetabling &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> The Timetabling system sends finalised scheduling information and related updates
+        back to Student Records so students and administrative staff have consistent data.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Class schedules</li>
+        <li>Room allocations</li>
+        <li>Time slots</li>
+        <li>Instructor availability</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Students access their timetable via the portal (F012); that publication depends on this flow completing successfully first.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F005" class="blog-article anchor-scroll">
+      <h3>F005: CRM to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Applicant, offer, and admissions decision data &nbsp;|&nbsp;
+        <strong>From:</strong> CRM &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> The CRM system manages prospective student enquiries, applications, and
+        admissions decisions before individuals become enrolled students. This data flows to Student Records so that the
+        institution can officially register admitted individuals.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Prospect data</li>
+        <li>Applications</li>
+        <li>Offers</li>
+        <li>Admissions decisions</li>
+      </ul>
+      <p><strong>Flow type:</strong> SOR intake — This is the handover point from the admissions process to the student lifecycle record; CRM owns the prospect, SIS owns the enrolled student.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F006" class="blog-article anchor-scroll">
+      <h3>F006: Student Records to CRM</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student enrolment status and progression updates &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> CRM</div>
+      <p><strong>Description:</strong> Once a prospect becomes an enrolled student, Student Records manages their
+        academic progress. Relevant updates flow back to the CRM so the institution can maintain accurate engagement
+        information and communications.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student record status</li>
+        <li>Enrolment history</li>
+        <li>Progression outcomes</li>
+        <li>Qualification records</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — CRM should not independently maintain academic status; updates here ensure engagement, retention, and alumni workflows operate from the authoritative record.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F007" class="blog-article anchor-scroll">
+      <h3>F007: Library to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Library loans, fines, and overdue notifications &nbsp;|&nbsp;
+        <strong>From:</strong> Library &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> The Library system sends circulation updates and overdue notifications to Student
+        Records so that the student record accurately reflects any outstanding obligations or statuses.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Loans</li>
+        <li>Overdues</li>
+        <li>Fines</li>
+        <li>Holds</li>
+        <li>Return status</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Outstanding fines or unreturned items may trigger an academic hold in SIS, which can block progression or graduation until resolved.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F008" class="blog-article anchor-scroll">
+      <h3>F008: Student Records to Library</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student enrolment status and access rights &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Library</div>
+      <p><strong>Description:</strong> Student Records provides the Library with up-to-date student status and
+        registration data so library privileges can be granted or restricted appropriately.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student IDs</li>
+        <li>Registration status</li>
+        <li>Programme affiliation</li>
+        <li>Access rights</li>
+        <li>Holds</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Library access eligibility is derived entirely from SIS enrolment status; withdrawal or suspension events in SIS should drive immediate access restriction.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F009" class="blog-article anchor-scroll">
+      <h3>F009: Student Records to Finance</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Enrolment and tuition fee liability data &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Finance</div>
+      <p><strong>Description:</strong> Student Records provides Finance with key enrolment and fee-related data so the
+        institution can accurately bill students and set up payment plans.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Enrolments</li>
+        <li>Tuition charges</li>
+        <li>Payment plans</li>
+        <li>Scholarships and bursaries</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Fee liability is calculated from enrolment data; errors or delays in this flow directly affect billing accuracy and institutional income.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F010" class="blog-article anchor-scroll">
+      <h3>F010: Finance to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Payment confirmations and financial hold status &nbsp;|&nbsp;
+        <strong>From:</strong> Finance &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> Finance is the system of record for financial transactions, invoices, and payment
+        processing. Once a financial event occurs, Finance transmits the outcome to Student Records, which becomes the
+        system of record for the effect on the student&#x27;s standing.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Payments</li>
+        <li>Refunds</li>
+        <li>Outstanding balances</li>
+        <li>Financial holds</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Finance owns the transaction process; SIS holds the student-facing hold or clearance. An unresolved financial hold can block enrolment confirmation, module registration, or graduation.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F011" class="blog-article anchor-scroll">
+      <h3>F011: Enterprise Web Portal to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student self-service updates and module selections
+        &nbsp;|&nbsp; <strong>From:</strong> Enterprise Web Portal &nbsp;|&nbsp; <strong>To:</strong> Student Records
+      </div>
+      <p><strong>Description:</strong> The Enterprise Web Portal serves as a central access point for students to submit
+        or update personal information, application details, and module selections.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Profile updates</li>
+        <li>Application data</li>
+        <li>Module selections</li>
+        <li>Self-service requests</li>
+      </ul>
+      <p><strong>Flow type:</strong> SOR intake — Self-service changes must be validated and committed in SIS before they are treated as part of the authoritative record; the portal is a submission channel, not a system of record.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F012" class="blog-article anchor-scroll">
+      <h3>F012: Student Records to Enterprise Web Portal</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Enrolment status, timetables, grades, and notifications
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Enterprise Web Portal
+      </div>
+      <p><strong>Description:</strong> Student Records holds the authoritative information on each student&#x27;s
+        enrolment, schedule, and academic progress, which is surfaced in the Enterprise Web Portal.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Enrolment status</li>
+        <li>Timetables</li>
+        <li>Grades</li>
+        <li>Notifications</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — The portal is a read surface only; all data displayed must originate from SIS to ensure students see their authoritative record, including ratified grades and confirmed timetables.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F013" class="blog-article anchor-scroll">
+      <h3>F013: Attendance Monitoring to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Attendance records and absence alerts &nbsp;|&nbsp;
+        <strong>From:</strong> Attendance Monitoring &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> Attendance Monitoring captures data about student presence in lectures, seminars,
+        labs, or other learning activities. This data is forwarded to Student Records to keep a consolidated record of
+        student engagement.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Attendance records</li>
+        <li>Engagement indicators</li>
+        <li>Absence alerts</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Attendance data held in SIS feeds UKVI sponsor compliance reporting (F051); inaccuracies here carry direct sponsor licence risk for institutions with international students.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F014" class="blog-article anchor-scroll">
+      <h3>F014: Student Records to Attendance Monitoring</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student roster and academic calendar data &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Attendance Monitoring</div>
+      <p><strong>Description:</strong> Student Records is the main repository of enrolment and course information. This
+        data flows to Attendance Monitoring so the system knows which students are associated with each class or
+        activity.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student rosters</li>
+        <li>Module details</li>
+        <li>Academic calendar</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Attendance Monitoring must not maintain its own student lists; roster divergence between AM and SIS creates compliance risk, particularly for UKVI reporting obligations.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F015" class="blog-article anchor-scroll">
+      <h3>F015: Student Records to Virtual Learning Env</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student enrolment, course assignments, and term dates
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Virtual Learning Env
+      </div>
+      <p><strong>Description:</strong> Student Records is the authoritative source of enrolment and course information.
+        This data is pushed to the VLE so that the correct students and instructors have access to the right course
+        materials at the right times.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student and instructor assignments</li>
+        <li>Course enrolments</li>
+        <li>Term dates</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — VLE course membership must be driven by SIS enrolment; students not recorded as enrolled in SIS should not have active course access in the VLE.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F016" class="blog-article anchor-scroll">
+      <h3>F016: Virtual Learning Env to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Assessment grades, completion status, and academic alerts
+        &nbsp;|&nbsp; <strong>From:</strong> Virtual Learning Env &nbsp;|&nbsp; <strong>To:</strong> Student Records
+      </div>
+      <p><strong>Description:</strong> Once assessments are completed within the VLE, key results flow back into Student
+        Records to support the official academic record and downstream assessment processing.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Grades</li>
+        <li>Feedback</li>
+        <li>Completion status</li>
+        <li>Academic alerts</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Marks received here are pre-ratification; they contribute to board preparation (F064) but are not the confirmed academic record until the Exam Board ratifies and F065 completes.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F017" class="blog-article anchor-scroll">
+      <h3>F017: Student Records to Accomm &amp; Conf Sys</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student profiles, enrolment status, and programme details
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Accomm &amp; Conf Sys
+      </div>
+      <p><strong>Description:</strong> Student Records is the authoritative source of official student information. It
+        sends necessary details to the Accommodation system to facilitate housing allocations and ensure eligibility.
+      </p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student profiles</li>
+        <li>Contact details</li>
+        <li>Enrolment status</li>
+        <li>Programme details</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Accommodation eligibility should be driven by SIS enrolment status; withdrawal or suspension in SIS should automatically flag any associated accommodation booking for review.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F018" class="blog-article anchor-scroll">
+      <h3>F018: Accomm &amp; Conf Sys to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Room allocation, booking status, and check-in/out records
+        &nbsp;|&nbsp; <strong>From:</strong> Accomm &amp; Conf Sys &nbsp;|&nbsp; <strong>To:</strong> Student Records
+      </div>
+      <p><strong>Description:</strong> The Accommodation system tracks booking and occupancy details. These updates flow
+        back into Student Records for record-keeping, financial planning, and student support tracking.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Room allocations</li>
+        <li>Booking status</li>
+        <li>Check-in and check-out records</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Accommodation records in SIS support pastoral care coordination and, where institution-managed housing is charged, feed fee liability calculations in Finance.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F019" class="blog-article anchor-scroll">
+      <h3>F019: Student Records to Estates</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Enrolment volumes, timetable data, and occupancy forecasts
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Estates</div>
+      <p><strong>Description:</strong> Student Records holds the authoritative enrolment information and academic
+        timetables. The Estates system relies on this data to plan and manage campus facilities effectively.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Enrolment volumes</li>
+        <li>Programme data</li>
+        <li>Timetable demand</li>
+        <li>Occupancy forecasts</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Estates planning accuracy depends on reliable enrolment forecasts; significant variance between planned and actual occupancy indicates a data quality issue in SIS.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F020" class="blog-article anchor-scroll">
+      <h3>F020: Estates to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Room allocation confirmations and availability updates
+        &nbsp;|&nbsp; <strong>From:</strong> Estates &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> Estates captures building usage, room allocations, and event schedules. This
+        information is sent back to Student Records for accurate record-keeping and to inform academic scheduling.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Room allocations</li>
+        <li>Event bookings</li>
+        <li>Availability updates</li>
+        <li>Maintenance notices</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — This is a logistics feedback loop; it does not affect the student academic record directly but maintains scheduling consistency between Estates and academic systems.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F021" class="blog-article anchor-scroll">
+      <h3>F021: Student Records to Identity &amp; Access Mgmt</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student identity, enrolment status, and access eligibility
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Identity &amp; Access
+        Mgmt</div>
+      <p><strong>Description:</strong> Student Records is the authoritative source of student data. This system sends
+        key information to IAM so users can be provisioned with appropriate access rights.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student identity</li>
+        <li>Enrolment status</li>
+        <li>Contact details</li>
+        <li>Access eligibility</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — IAM provisioning should be event-driven from SIS; enrolment, withdrawal, and graduation events should trigger immediate and automated access changes without manual intervention.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F022" class="blog-article anchor-scroll">
+      <h3>F022: Identity &amp; Access Mgmt to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Credential updates, account locks, and role assignments
+        &nbsp;|&nbsp; <strong>From:</strong> Identity &amp; Access Mgmt &nbsp;|&nbsp; <strong>To:</strong> Student
+        Records</div>
+      <p><strong>Description:</strong> IAM manages the authentication and authorisation layers for institutional
+        applications. This data flows back to Student Records to keep records consistent with login activity and
+        security status.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Credentials</li>
+        <li>Account locks</li>
+        <li>Role assignments</li>
+        <li>Security logs</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Security events that affect a student's institutional account should be reflected in SIS to ensure consistent visibility for registry and support staff across all systems.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F023" class="blog-article anchor-scroll">
+      <h3>F023: Student Records to EDRMS</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Enrolment forms, transcripts, and graduation certificates
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> EDRMS</div>
+      <p><strong>Description:</strong> Student Records is the main source of official student data. Relevant documents
+        are transmitted to the EDRMS for secure storage, version control, and compliance with archival policies.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Enrolment forms</li>
+        <li>Transcripts</li>
+        <li>Graduation certificates</li>
+        <li>Student document references</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Documents transmitted to EDRMS become the institutional archival copy; version control and retention policies in EDRMS govern the lifecycle of these records independently of SIS.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F024" class="blog-article anchor-scroll">
+      <h3>F024: EDRMS to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Archived record confirmations, document links, and access logs
+        &nbsp;|&nbsp; <strong>From:</strong> EDRMS &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> After documents are archived or updated in the EDRMS, it sends relevant status
+        information or version links back to Student Records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Archived records</li>
+        <li>Retention policies</li>
+        <li>Document links</li>
+        <li>Access logs</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Document links returned here allow registry staff and students to access archived records from within SIS without duplicating the stored copy.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F025" class="blog-article anchor-scroll">
+      <h3>F025: Student Records to Online ID Verification</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student identity data and verification request &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Online ID Verification</div>
+      <p><strong>Description:</strong> Student Records initiates ID verification checks by sending essential student
+        data and relevant documentation to the Online ID Verification service.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student profiles</li>
+        <li>Enrolment records</li>
+        <li>Identity documents</li>
+        <li>Verification metadata</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — ID verification is typically required at enrolment; the outcome (F026) must be received and recorded in SIS before the student record can be fully activated.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F026" class="blog-article anchor-scroll">
+      <h3>F026: Online ID Verification to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Verification outcome, confidence scores, and fraud flags
+        &nbsp;|&nbsp; <strong>From:</strong> Online ID Verification &nbsp;|&nbsp; <strong>To:</strong> Student Records
+      </div>
+      <p><strong>Description:</strong> Once the verification process is completed, the Online ID Verification service
+        sends the outcome, along with supporting details, back to Student Records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Verification status</li>
+        <li>Confidence scores</li>
+        <li>Document links</li>
+        <li>Pending flags</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — A failed or fraudulent verification result should trigger a hold in SIS; institutions must not activate a student record where identity cannot be confirmed.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F027" class="blog-article anchor-scroll">
+      <h3>F027: Student Records to Business Intelligence</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student performance, enrolment, and progression data
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Business Intelligence
+      </div>
+      <p><strong>Description:</strong> Student Records provides the Business Intelligence platform with structured
+        extracts of student performance, enrolment volumes, module outcomes, and retention data.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Performance extracts</li>
+        <li>Enrolment volumes</li>
+        <li>Module outcomes</li>
+        <li>Retention indicators</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — BI analytics are only as reliable as the underlying SIS data; quality issues in SIS propagate directly into institutional reporting and statutory benchmarking outputs.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F028" class="blog-article anchor-scroll">
+      <h3>F028: Business Intelligence to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> At-risk flags and predictive intervention alerts &nbsp;|&nbsp;
+        <strong>From:</strong> Business Intelligence &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> Business Intelligence is the system of record for the analytical process. Once a
+        flag is written to Student Records, SIS becomes the system of record for the intervention record.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>At-risk flags</li>
+        <li>Predictive alerts</li>
+        <li>Intervention indicators</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — BI generates the at-risk flag analytically; SIS becomes the system of record for the intervention, tracking whether pastoral action has been taken and by whom.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F029" class="blog-article anchor-scroll">
+      <h3>F029: Student Records to Data Warehouse</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Bulk student data extracts for longitudinal warehousing
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Data Warehouse</div>
+      <p><strong>Description:</strong> Student Records provides the Data Warehouse with full and incremental extracts of
+        student data, including enrolment history, academic outcomes, module registrations, and demographic records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Historical enrolment extracts</li>
+        <li>Academic outcomes</li>
+        <li>Module registrations</li>
+        <li>Demographic data</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — For HESA and statutory returns, completeness of historical SIS data in the warehouse is a compliance dependency; extract frequency should align with reporting cycles.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F030" class="blog-article anchor-scroll">
+      <h3>F030: Data Warehouse to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Data quality reports and reconciliation alerts &nbsp;|&nbsp;
+        <strong>From:</strong> Data Warehouse &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> The Data Warehouse performs cross-system reconciliation and data quality checks.
+        Discrepancy reports and data quality alerts are returned to Student Records to support record accuracy and audit
+        readiness.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Data quality reports</li>
+        <li>Reconciliation exceptions</li>
+        <li>Stewardship actions</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Quality alerts from the warehouse are diagnostic, not authoritative corrections; discrepancies should be investigated and resolved at source in SIS.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F031" class="blog-article anchor-scroll">
+      <h3>F031: Student Records to Stud Eval Teach Soft</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Module roster and student registration data for survey
+        distribution &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Stud Eval
+        Teach Soft</div>
+      <p><strong>Description:</strong> Student Records provides the Student Evaluation of Teaching system with the
+        authoritative list of students registered on each module, enabling targeted and timely survey distribution.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Module rosters</li>
+        <li>Survey cohorts</li>
+        <li>Registration status</li>
+        <li>Distribution windows</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Survey distribution must be based on current SIS registration data; students no longer registered on a module should not receive feedback requests.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F032" class="blog-article anchor-scroll">
+      <h3>F032: Stud Eval Teach Soft to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Survey completion rates and aggregated feedback scores
+        &nbsp;|&nbsp; <strong>From:</strong> Stud Eval Teach Soft &nbsp;|&nbsp; <strong>To:</strong> Student Records
+      </div>
+      <p><strong>Description:</strong> Once surveys close, the Student Evaluation system returns completion statistics
+        and aggregated module-level feedback scores to Student Records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Response rates</li>
+        <li>Aggregated feedback</li>
+        <li>Action tracking indicators</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Individual responses are not attributed to student records and remain anonymised; aggregated scores returned to SIS support quality assurance reporting cycles.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F033" class="blog-article anchor-scroll">
+      <h3>F033: Student Records to HR</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Graduate Teaching Assistant records and student-staff roles
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> HR</div>
+      <p><strong>Description:</strong> Student Records provides HR with the details of students holding dual roles, such
+        as Graduate Teaching Assistants, research assistants, or student ambassadors.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Dual-role student records</li>
+        <li>GTA details</li>
+        <li>Student-staff relationships</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Students in dual roles require both a student record and an employment record; this flow initiates the HR process including right-to-work checks that must complete before payment can be processed.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F034" class="blog-article anchor-scroll">
+      <h3>F034: HR to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Academic supervisor and personal tutor assignments
+        &nbsp;|&nbsp; <strong>From:</strong> HR &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> HR is the system of record for the staff assignment process. Once an assignment
+        is confirmed, the outcome flows to Student Records, which becomes the system of record for the academic
+        relationship as it affects the student.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Supervisor assignments</li>
+        <li>Personal tutor mappings</li>
+        <li>Academic adviser relationships</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — HR owns the staff assignment process; SIS holds the student-facing academic relationship. Gaps in supervisor or tutor assignment in SIS affect pastoral support tracking and research degree milestone management.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F035" class="blog-article anchor-scroll">
+      <h3>F035: Student Records to Payroll</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Bursary-eligible student records and GTA payment authorisations
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Payroll</div>
+      <p><strong>Description:</strong> Student Records provides Payroll with authorised lists of students eligible for
+        bursaries, hardship funds, or stipend payments, along with GTA hours approved for payment.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Bursary eligibility</li>
+        <li>Hardship payments</li>
+        <li>Stipend/GTA payment authorisations</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Payroll must verify current enrolment status from this flow before processing bursary or GTA payments; payment to a student who has withdrawn creates an overpayment liability.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F036" class="blog-article anchor-scroll">
+      <h3>F036: Payroll to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Bursary and stipend payment confirmations &nbsp;|&nbsp;
+        <strong>From:</strong> Payroll &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> Payroll confirms to Student Records when bursary, stipend, or hardship payments
+        have been processed.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Payment confirmations</li>
+        <li>Bursary and stipend history</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Payment confirmations in SIS support financial aid audit trails and are required evidence for compliance with the conditions attached to bursary funding agreements.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F037" class="blog-article anchor-scroll">
+      <h3>F037: Student Records to CRIS</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Research student enrolment and researcher profile data
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> CRIS</div>
+      <p><strong>Description:</strong> Student Records provides the Current Research Information System with enrolment
+        data for postgraduate research students.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Research student enrolments</li>
+        <li>Researcher profile seed data</li>
+        <li>Supervisor links</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — CRIS researcher profiles must reflect confirmed SIS enrolment; students who have withdrawn should not appear as active researchers in REF compliance outputs.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F038" class="blog-article anchor-scroll">
+      <h3>F038: CRIS to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Research degree milestones and publication records
+        &nbsp;|&nbsp; <strong>From:</strong> CRIS &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> CRIS returns research progression milestones — such as confirmation of
+        registration, thesis submission, and viva outcomes — along with publication records to Student Records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Research milestones</li>
+        <li>Thesis submission and viva outcomes</li>
+        <li>Publication records</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Research milestones returned here are part of the academic record; thesis submission and viva outcomes feed progression monitoring and appear in HESA statutory data returns.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F039" class="blog-article anchor-scroll">
+      <h3>F039: Student Records to Research Proposals</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student researcher eligibility and supervisor assignment data
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Research Proposals</div>
+      <p><strong>Description:</strong> Student Records provides Research Proposals with verified details of students
+        named on grant applications, their enrolment status, programme of study, and assigned supervisors.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Eligibility checks</li>
+        <li>Research student status</li>
+        <li>Supervisor assignment data</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Funder eligibility checks require confirmed enrolment status; grant applications must not include students whose SIS status is unconfirmed, suspended, or lapsed.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F040" class="blog-article anchor-scroll">
+      <h3>F040: Research Proposals to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Funded research studentship award records &nbsp;|&nbsp;
+        <strong>From:</strong> Research Proposals &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> Research Proposals is the system of record for the funding process. Once a
+        studentship is confirmed, the award outcome flows to Student Records, which becomes the system of record for
+        what that funding means for the student academically and financially.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Studentship awards</li>
+        <li>Funder details</li>
+        <li>Award conditions</li>
+        <li>Fee-liability implications</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Studentship funding records in SIS affect fee liability; a fully funded studentship should suppress or offset the fee charge in Finance and must be reflected before billing is processed.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F041" class="blog-article anchor-scroll">
+      <h3>F041: Student Records to Content Mgmt Systems</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student cohort and programme data for content personalisation
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Content Mgmt Systems
+      </div>
+      <p><strong>Description:</strong> Student Records provides the Content Management System with cohort, programme,
+        and faculty data to enable targeted and personalised content delivery.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Cohort data</li>
+        <li>Programme and faculty segmentation</li>
+        <li>Personalisation attributes</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Content personalisation depends on accurate cohort segmentation from SIS; stale or incorrect data here results in students receiving irrelevant or misdirected institutional communications.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F042" class="blog-article anchor-scroll">
+      <h3>F042: Content Mgmt Systems to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Published regulatory and policy notifications &nbsp;|&nbsp;
+        <strong>From:</strong> Content Mgmt Systems &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> The CMS notifies Student Records when significant regulatory, policy, or
+        procedural documents are published that require annotation against student records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Policy publication notices</li>
+        <li>Regulatory change notifications</li>
+        <li>Acknowledgement triggers</li>
+      </ul>
+      <p><strong>Flow type:</strong> SOR intake — SIS acquires a compliance record that a policy or regulatory document has been published; this enables institutions to demonstrate students have been notified of changes relevant to their student contract obligations.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F043" class="blog-article anchor-scroll">
+      <h3>F043: Student Records to IT Service Mgmt</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student identity and account data for incident context
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> IT Service Mgmt</div>
+      <p><strong>Description:</strong> Student Records provides the IT Service Management platform with student
+        identity, enrolment status, and system access details.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student identity</li>
+        <li>Service entitlement context</li>
+        <li>Account status indicators</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Service desk staff should access student context from SIS rather than maintaining local records, ensuring incident management is based on the authoritative record.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F044" class="blog-article anchor-scroll">
+      <h3>F044: IT Service Mgmt to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Service request outcomes affecting student account status
+        &nbsp;|&nbsp; <strong>From:</strong> IT Service Mgmt &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> ITSM notifies Student Records of resolved service requests or incidents that
+        result in changes to a student&#x27;s account status.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Service request outcomes</li>
+        <li>Account status changes</li>
+        <li>Data correction outcomes</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Account changes completed via ITSM must be reflected in SIS to ensure student-facing systems display the correct access and account state.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F045" class="blog-article anchor-scroll">
+      <h3>F045: UCAS to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Application data, offer decisions, and clearing records
+        &nbsp;|&nbsp; <strong>From:</strong> UCAS &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> UCAS transmits applicant data, including personal details, qualification records,
+        programme preferences, and offer/acceptance decisions to Student Records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Applicant demographics</li>
+        <li>Programme preferences</li>
+        <li>Qualification records</li>
+        <li>Offer and acceptance decisions</li>
+      </ul>
+      <p><strong>Flow type:</strong> Statutory / SOR intake — UCAS is the statutory admissions body for UK undergraduate entry; data quality at this intake point determines the accuracy of the SIS record from the point of enrolment.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F046" class="blog-article anchor-scroll">
+      <h3>F046: Student Records to UCAS</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Enrolment confirmation and withdrawal notifications
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> UCAS</div>
+      <p><strong>Description:</strong> Student Records confirms successful enrolment back to UCAS once an applicant has
+        registered, and notifies UCAS of withdrawals, deferrals, or no-shows.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Enrolment confirmations</li>
+        <li>Withdrawals</li>
+        <li>Deferrals</li>
+        <li>No-show notifications</li>
+      </ul>
+      <p><strong>Flow type:</strong> Statutory — Failure to notify UCAS of withdrawals or no-shows in a timely manner may prevent other applicants from taking the place through Clearing, with operational and reputational consequences.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F047" class="blog-article anchor-scroll">
+      <h3>F047: Student Records to HESA</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Statutory student data return &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> HESA</div>
+      <p><strong>Description:</strong> Student Records submits the annual statutory HESA Student record return, covering
+        enrolled students, programme details, module registrations, qualifications awarded, and demographic data.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student return data</li>
+        <li>Programme and module records</li>
+        <li>Qualifications awarded</li>
+        <li>Demographic fields</li>
+      </ul>
+      <p><strong>Flow type:</strong> Statutory — Annual submission is a legal requirement; late or inaccurate data affects institutional funding allocation, sector benchmarking, and may trigger scrutiny from the Office for Students.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F048" class="blog-article anchor-scroll">
+      <h3>F048: HESA to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Validation reports and HESA student identifiers &nbsp;|&nbsp;
+        <strong>From:</strong> HESA &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> HESA is the authority for assigning student identifiers and validating statutory
+        submission data. Once identifiers are assigned and validation outcomes are returned, Student Records becomes the
+        system of record for storing and propagating the HESA student identifier.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Validation results</li>
+        <li>HESA identifiers</li>
+        <li>Error notifications</li>
+      </ul>
+      <p><strong>Flow type:</strong> Statutory / SOR intake — The HESA student identifier must be written back to SIS and used in all subsequent statutory submissions and inter-institutional exchanges; a missing identifier creates compliance risk across multiple downstream processes.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F049" class="blog-article anchor-scroll">
+      <h3>F049: Student Records to Student Loans Company</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Enrolment confirmation for tuition fee and maintenance loan
+        release &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Student Loans
+        Company</div>
+      <p><strong>Description:</strong> Student Records confirms to the Student Loans Company that an eligible student is
+        enrolled and attending, triggering the release of tuition fee loans to the institution and maintenance loan
+        payments to the student.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Enrolment confirmation</li>
+        <li>Attendance confirmation</li>
+        <li>Fee details</li>
+      </ul>
+      <p><strong>Flow type:</strong> Statutory — Failure to confirm enrolment will suspend tuition fee loan release to the institution and maintenance loan payments to the student; accuracy and timeliness are critical to institutional cash flow and student financial welfare.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F050" class="blog-article anchor-scroll">
+      <h3>F050: Student Loans Company to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Loan entitlement, payment status, and overpayment notifications
+        &nbsp;|&nbsp; <strong>From:</strong> Student Loans Company &nbsp;|&nbsp; <strong>To:</strong> Student Records
+      </div>
+      <p><strong>Description:</strong> The Student Loans Company is the system of record for the loan process. Once a
+        loan decision or payment event occurs, Student Records becomes the system of record for the fee liability and
+        financial standing implications for the student.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Loan entitlement</li>
+        <li>Payment status</li>
+        <li>Overpayment notifications</li>
+        <li>Status changes</li>
+      </ul>
+      <p><strong>Flow type:</strong> Statutory / Outcome confirmation — Overpayment notifications require prompt action in both SIS and Finance; unrecovered overpayments become a liability and can affect the student's future loan entitlement.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F051" class="blog-article anchor-scroll">
+      <h3>F051: Student Records to UK Visas &amp; Immigration</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> CAS creation requests and attendance compliance data
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> UK Visas &amp;
+        Immigration</div>
+      <p><strong>Description:</strong> Student Records provides UKVI with Confirmation of Acceptance for Studies
+        creation requests for international students requiring a Student visa, along with ongoing attendance monitoring
+        data required under the institution&#x27;s sponsor licence obligations.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>CAS requests</li>
+        <li>Attendance compliance data</li>
+        <li>Change-of-circumstance triggers</li>
+      </ul>
+      <p><strong>Flow type:</strong> Statutory — Inaccurate or untimely attendance reporting under the Student visa route can result in suspension of the institution's sponsor licence, affecting all sponsored international students.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F052" class="blog-article anchor-scroll">
+      <h3>F052: UK Visas &amp; Immigration to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Visa status updates and sponsor compliance alerts &nbsp;|&nbsp;
+        <strong>From:</strong> UK Visas &amp; Immigration &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> UKVI notifies the institution of changes to a student&#x27;s visa status,
+        including grants, refusals, curtailments, and compliance alerts.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Visa status changes</li>
+        <li>Compliance alerts</li>
+        <li>Sponsor notifications</li>
+      </ul>
+      <p><strong>Flow type:</strong> Statutory / SOR intake — Visa status changes must be acted upon promptly; failure to follow up on curtailment or compliance alerts is a sponsor licence breach with potential consequences for the entire international student cohort.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F053" class="blog-article anchor-scroll">
+      <h3>F053: Student Records to Student Wellbeing &amp; Disability</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student profiles, disability declarations, and academic records
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Student Wellbeing &amp;
+        Disability</div>
+      <p><strong>Description:</strong> Student Records provides the Student Wellbeing and Disability system with core
+        student data, including declared disabilities, programme details, academic performance indicators, and any
+        existing flags or holds.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student profiles</li>
+        <li>Disability declarations</li>
+        <li>Academic context</li>
+        <li>Existing flags and holds</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Wellbeing must work from SIS data to ensure casework is grounded in the authoritative academic record; independently maintained student data in Wellbeing creates inconsistency risk and support gaps.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F055" class="blog-article anchor-scroll">
+      <h3>F055: Virtual Learning Env to Business Intelligence</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Learning analytics and digital engagement data &nbsp;|&nbsp;
+        <strong>From:</strong> Virtual Learning Env &nbsp;|&nbsp; <strong>To:</strong> Business Intelligence</div>
+      <p><strong>Description:</strong> The VLE provides the Business Intelligence platform with detailed learning
+        analytics, including login frequency, content access patterns, assessment submission behaviours, and discussion
+        forum engagement.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Login analytics</li>
+        <li>Content access</li>
+        <li>Assessment behaviour</li>
+        <li>Forum engagement</li>
+      </ul>
+      <p><strong>Flow type:</strong> Lateral — Does not affect the student record; its value is in enriching retention and engagement analysis beyond what attendance and grades alone reveal.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F056" class="blog-article anchor-scroll">
+      <h3>F056: Attendance Monitoring to Business Intelligence</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Attendance trends and engagement analytics &nbsp;|&nbsp;
+        <strong>From:</strong> Attendance Monitoring &nbsp;|&nbsp; <strong>To:</strong> Business Intelligence</div>
+      <p><strong>Description:</strong> Attendance Monitoring provides the BI platform with aggregated and individual
+        attendance trend data, absence patterns, and engagement scores.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Attendance trends</li>
+        <li>Absence patterns</li>
+        <li>Engagement scores</li>
+      </ul>
+      <p><strong>Flow type:</strong> Lateral — Combined with VLE engagement data (F055) and SIS academic outcomes (F027), this feed enables multi-dimensional early-warning analysis supporting student retention strategy.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F057" class="blog-article anchor-scroll">
+      <h3>F057: Data Warehouse to Business Intelligence</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Consolidated multi-system data feeds for analytics
+        &nbsp;|&nbsp; <strong>From:</strong> Data Warehouse &nbsp;|&nbsp; <strong>To:</strong> Business Intelligence
+      </div>
+      <p><strong>Description:</strong> The Data Warehouse provides the BI platform with consolidated, cleansed, and
+        historicised data drawn from multiple source systems including Student Records, Finance, HR, and the VLE.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Historicised cross-system data</li>
+        <li>Finance and HR metrics</li>
+        <li>Analytics-ready datasets</li>
+      </ul>
+      <p><strong>Flow type:</strong> Lateral — The warehouse is the primary source for strategic and regulatory reporting; BI tools should draw from DW rather than directly from transactional systems to avoid load and consistency issues.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F058" class="blog-article anchor-scroll">
+      <h3>F058: CRM to Enterprise Web Portal</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Personalised communications and targeted content &nbsp;|&nbsp;
+        <strong>From:</strong> CRM &nbsp;|&nbsp; <strong>To:</strong> Enterprise Web Portal</div>
+      <p><strong>Description:</strong> The CRM system pushes personalised communications, targeted notifications, and
+        campaign content to the Enterprise Web Portal based on student segment, lifecycle stage, or engagement profile.
+      </p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Personalised messages</li>
+        <li>Campaign content</li>
+        <li>Audience segmentation</li>
+      </ul>
+      <p><strong>Flow type:</strong> Lateral — Portal content driven by CRM must not contradict data sourced from SIS; content governance should ensure the two channels are coordinated, particularly for enrolment status and academic information.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F059" class="blog-article anchor-scroll">
+      <h3>F059: Student Records to Virtual Learning Env</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Approved adjustment outcomes for course content and assessment
+        delivery &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Virtual
+        Learning Env</div>
+      <p><strong>Description:</strong> Student Records distributes approved reasonable adjustment outcomes to the VLE.
+        The VLE must consume adjustment data from Student Records, not directly from the Wellbeing system, to ensure a
+        single consistent and auditable record. Adjustments distributed include extended submission deadlines,
+        alternative assessment formats, accessible content requirements, and assessment accommodations.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Extended deadlines</li>
+        <li>Alternative assessment formats</li>
+        <li>Accessibility requirements</li>
+        <li>Assessment accommodations</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — VLE must not receive adjustment data directly from Wellbeing; SIS is the sole distribution point to preserve a single consistent and auditable record across all downstream systems.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F060" class="blog-article anchor-scroll">
+      <h3>F060: Student Records to Attendance Monitoring</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Approved attendance adjustment outcomes &nbsp;|&nbsp;
+        <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Attendance Monitoring</div>
+      <p><strong>Description:</strong> Student Records distributes approved attendance adjustment outcomes to Attendance
+        Monitoring. Attendance Monitoring must consume adjustment data from Student Records, not directly from the
+        Wellbeing system.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Adjusted thresholds</li>
+        <li>Exemptions</li>
+        <li>Alert suspension dates</li>
+        <li>Return-to-study markers</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Attendance Monitoring must not receive adjustment data directly from Wellbeing; threshold adjustments not sourced from SIS create inconsistency risk, particularly for UKVI attendance compliance monitoring.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F061" class="blog-article anchor-scroll">
+      <h3>F061: Student Records to Exam Scheduling</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student exam entries, module registrations, and approved
+        examination accommodations &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp;
+        <strong>To:</strong> Exam Scheduling</div>
+      <p><strong>Description:</strong> Student Records provides the Exam Scheduling system with the data required for
+        operational examination delivery: the authoritative list of students entered for each assessment, their
+        programme and level details, and approved physical examination accommodations held in Student Records.
+        Exceptional circumstances flags and academic governance data are surfaced to the Exam Board via Student Records
+        board preparation, not via Exam Scheduling.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Exam entries</li>
+        <li>Module registrations</li>
+        <li>Accommodation requirements</li>
+        <li>Candidate data</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Physical examination accommodations must be sourced from SIS, which holds the approved outcome from Wellbeing; Exam Scheduling does not determine accommodation eligibility and must not maintain its own adjustment records.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F062" class="blog-article anchor-scroll">
+      <h3>F062: Exam Scheduling to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Finalised exam timetables, seating plans, and candidate numbers
+        &nbsp;|&nbsp; <strong>From:</strong> Exam Scheduling &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> The Exam Scheduling system returns finalised examination timetables, candidate
+        seating assignments, and candidate numbers to Student Records for publication via the student portal. Academic
+        outcomes are returned to Student Records by the Exam Board following ratification, not by Exam Scheduling.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Exam timetables</li>
+        <li>Seating plans</li>
+        <li>Candidate numbers</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Academic outcomes are returned by the Exam Board (F065), not by Exam Scheduling; this flow covers logistics only and does not affect the student academic record.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F063" class="blog-article anchor-scroll">
+      <h3>F063: Student Wellbeing &amp; Disability to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Approved reasonable adjustment outcomes &nbsp;|&nbsp;
+        <strong>From:</strong> Student Wellbeing &amp; Disability &nbsp;|&nbsp; <strong>To:</strong> Student Records
+      </div>
+      <p><strong>Description:</strong> The Student Wellbeing and Disability system is the system of record for the
+        reasonable adjustment process. Reasonable adjustments cover ongoing accommodations for disability or long-term
+        health conditions, including DSA entitlements, examination accommodations, and, where applicable,
+        system-enforced operational rule treatments such as late penalty suppression or extended submission windows.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Adjustment categories</li>
+        <li>DSA entitlements</li>
+        <li>Examination accommodations</li>
+        <li>Rule-treatment indicators</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — WELL owns the adjustment case process; SIS owns the academic-operational effect. No downstream system should receive adjustment data directly from Wellbeing.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F064" class="blog-article anchor-scroll">
+      <h3>F064: Student Records to Exam Board</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Board data, candidate result profiles, exceptional
+        circumstances outcomes, approved adjustment indicators, misconduct outcomes, and calculated recommendations
+        &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Exam Board</div>
+      <p><strong>Description:</strong> Student Records prepares and presents the complete dataset required for formal
+        Exam Board consideration. This includes module marks aggregated from all assessment sources, pre-board
+        calculated profiles and degree classification recommendations, approved exceptional circumstances outcomes,
+        approved reasonable adjustment indicators where relevant to board visibility, and academic misconduct outcomes.
+      </p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Board data pack</li>
+        <li>Candidate profiles</li>
+        <li>Classification recommendations</li>
+        <li>Exceptional circumstances and misconduct indicators</li>
+      </ul>
+      <p><strong>Flow type:</strong> Governance prerequisite — All data presented to the Exam Board must originate from SIS; board decisions made on data not sourced from the authoritative record are procedurally vulnerable under institutional regulations.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F065" class="blog-article anchor-scroll">
+      <h3>F065: Exam Board to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Ratified academic decisions and board outcomes &nbsp;|&nbsp;
+        <strong>From:</strong> Exam Board &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> The Exam Board returns formally approved academic decisions to Student Records,
+        which becomes the authoritative and locked record of all ratified outcomes.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Ratified marks</li>
+        <li>Progression decisions</li>
+        <li>Award classifications</li>
+        <li>Resit and condonement outcomes</li>
+      </ul>
+      <p><strong>Flow type:</strong> Governance prerequisite / SOR intake — Record is locked on receipt; no amendment is possible without a formal academic appeal. SIS then propagates confirmed outcomes to Finance, HESA, and SLC as required.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F066" class="blog-article anchor-scroll">
+      <h3>F066: Student Wellbeing &amp; Disability to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Approved exceptional circumstances outcomes &nbsp;|&nbsp;
+        <strong>From:</strong> Student Wellbeing &amp; Disability &nbsp;|&nbsp; <strong>To:</strong> Student Records
+      </div>
+      <p><strong>Description:</strong> The Student Wellbeing and Disability system is the system of record for the
+        exceptional circumstances process — managing student submissions of personal, medical, or compassionate
+        circumstances, reviewing evidence, and determining whether a claim is upheld.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Exceptional circumstances claims</li>
+        <li>Evidence outcomes</li>
+        <li>Board-facing flags</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Exceptional circumstances outcomes must reach SIS before board papers are prepared (F064); a claim not recorded in SIS at board paper generation cannot be retrospectively considered without a formal process.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F067" class="blog-article anchor-scroll">
+      <h3>F067: Student Records to External Examiner</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Assessment sample access, candidate profiles, and pre-board
+        calculations for external review &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp;
+        <strong>To:</strong> External Examiner</div>
+      <p><strong>Description:</strong> Student Records provides or coordinates access for the External Examiner to the
+        data required to carry out their standards assurance role prior to and during the Exam Board.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Sample scripts access</li>
+        <li>Candidate profiles</li>
+        <li>Pre-board calculations</li>
+        <li>Borderline case indicators</li>
+      </ul>
+      <p><strong>Flow type:</strong> Governance prerequisite — The External Examiner must receive data with sufficient lead time for meaningful scrutiny; this flow must complete before the board meets to satisfy external examining obligations.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F068" class="blog-article anchor-scroll">
+      <h3>F068: External Examiner to Exam Board</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Standards assurance confirmation and ratification input
+        &nbsp;|&nbsp; <strong>From:</strong> External Examiner &nbsp;|&nbsp; <strong>To:</strong> Exam Board</div>
+      <p><strong>Description:</strong> The External Examiner provides the Exam Board with independent standards
+        assurance commentary, including scrutiny of marking standards, commentary on borderline or contentious cases,
+        and confirmation that outcomes are fair and comparable with sector expectations.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Standards assurance commentary</li>
+        <li>Sign-off status</li>
+        <li>Ratification input</li>
+      </ul>
+      <p><strong>Flow type:</strong> Governance prerequisite — External Examiner confirmation is a prerequisite for formal ratification; this flow must complete before the Exam Board can return ratified outcomes to Student Records via F065.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F069" class="blog-article anchor-scroll">
+      <h3>F069: Academic Integrity to Student Records</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Academic misconduct outcomes and penalties &nbsp;|&nbsp;
+        <strong>From:</strong> Academic Integrity &nbsp;|&nbsp; <strong>To:</strong> Student Records</div>
+      <p><strong>Description:</strong> The Academic Integrity system is the system of record for academic misconduct
+        investigations and decisions. Once a case is concluded, the confirmed outcome and any associated penalty are
+        transmitted to Student Records.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Misconduct outcomes</li>
+        <li>Penalties</li>
+        <li>Case closure references</li>
+      </ul>
+      <p><strong>Flow type:</strong> Outcome confirmation — Misconduct outcomes must be recorded in SIS before board papers are prepared (F064); a penalty not yet in SIS cannot be surfaced to the Exam Board for classification consideration.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section id="F070" class="blog-article anchor-scroll">
+      <h3>F070: Student Records to Academic Integrity</h3>
+      <div class='flow-meta'><strong>Flow name:</strong> Student identity, module registrations, and submission context for misconduct case management &nbsp;|&nbsp; <strong>From:</strong> Student Records &nbsp;|&nbsp; <strong>To:</strong> Academic Integrity</div>
+      <p><strong>Description:</strong> Student Records provides the Academic Integrity system with the student identity data, module and assessment registrations, and submission records required to initiate and manage misconduct cases. Academic Integrity is the system of record for the investigation and decision process; Student Records is the system of record for the outcome.</p>
+      <p><strong>Typical data exchanged:</strong></p>
+      <ul class='data-list'>
+        <li>Student identity</li>
+        <li>Module and assessment registrations</li>
+        <li>Submission records and timestamps</li>
+        <li>Enrolment status</li>
+      </ul>
+      <p><strong>Flow type:</strong> SIS distribution — Case management in Academic Integrity must be grounded in the authoritative SIS record of enrolment and submission; independently maintained student data in AI creates inconsistency and audit trail risk.</p>
+      <a href="#flows">Back to Flows</a>
+  </section>
+  <section class="blog-article">
+<p>© 2026 RevelationCore. Licensed under <a href='https://creativecommons.org/licenses/by-nc/4.0/' target='_blank'>CC BY-NC 4.0</a> — free to use, share, and adapt for non-commercial purposes with attribution. Commercial use prohibited. | <a href='https://revelationcore.com'>revelationcore.com</a></p>
+    <p>This reference is a generalised architecture model for UK higher education institutions and should be adapted to
+      local systems, regulations, and governance practice before implementation use.</p>
+  </section>
+</main>
