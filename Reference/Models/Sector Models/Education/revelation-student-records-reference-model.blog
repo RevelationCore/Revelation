@@ -9,9 +9,9 @@
       education view spanning operational systems, statutory bodies, student support processes, examination operations,
       and academic governance.</p>
     <p>You can explore the interactive model here: <a
-        href='https://www.revelationcore.com/beta/index.html?model=/beta/reference/models/revelation-student-records-reference-model.json'><strong>View
+        href='https://www.revelationcore.com/app/index.html?model=/app/reference/models/revelation-student-records-reference-model.json'><strong>View
           the model in the Revelation EA tool</strong></a>.</p><img class='hero-image'
-      src='https://revelationcore.com/assets/svg/he-enterprise-reference-model-for-student-records.svg'
+      src='https://revelationcore.com/assets/svg/revelation-student-records-enterprise-reference-model-2.1.svg'
       alt='Higher Education Student Records Enterprise Reference Model'>
   </section>
   <section class="blog-article">
@@ -39,7 +39,6 @@
       <li><strong>Academic governance made explicit:</strong> the model now distinguishes between systems that process
         and present data and actors that make formal academic decisions, supported by Exam Board and External Examiner
         flows.</li>
-      <li><strong>Clearer student context treatment:</strong> reasonable adjustments and exceptional circumstances are modelled as distinct flows, with Student Records as the controlled distribution point for approved outcomes.</li>
     </ul>
   </section>
   <section class="blog-article">
@@ -84,6 +83,22 @@
     <p>This model represents a generalised UK higher education architecture. Individual institutions will vary from this pattern. Some operate more lateral data flows between systems, with less centralisation through the SIS. Some have fewer or more systems, or use product suites that consolidate multiple capabilities. Some have integration middleware that alters the physical routing of data. The model is a reference for mapping, gap analysis, and programme planning — not a normative prescription. Institutions should adapt it to reflect their specific systems, history, and governance practice.</p>
     <h3>Nature of information flows</h3>
     <p>Flows in this model are logical rather than technical. The physical implementation of any flow may be a real-time API integration, a scheduled batch extract, a portal-based self-service action, a manual process carried out by registry or administrative staff, or an electronic file transfer. The model does not prescribe integration technology; it establishes what data should flow between which systems and who owns each element of the student record.</p>
+  </section>
+  <section class="blog-article">
+    <h2>Applying the Model Locally</h2>
+    <p>The reference model is a starting point, not a deliverable. Its value is realised when institutions use it as a lens against their own landscape — comparing what is modelled here against what they actually have, identifying gaps, and scoping the work needed to close them.</p>
+    <p>A typical application follows a progression from orientation to execution:</p>
+    <h3>Domain and system identification</h3>
+    <p>Begin by mapping the reference model against your institution's actual application inventory. Identify which systems in the reference model you operate, which capabilities are served by different products, and where there are genuine gaps — domains present in the reference model but not yet covered locally. This gives you a scoped, institution-specific version of the model as a baseline.</p>
+    <h3>Business analysis and requirements</h3>
+    <p>For each domain or integration gap identified, use the flow descriptions in this reference as a starting point for business analysis. The flow type classifications — SOR intake, SIS distribution, outcome confirmation, statutory — help orient conversations about data ownership and process boundaries. Work with domain leads to confirm what data is exchanged, who owns it, and what business rules govern it in your local context.</p>
+    <h3>Functional flows</h3>
+    <p>Translate the logical flows in the reference model into institution-specific functional flows. These describe what happens in your processes, using your system names, your data structures, and your business rules. Functional flows are the bridge between the reference model and your detailed design — they confirm the scope of each integration and surface dependencies before implementation begins.</p>
+    <h3>Detailed as-is and to-be modelling</h3>
+    <p>Where significant change is planned — a SIS replacement, an integration remediation, or a new domain capability — develop detailed as-is and to-be models for the affected scope. This may include process models, data flow diagrams, and sequence diagrams that describe the precise message exchange, trigger conditions, error handling, and data transformation for each integration. Revelation supports this progression from logical reference model through to detailed design artefacts.</p>
+    <h3>Transition roadmap and work packages</h3>
+    <p>Use the scoped system inventory and detailed models to build a transition roadmap. Group related integrations and domain changes into work packages that can be sequenced, resourced, and governed independently. Statutory flows such as HESA, SLC, and UKVI typically carry fixed delivery deadlines and should be identified early. Core SIS integrations — VLE, Finance, IAM — are usually foundational and will unblock other work packages downstream. The reference model's flow groupings provide a natural starting point for work package boundaries.</p>
+
     <div class='toc'>
       <h2>Contents</h2>
       <div class='toc-section'>

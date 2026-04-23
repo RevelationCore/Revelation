@@ -3,7 +3,9 @@
     "allow": [
       "Bash(node -e \":*)",
       "Bash(python transform_blog.py)",
-      "Bash(python -c \":*)"
+      "Bash(python -c \":*)",
+      "Bash(python -m pip install cairosvg --quiet)",
+      "Bash(python -c \"import cairosvg; cairosvg.svg2png\\(url=''c:/Users/steve/Development/mxgraph/revelation-models/sandpit/Reference/Models/Sector Models/Education/revelation-student-records-enterprise-reference-model-2.1.svg'', write_to=''c:/Users/steve/Development/mxgraph/revelation-models/sandpit/Reference/Models/Sector Models/Education/revelation-student-records-enterprise-reference-model-2.1.png'', scale=2\\); print\\(''done''\\)\")"
     ]
   }
 }
