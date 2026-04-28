@@ -1,106 +1,101 @@
-# Revelation Models
+# Revelation
 
-This repository mirrors the Revelation EA model catalog referenced by `models.json`,
-with each model stored under `reference/models` to keep URLs stable and navigable.
+**The architecture model format your AI can read, write, and reason about.**
 
-Base URL used for source downloads:
-`https://revelationcore.github.io/Revelation/`
+![License](https://img.shields.io/badge/license-Apache%202.0-blue) ![Models](https://img.shields.io/badge/reference%20models-47%2B-brightgreen) ![Schema](https://img.shields.io/badge/schema-JSON%20Schema%20Draft%207-orange)
 
-## Repository structure
+---
+
+## What it is
+
+Revelation converts a structured JSON model into architecture diagrams across multiple frameworks: C4, ArchiMate, BPMN-Lite, Sequence, ER, and Flowchart. The model lives in a flat JSON file in your repo — no proprietary format, no login, no data leaves your machine. Because it is plain JSON, any LLM can generate, analyse, or transform a Revelation model without custom tooling.
+
+---
+
+## The JSON model
+
+```json
+{
+  "model": {
+    "TITLE": { "value": "Basic Start Model" },
+    "AUTHOR": { "value": "Steve White", "readOnly": "true" },
+    "MODELTYPE": { "value": "C4", "inputType": "select", "refData": "MODELTYPE" },
+    "DESCRIPTION": {
+      "value": "Basic starter model demonstrating simple systems and interactions",
+      "inputType": "textarea"
+    },
+    "LAYOUT": { "value": "VerticalFlow", "inputType": "select", "refData": "LAYOUTTYPE" }
+  },
+  "systems": [
+    { "ID": "SYS1", "TEXT": "System 1", "TYPE": "SYSTEM" },
+    { "ID": "SYS2", "TEXT": "System 2", "TYPE": "SYSTEM" },
+    { "ID": "ACT1", "TEXT": "Actor 1",  "TYPE": "ACTOR" },
+    { "ID": "DS1",  "TEXT": "Datastore 1", "TYPE": "DATASTORE" }
+  ],
+  "interactions": [
+    { "ID": "INT1", "FROMID": "SYS1", "TOID": "SYS2", "TEXT": "Order",          "TYPE": "->" },
+    { "ID": "INT2", "FROMID": "ACT1", "TOID": "SYS1", "TEXT": "Customer Order", "TYPE": "->" },
+    { "ID": "INT3", "FROMID": "SYS1", "TOID": "DS1",  "TEXT": "Data",           "TYPE": "->" }
+  ]
+}
+```
+
+Drag this file into [Revelation](https://revelationcore.com/app/index.html) and it renders as a C4 diagram instantly.
+
+<!-- screenshot: c4-basic-start-model.png -->
+
+---
+
+## Schema overview
+
+| Key | Purpose |
+|-----|---------|
+| `model` | Diagram metadata: title, author, type, description, layout |
+| `systems` | Nodes — actors, systems, datastores, processes, entities |
+| `interactions` | Edges — directed or bidirectional relationships between nodes |
+| `layouts` | Optional layout position overrides |
+
+---
+
+## Supported diagram types
+
+- **C4** — Context, Container, Component views
+- **ARCHIMATE** — Enterprise architecture layers (Business, Application, Technology)
+- **BPMN_LITE** — Business process flows with swimlanes, gateways, and events
+- **SEQUENCE_DIAGRAM** — Message sequence and interaction diagrams
+- **ERD** — Entity relationship diagrams
+- **FLOWCHART** — General-purpose flow diagrams
+
+---
+
+## Quick start
 
 ```
-reference/
-  models/
-    ArchiMate/
-    BPMN-Lite/
-    Diagram Types/
-    Dynamic Test Suite/
-    Getting Started/
-    Sector Models/
-    Views/
+1. Copy Reference/Models/Getting Started/basic.json from this repo
+2. Edit the JSON to describe your system
+3. Open https://revelationcore.com/app/index.html and drag the file in
 ```
 
-## Model index
+---
 
-### Getting Started
-- Basic C4: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Getting%20Started/basic.json) (`reference/models/Getting Started/basic.json`)
+## AI integration
 
-### Sector Models
+Because the model is flat JSON, any LLM can generate valid Revelation models. See the [`schema/`](schema/) folder for the formal JSON Schema and copy-paste AI prompts in [`schema/README.md`](schema/README.md).
 
-#### Travel
-- Travel Enterprise Reference Model: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Travel/travel-enterprise-reference-model.json) (`reference/models/Sector Models/Travel/travel-enterprise-reference-model.json`)
-#### Education
-- Student Records Accelerator: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Education/StudentRecordsAccelerator.json) (`reference/models/Sector Models/Education/StudentRecordsAccelerator.json`)
-- Revelation Workbook for Student Records: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Education/revelation-workbook-for-student-records.json) (`reference/models/Sector Models/Education/revelation-workbook-for-student-records.json`)
-- Revelation ER model for Virtual Learning: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Education/revelation-er-model-for-virtual-learning.json) (`reference/models/Sector Models/Education/revelation-er-model-for-virtual-learning.json`)
-- Revelation Higher Education Capability Model: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Education/revelation-higher-education-capability-model.json) (`reference/models/Sector Models/Education/revelation-higher-education-capability-model.json`)
-- Digital Learning Domain AI Demo: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Education/digital-learning-domain-ai-demo.json) (`reference/models/Sector Models/Education/digital-learning-domain-ai-demo.json`)
-- Higher Education Student Records Enterprise Reference Model: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Education/revelation-student-records-reference-model.json) (`Reference/Models/Sector Models/Education/revelation-student-records-reference-model.json`)
+---
 
-#### Manufacturing
-- C4 Manufacturing High Level v1.0: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Manufacturing/manufacturingModel.json) (`reference/models/Sector Models/Manufacturing/manufacturingModel.json`)
+## Reference models
 
-#### Retail
-- D2C Startup Reference Model: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Retail/revelation-d2c-startup-enterprise-reference-model.json) (`reference/models/Sector Models/Retail/revelation-d2c-startup-enterprise-reference-model.json`)
-- Quick Service Restaurant Chain Reference Model: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Retail/quick-service-restaurant-chain-reference-model.json) (`Reference/Models/Sector Models/Retail/quick-service-restaurant-chain-reference-model.json`)
-- Wholesaler demonstrating custom fields: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Retail/wholesaler-basic-custom-fields.json) (`reference/models/Sector Models/Retail/wholesaler-basic-custom-fields.json`)
+This repository contains 47+ curated reference models in [`Reference/Models/`](Reference/Models/), covering sector models (Education, Retail, Manufacturing, Travel, Legal), diagram type examples (ArchiMate, BPMN-Lite, Sequence, ER, Flowchart), and layout demonstrations. Community-contributed models live in [`models/`](models/).
 
-#### Legal
-- Legal Services Case Management Reference Model: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Sector%20Models/Legal/legal-services-case-management-reference-model.json) (`reference/models/Sector Models/Legal/legal-services-case-management-reference-model.json`)
+---
 
-### Diagram Types
+## Contributing
 
-#### Flowchart
-- Flowchart Simple: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Diagram%20Types/Flowchart/flowchart1.json) (`reference/models/Diagram Types/Flowchart/flowchart1.json`)
+To contribute a reference model or report an issue, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-#### Entity Relationship Diagram
-- Revelation ER model for Virtual Learning: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Diagram%20Types/Entity%20Relationship%20Diagram/revelation-er-model-for-virtual-learning.json) (`reference/models/Diagram Types/Entity Relationship Diagram/revelation-er-model-for-virtual-learning.json`)
+---
 
-### Views
+## License
 
-#### Architecture
-- Horizontal Flow Layout: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Architecture/manufacturingModel.json) (`reference/models/Views/Architecture/manufacturingModel.json`)
-- Vertical Flow Layout: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Architecture/flowchart1.json) (`reference/models/Views/Architecture/flowchart1.json`)
-- Centered Rectangle Layout: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Architecture/StudentRecordsAccelerator.json) (`reference/models/Views/Architecture/StudentRecordsAccelerator.json`)
-- System Grid: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Architecture/wholesaler-with-custom-fields-system-grid.json) (`reference/models/Views/Architecture/wholesaler-with-custom-fields-system-grid.json`)
-- System Grid Grouped by Property: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Architecture/wholesaler-with-custom-fields-system-grid.json) (`reference/models/Views/Architecture/wholesaler-with-custom-fields-system-grid.json`)
-- Centered Rectangle with Color Mapping: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Architecture/revelation-workbook-for-student-records.json) (`reference/models/Views/Architecture/revelation-workbook-for-student-records.json`)
-- Large Model Centered Rectangle: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Architecture/large-model.json) (`reference/models/Views/Architecture/large-model.json`)
-
-#### Capability
-- IT Service Management Capability Model: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Capability/IT%20Service%20Management%20Capability%20Model.json) (`reference/models/Views/Capability/IT Service Management Capability Model.json`)
-
-#### Transition
-- eCommerce Example Transitions: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Views/Transition/eCommerce%20Example%20Transitions.json) (`reference/models/Views/Transition/eCommerce Example Transitions.json`)
-
-### Dynamic Test Suite
-- Test 1: Linear Chain: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test1_linear_chain.json) (`reference/models/Dynamic Test Suite/test1_linear_chain.json`)
-- Test 2: Star Pattern: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test2_star_pattern.json) (`reference/models/Dynamic Test Suite/test2_star_pattern.json`)
-- Test 3: Bidirectional: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test3_bidirectional.json) (`reference/models/Dynamic Test Suite/test3_bidirectional.json`)
-- Test 4: Dense Cluster: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test4_dense_cluster.json) (`reference/models/Dynamic Test Suite/test4_dense_cluster.json`)
-- Test 5: Obstacle Course: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test5_obstacle_course.json) (`reference/models/Dynamic Test Suite/test5_obstacle_course.json`)
-- Test 6: Hierarchical Tree: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test6_hierarchical.json) (`reference/models/Dynamic Test Suite/test6_hierarchical.json`)
-- Test 7: Circular Dependencies: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test7_circular.json) (`reference/models/Dynamic Test Suite/test7_circular.json`)
-- Test 8: Mixed Node Types: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test8_mixed_types.json) (`reference/models/Dynamic Test Suite/test8_mixed_types.json`)
-- Test 9: Sparse Long Distance: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test9_sparse_long.json) (`reference/models/Dynamic Test Suite/test9_sparse_long.json`)
-- Test 10: Maximum Complexity: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/Dynamic%20Test%20Suite/test10_max_complexity.json) (`reference/models/Dynamic Test Suite/test10_max_complexity.json`)
-
-### BPMN-Lite
-- Order to Cash: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/bpmn-lite/bpmn-lite-order-to-cash.json) (`Reference/Models/bpmn-lite/bpmn-lite-order-to-cash.json`)
-- Incident Response: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/bpmn-lite/bpmn-lite-incident-response.json) (`Reference/Models/bpmn-lite/bpmn-lite-incident-response.json`)
-- Employee Onboarding: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/bpmn-lite/bpmn-lite-employee-onboarding.json) (`Reference/Models/bpmn-lite/bpmn-lite-employee-onboarding.json`)
-- Purchase Approval: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/bpmn-lite/bpmn-lite-purchase-approval.json) (`Reference/Models/bpmn-lite/bpmn-lite-purchase-approval.json`)
-- Supplier Onboarding (Swimlanes): [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/bpmn-lite/bpmn-lite-supplier-onboarding-swimlanes.json) (`Reference/Models/bpmn-lite/bpmn-lite-supplier-onboarding-swimlanes.json`)
-
-### Sequence
-- Order Processing Sequence: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/sequence/order-processing.json) (`Reference/Models/sequence/order-processing.json`)
-- System Monitoring with Special Messages: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/sequence/system-monitoring.json) (`Reference/Models/sequence/system-monitoring.json`)
-- User Authentication Sequence: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/sequence/user-authentication.json) (`Reference/Models/sequence/user-authentication.json`)
-
-### ArchiMate
-- Business Layer: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/archimate/archimate-business-layer.json) (`Reference/Models/archimate/archimate-business-layer.json`)
-- Application Layer: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/archimate/archimate-application-layer.json) (`Reference/Models/archimate/archimate-application-layer.json`)
-- Technology Layer: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/archimate/archimate-technology-layer.json) (`Reference/Models/archimate/archimate-technology-layer.json`)
-- Strategy and Motivation: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/archimate/archimate-strategy-motivation.json) (`Reference/Models/archimate/archimate-strategy-motivation.json`)
-- Implementation and Migration: [Open in Revelation](https://revelationcore.com/app/index.html?model=https://revelationcore.github.io/Revelation/Reference/Models/archimate/archimate-implementation-migration.json) (`Reference/Models/archimate/archimate-implementation-migration.json`)
-
+Apache 2.0 — see [LICENSE](LICENSE).
