@@ -3,6 +3,7 @@
   "$id": "https://revelation.microplatforms.com/app/reference/schema/revelation-model.schema.json",
   "title": "Revelation Model Schema",
   "description": "Schema for Revelation model JSON files (model, systems, interactions, optional layouts).",
+  "version": "1.0.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -279,6 +280,7 @@
       "additionalProperties": false
     },
     "systemExtraValue": {
+      "$comment": "Property keys with the prefix `_src_` are reserved for the Mermaid / PlantUML migration importer (see src/migration/sentinel.js). Do not author these by hand.",
       "type": [
         "string",
         "number",
@@ -287,6 +289,7 @@
       ]
     },
     "interactionExtraValue": {
+      "$comment": "Property keys with the prefix `_src_` are reserved for the Mermaid / PlantUML migration importer (see src/migration/sentinel.js). Do not author these by hand.",
       "type": [
         "string",
         "number",
@@ -565,7 +568,7 @@
                         "SYSTEM",
                         "ACTOR",
                         "DATASTORE",
-                        "BPMN_GROUP"
+                        "GROUP"
                       ]
                     }
                   }
@@ -652,7 +655,8 @@
                     "TYPE": {
                       "type": "string",
                       "enum": [
-                        "ENTITY"
+                        "ENTITY",
+                        "GROUP"
                       ]
                     }
                   }
@@ -746,7 +750,8 @@
                         "START",
                         "END",
                         "DECISION",
-                        "PROCESS"
+                        "PROCESS",
+                        "GROUP"
                       ]
                     }
                   }
@@ -842,7 +847,7 @@
                         "BPMN_AND_GATEWAY",
                         "BPMN_DATA_STORE",
                         "BPMN_DATA_OBJECT",
-                        "BPMN_GROUP",
+                        "GROUP",
                         "BPMN_SWIMLANE_HORIZONTAL",
                         "BPMN_SWIMLANE_VERTICAL"
                       ]
@@ -984,7 +989,8 @@
                         "ARCHI_REPRESENTATION",
                         "ARCHI_PRODUCT",
                         "ARCHI_CONTRACT",
-                        "ARCHI_STAKEHOLDER"
+                        "ARCHI_STAKEHOLDER",
+                        "GROUP"
                       ]
                     }
                   }
@@ -1074,7 +1080,8 @@
                         "SEQ_ENTITY",
                         "SEQ_DATABASE",
                         "SEQ_COMPONENT",
-                        "SEQ_EXTERNAL"
+                        "SEQ_EXTERNAL",
+                        "GROUP"
                       ]
                     }
                   }
@@ -1229,7 +1236,7 @@
                         "BPMN_AND_GATEWAY",
                         "BPMN_DATA_STORE",
                         "BPMN_DATA_OBJECT",
-                        "BPMN_GROUP",
+                        "GROUP",
                         "BPMN_SWIMLANE_HORIZONTAL",
                         "BPMN_SWIMLANE_VERTICAL",
                         "SEQ_ACTOR",
