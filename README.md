@@ -57,7 +57,7 @@ Drag this file into [Revelation](https://revelationcore.com/app/index.html) and 
 | `views` | Optional named views: each a scope over the model with its own layout, positions and presentation |
 | `activeView` | Optional key of the view selected on load |
 
-The schema is versioned (currently 2.0.0); see [`schema/README.md`](schema/README.md) for the full field reference and version history.
+The schema is versioned (currently 2.0.0); see [`schema/README.md`](schema/README.md) for the full field reference and version history. The master copy of the schema lives with the Revelation Modeller app: change it there, then copy both files in `schema/` here unchanged.
 
 ---
 

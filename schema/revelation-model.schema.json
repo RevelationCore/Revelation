@@ -34,7 +34,7 @@
           "$ref": "#/definitions/modelMetadataEntry"
         },
         "DIRECTION": {
-          "$ref": "#/definitions/modelMetadataEntry"
+          "$ref": "#/definitions/directionEntry"
         },
         "COLOURS": {
           "$ref": "#/definitions/modelColoursEntry"
@@ -500,6 +500,43 @@
         },
         "refData": {
           "const": "LAYOUTTYPE"
+        },
+        "readOnly": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "directionEntry": {
+      "$comment": "The direction a layout flows. The app writes it in full (inputType 'select', refData 'DIRECTIONTYPE') on every new model (src/modelDefaults.js) and backfills it on older ones (src/app.js); a hand-written model or a workbook's model sheet may give only the value.",
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "Horizontal",
+            "Vertical"
+          ]
+        },
+        "inputType": {
+          "const": "select"
+        },
+        "refData": {
+          "const": "DIRECTIONTYPE"
         },
         "readOnly": {
           "oneOf": [

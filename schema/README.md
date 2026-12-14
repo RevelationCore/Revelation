@@ -39,6 +39,7 @@ Standard fields:
 | `LAYOUT` | yes | Default layout algorithm |
 | `AUTHOR` | no | Creator name |
 | `DESCRIPTION` | no | Short description of the architecture |
+| `DIRECTION` | no | Direction the layout flows: `Horizontal` or `Vertical`. The app sets it on every new model, with `inputType: "select"` and `refData: "DIRECTIONTYPE"` |
 | `VIEW` | no | Key of the active `views`/legacy `layouts` entry (free-form; set by the app, not a `refData`-backed enum) |
 | `COLOURS` | no | Hidden, app-written colour-mapping settings (`inputType: "hidden"`) — not hand-authored |
 | `PALETTES` | no | Hidden, app-written custom colour palettes (`inputType: "hidden"`) — not hand-authored |
@@ -153,7 +154,7 @@ The current version is declared in the schema's top-level `version` field. When 
 | 1.1.0 | 2026-10-17 | MINOR | Caught up with the live app, which this schema had drifted behind: added `Drag&Drop` to `LAYOUT` (the actual current default — every real model has it, and it was missing entirely); added `DIRECTIONTYPE` to the metadata `refData` enum (`DIRECTION` always references it); added the `views`/`activeView` top-level properties and the `view` shape (docs/views-design.md, shipped 2026-09-21); added `model.COLOURS`/`model.PALETTES` (hidden, app-written colour-mapping/palette state) and `layouts.<name>.legend`. Verified against every file in `src/reference/models/`. |
 | 1.2.0 | 2026-10-22 | MINOR | Added `BPMN_MESSAGE_FLOW` to `BPMN_LITE`'s interaction `TYPE` enum — a dashed message flow between participants (real BPMN 2.0 notation; `refData.json`'s `mxGraphStyle` renders it dashed with an open arrowhead), distinct from `->`'s plain sequence flow. |
 | 1.3.0 | 2026-10-22 | MINOR | Research-backed additions to `BPMN_LITE` (zur Muehlen & Recker's empirical BPMN usage study, Camunda's practitioner reference): `BPMN_TIMER_INTERMEDIATE`/`BPMN_MESSAGE_INTERMEDIATE` system types (an intermediate event waiting on a timer or a message, as distinct from the generic, iconless `BPMN_INTERMEDIATE_EVENT`), `BPMN_EVENT_GATEWAY` (routes by whichever event happens first, not a data condition), and `BPMN_ASSOCIATION` interaction type (the dotted link from an activity to a Data Object/Data Store - previously nothing could represent this). Also fixed a gap from 1.2.0: `BPMN_MESSAGE_FLOW` had never been added to `OTHER`'s own combined interaction enum. |
-| 2.0.0 | 2026-12-14 | MAJOR | Removed the retired layout names from every `LAYOUT` enum, leaving `Drag&Drop`, `CenteredRectangle`, `SystemGrid` and `Sequence`. A model saved under a retired layout still opens in the app (in Drag & Drop) but no longer validates: set its `LAYOUT` to `Drag&Drop`. Every reference model in this repository has been updated. |
+| 2.0.0 | 2026-12-14 | MAJOR | Removed the retired layout names from every `LAYOUT` enum, leaving `Drag&Drop`, `CenteredRectangle`, `SystemGrid` and `Sequence`. A model saved under a retired layout still opens in the app (in Drag & Drop) but no longer validates: set its `LAYOUT` to `Drag&Drop`. Restricted `model.DIRECTION` to `Horizontal` or `Vertical`, the only directions the app has. Every reference model has been updated. |
 
 ---
 
