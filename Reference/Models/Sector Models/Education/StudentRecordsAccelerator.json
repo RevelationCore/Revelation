@@ -14,11 +14,6 @@
       "inputType": "select",
       "refData": "LAYOUTTYPE"
     },
-    "VIEW": {
-      "value": "Architecture",
-      "inputType": "select",
-      "refData": "VIEWTYPE"
-    },
     "Detailed Description": {
       "inputType": "url",
       "value": "https://revelationcore.com/blogs/a-student-records-enterprise-reference-model.html"

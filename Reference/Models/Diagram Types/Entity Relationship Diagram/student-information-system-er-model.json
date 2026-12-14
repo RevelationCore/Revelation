@@ -1,0 +1,330 @@
+{
+  "model": {
+    "TITLE": {
+      "value": "Student Information System ER Model",
+      "inputType": "text"
+    },
+    "MODELTYPE": {
+      "value": "ERD",
+      "inputType": "select",
+      "refData": "MODELTYPE"
+    },
+    "LAYOUT": {
+      "value": "Drag&Drop",
+      "inputType": "select",
+      "refData": "LAYOUTTYPE"
+    },
+    "SYSTEMS": {
+      "value": "Entities",
+      "inputType": "text"
+    },
+    "INTERACTIONS": {
+      "value": "Relationships",
+      "inputType": "text"
+    },
+    "Author": {
+      "inputType": "text",
+      "value": "Revelation"
+    },
+    "Description": {
+      "inputType": "text",
+      "value": "Core entity relationships for a typical Student Information System, including student lifecycle, curriculum, assessment, and disability services"
+    },
+    "RevelationCore": {
+      "inputType": "url",
+      "value": "https://revelationcore.com/"
+    }
+  },
+  "systems": [
+    {
+      "ID": "PERSON",
+      "TEXT": "Person Identity",
+      "TYPE": "ENTITY",
+      "Description": "Primary person identification table containing names, IDs, and basic identity information. Central hub for all person-related data via a unique person identifier.",
+      "Higher Education Domain": "Student Lifecycle",
+      "isExpanded": true
+    },
+    {
+      "ID": "PERSON_PROFILE",
+      "TEXT": "Person Base",
+      "TYPE": "ENTITY",
+      "Description": "Core demographic and personal information including birth date, gender, citizenship, address, and contact details.",
+      "Higher Education Domain": "Student Lifecycle",
+      "isExpanded": true
+    },
+    {
+      "ID": "STUDENT_TERM",
+      "TEXT": "Student Master",
+      "TYPE": "ENTITY",
+      "Description": "Primary student academic record by term containing enrollment status, academic standing, advisor, and term-specific information.",
+      "Higher Education Domain": "Student Lifecycle",
+      "isExpanded": true
+    },
+    {
+      "ID": "PROGRAMME_ENTRY",
+      "TEXT": "Program Level Entry",
+      "TYPE": "ENTITY",
+      "Description": "Student's academic programs, degrees, majors, and concentrations. Tracks program progression and requirements.",
+      "Higher Education Domain": "Academic Management",
+      "isExpanded": true
+    },
+    {
+      "ID": "COURSE_REGISTRATION",
+      "TEXT": "Registration Course",
+      "TYPE": "ENTITY",
+      "Description": "Core course registration records linking students to specific course sections for each term with enrollment details.",
+      "Higher Education Domain": "Teaching & Learning",
+      "isExpanded": true
+    },
+    {
+      "ID": "FINAL_GRADE",
+      "TEXT": "Final Grades",
+      "TYPE": "ENTITY",
+      "Description": "Final course grades awarded to students including grade, credit hours, and quality points for GPA calculation.",
+      "Higher Education Domain": "Academic Performance",
+      "isExpanded": true
+    },
+    {
+      "ID": "CUMULATIVE_GPA",
+      "TEXT": "GPA Records",
+      "TYPE": "ENTITY",
+      "Description": "Cumulative and term-specific grade point average calculations including hours attempted and quality points.",
+      "Higher Education Domain": "Academic Performance",
+      "isExpanded": true
+    },
+    {
+      "ID": "TERM_GPA",
+      "TEXT": "Term GPA",
+      "TYPE": "ENTITY",
+      "Description": "Term-specific GPA calculations and academic performance metrics for each enrollment period.",
+      "Higher Education Domain": "Academic Performance",
+      "isExpanded": true
+    },
+    {
+      "ID": "TEST_SCORE",
+      "TEXT": "Test Scores",
+      "TYPE": "ENTITY",
+      "Description": "Standardized test scores including SAT, ACT, placement tests, and other assessment results used for admissions and placement.",
+      "Higher Education Domain": "Academic Performance",
+      "isExpanded": true
+    },
+    {
+      "ID": "TRANSFER_CREDIT",
+      "TEXT": "Transfer Credit",
+      "TYPE": "ENTITY",
+      "Description": "Transfer and test credit records from other institutions or prior learning assessments applied to student records.",
+      "Higher Education Domain": "Academic Performance",
+      "isExpanded": true
+    },
+    {
+      "ID": "DISABILITY",
+      "TEXT": "Disability Services",
+      "TYPE": "ENTITY",
+      "Description": "Core disability information including disability type, status dates, and eligibility for accommodations and services.",
+      "Higher Education Domain": "Student Support Services",
+      "isExpanded": true
+    },
+    {
+      "ID": "ACCOMMODATION",
+      "TEXT": "Accommodations",
+      "TYPE": "ENTITY",
+      "Description": "Specific accommodations and services provided to students including type, effective dates, and implementation details.",
+      "Higher Education Domain": "Student Support Services",
+      "isExpanded": true
+    },
+    {
+      "ID": "EXAM_ACCOMMODATION",
+      "TEXT": "Exam Accommodations",
+      "TYPE": "ENTITY",
+      "Description": "Test and examination-specific accommodations including extended time, alternative formats, and special testing environments.",
+      "Higher Education Domain": "Student Support Services",
+      "isExpanded": true
+    },
+    {
+      "ID": "TERM",
+      "TEXT": "Term Validation",
+      "TYPE": "ENTITY",
+      "Description": "Academic term definitions including term codes, descriptions, start/end dates, and term classification.",
+      "Higher Education Domain": "Academic Scheduling",
+      "isExpanded": true
+    },
+    {
+      "ID": "DISABILITY_TYPE",
+      "TEXT": "Disability Type Codes",
+      "TYPE": "ENTITY",
+      "Description": "Validation table for disability categories and classifications used in disability services records.",
+      "Higher Education Domain": "Reference Data",
+      "isExpanded": true
+    },
+    {
+      "ID": "ACCOMMODATION_TYPE",
+      "TEXT": "Accommodation Codes",
+      "TYPE": "ENTITY",
+      "Description": "Validation table for accommodation types and services available through disability services.",
+      "Higher Education Domain": "Reference Data",
+      "isExpanded": true
+    }
+  ],
+  "interactions": [
+    {
+      "ID": "PERSON-PERSON_PROFILE",
+      "FROMID": "PERSON",
+      "TOID": "PERSON_PROFILE",
+      "TEXT": "has profile",
+      "TYPE": "|-|",
+      "Description": "Each person identity record has exactly one corresponding person base record containing demographic details.",
+      "From": "Person Identity",
+      "To": "Person Base"
+    },
+    {
+      "ID": "PERSON-STUDENT_TERM",
+      "FROMID": "PERSON",
+      "TOID": "STUDENT_TERM",
+      "TEXT": "enrolls as",
+      "TYPE": "|-O<",
+      "Description": "A person can have multiple student master records across different terms, tracking their academic progression.",
+      "From": "Person Identity",
+      "To": "Student Master"
+    },
+    {
+      "ID": "STUDENT_TERM-PROGRAMME_ENTRY",
+      "FROMID": "STUDENT_TERM",
+      "TOID": "PROGRAMME_ENTRY",
+      "TEXT": "pursues",
+      "TYPE": "|-O<",
+      "Description": "A student can pursue multiple academic programs simultaneously, each tracked as separate program level entries.",
+      "From": "Student Master",
+      "To": "Program Level Entry"
+    },
+    {
+      "ID": "PERSON-COURSE_REGISTRATION",
+      "FROMID": "PERSON",
+      "TOID": "COURSE_REGISTRATION",
+      "TEXT": "registers for",
+      "TYPE": "|-O<",
+      "Description": "Students register for multiple courses across terms, creating course registration records for each enrollment.",
+      "From": "Person Identity",
+      "To": "Registration Course"
+    },
+    {
+      "ID": "COURSE_REGISTRATION-FINAL_GRADE",
+      "FROMID": "COURSE_REGISTRATION",
+      "TOID": "FINAL_GRADE",
+      "TEXT": "receives grade",
+      "TYPE": "|-O|",
+      "Description": "Each course registration may result in a final grade being awarded to the student.",
+      "From": "Registration Course",
+      "To": "Final Grades"
+    },
+    {
+      "ID": "PERSON-CUMULATIVE_GPA",
+      "FROMID": "PERSON",
+      "TOID": "CUMULATIVE_GPA",
+      "TEXT": "maintains",
+      "TYPE": "|-O<",
+      "Description": "Students maintain cumulative GPA records calculated from their academic performance over time.",
+      "From": "Person Identity",
+      "To": "GPA Records"
+    },
+    {
+      "ID": "PERSON-TERM_GPA",
+      "FROMID": "PERSON",
+      "TOID": "TERM_GPA",
+      "TEXT": "achieves",
+      "TYPE": "|-O<",
+      "Description": "Students achieve term-specific GPA records for each enrollment period based on course performance.",
+      "From": "Person Identity",
+      "To": "Term GPA"
+    },
+    {
+      "ID": "PERSON-TEST_SCORE",
+      "FROMID": "PERSON",
+      "TOID": "TEST_SCORE",
+      "TEXT": "takes",
+      "TYPE": "|-O<",
+      "Description": "Students may take multiple standardized tests, each recorded as separate test score entries.",
+      "From": "Person Identity",
+      "To": "Test Scores"
+    },
+    {
+      "ID": "PERSON-TRANSFER_CREDIT",
+      "FROMID": "PERSON",
+      "TOID": "TRANSFER_CREDIT",
+      "TEXT": "transfers",
+      "TYPE": "|-O<",
+      "Description": "Students may have multiple transfer credit records from various institutions or prior learning assessments.",
+      "From": "Person Identity",
+      "To": "Transfer Credit"
+    },
+    {
+      "ID": "PERSON-DISABILITY",
+      "FROMID": "PERSON",
+      "TOID": "DISABILITY",
+      "TEXT": "registers with",
+      "TYPE": "|-O<",
+      "Description": "Students may register with disability services, creating records for multiple disabilities or service periods.",
+      "From": "Person Identity",
+      "To": "Disability Services"
+    },
+    {
+      "ID": "DISABILITY-ACCOMMODATION",
+      "FROMID": "DISABILITY",
+      "TOID": "ACCOMMODATION",
+      "TEXT": "requires",
+      "TYPE": "|-O<",
+      "Description": "Each disability registration may require multiple specific accommodations to support student success.",
+      "From": "Disability Services",
+      "To": "Accommodations"
+    },
+    {
+      "ID": "PERSON-EXAM_ACCOMMODATION",
+      "FROMID": "PERSON",
+      "TOID": "EXAM_ACCOMMODATION",
+      "TEXT": "needs",
+      "TYPE": "|-O<",
+      "Description": "Students may need specific exam accommodations for testing situations beyond standard classroom accommodations.",
+      "From": "Person Identity",
+      "To": "Exam Accommodations"
+    },
+    {
+      "ID": "TERM-STUDENT_TERM",
+      "FROMID": "TERM",
+      "TOID": "STUDENT_TERM",
+      "TEXT": "defines period",
+      "TYPE": "|-O<",
+      "Description": "Academic terms define the enrollment periods for student master records and academic activity.",
+      "From": "Term Validation",
+      "To": "Student Master"
+    },
+    {
+      "ID": "TERM-COURSE_REGISTRATION",
+      "FROMID": "TERM",
+      "TOID": "COURSE_REGISTRATION",
+      "TEXT": "schedules",
+      "TYPE": "|-O<",
+      "Description": "Academic terms schedule course registrations and define when courses are offered and completed.",
+      "From": "Term Validation",
+      "To": "Registration Course"
+    },
+    {
+      "ID": "DISABILITY_TYPE-DISABILITY",
+      "FROMID": "DISABILITY_TYPE",
+      "TOID": "DISABILITY",
+      "TEXT": "categorizes",
+      "TYPE": "|-O<",
+      "Description": "Disability type codes categorize and classify different types of disabilities in the disability services system.",
+      "From": "Disability Type Codes",
+      "To": "Disability Services"
+    },
+    {
+      "ID": "ACCOMMODATION_TYPE-ACCOMMODATION",
+      "FROMID": "ACCOMMODATION_TYPE",
+      "TOID": "ACCOMMODATION",
+      "TEXT": "defines",
+      "TYPE": "|-O<",
+      "Description": "Accommodation codes define the types of accommodations and services available to students with disabilities.",
+      "From": "Accommodation Codes",
+      "To": "Accommodations"
+    }
+  ]
+}

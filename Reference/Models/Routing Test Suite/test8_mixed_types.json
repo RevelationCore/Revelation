@@ -18,7 +18,7 @@
     },
     "LAYOUT": {
       "inputType": "select",
-      "value": "Dynamic",
+      "value": "Drag&Drop",
       "refData": "LAYOUTTYPE"
     }
   },
@@ -50,12 +50,12 @@
     },
     {
       "ID": "REDIS",
-      "TEXT": "Redis Cache",
+      "TEXT": "Cache",
       "TYPE": "DATASTORE"
     },
     {
       "ID": "POSTGRES",
-      "TEXT": "PostgreSQL",
+      "TEXT": "Relational Database",
       "TYPE": "DATASTORE"
     },
     {

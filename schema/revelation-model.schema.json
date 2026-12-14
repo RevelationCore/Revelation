@@ -3,7 +3,7 @@
   "$id": "https://revelation.microplatforms.com/app/reference/schema/revelation-model.schema.json",
   "title": "Revelation Model Schema",
   "description": "Schema for Revelation model JSON files (model, systems, interactions, optional layouts).",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -31,10 +31,16 @@
           "$ref": "#/definitions/layoutEntry"
         },
         "VIEW": {
-          "$ref": "#/definitions/viewEntry"
-        },
-        "LAYOUTOPTION": {
           "$ref": "#/definitions/modelMetadataEntry"
+        },
+        "DIRECTION": {
+          "$ref": "#/definitions/modelMetadataEntry"
+        },
+        "COLOURS": {
+          "$ref": "#/definitions/modelColoursEntry"
+        },
+        "PALETTES": {
+          "$ref": "#/definitions/modelPalettesEntry"
         }
       },
       "additionalProperties": {
@@ -61,6 +67,15 @@
       "additionalProperties": {
         "$ref": "#/definitions/savedLayout"
       }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/view"
+      }
+    },
+    "activeView": {
+      "type": "string"
     }
   },
   "definitions": {
@@ -71,6 +86,271 @@
     },
     "metadataValue": {
       "type": "string"
+    },
+    "colourSettingsEntry": {
+      "$comment": "src/colours/mapping.js's serializeSettings() output - the colour mapping for one of 'system'/'interaction', stored hidden on model.COLOURS.value or a view's own colours.",
+      "type": "object",
+      "required": [
+        "enabled",
+        "property"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "property": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "palette": {
+          "type": "string"
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pinned": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "bins": {
+          "type": "number"
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keepStyles": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "coloursMapEntry": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "$ref": "#/definitions/colourSettingsEntry"
+        },
+        "interaction": {
+          "$ref": "#/definitions/colourSettingsEntry"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modelColoursEntry": {
+      "$comment": "ViewerDatastore.js's #modelColours()/setColourSettings() - always inputType 'hidden', not user-editable metadata.",
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/definitions/coloursMapEntry"
+        },
+        "inputType": {
+          "const": "hidden"
+        }
+      },
+      "additionalProperties": false
+    },
+    "customPaletteEntry": {
+      "$comment": "src/colours/palettes.js's normalizePalette() output.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "colours"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "categorical",
+            "sequential",
+            "diverging"
+          ]
+        },
+        "colours": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "modelPalettesEntry": {
+      "$comment": "ViewerDatastore.js's customPalettes()/setCustomPalettes() - always inputType 'hidden'.",
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/customPaletteEntry"
+          }
+        },
+        "inputType": {
+          "const": "hidden"
+        }
+      },
+      "additionalProperties": false
+    },
+    "viewPosition": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "viewLegend": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "anchor"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "anchor": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "view": {
+      "$comment": "src/views/viewRecords.js's serializeView() output - see docs/views-design.md. A named scope over the model with its own layout, positions and presentation; 'kind' is not enum-restricted here since the app itself treats it as an open string (Structurizr's kinds plus 'all').",
+      "type": "object",
+      "required": [
+        "key",
+        "kind",
+        "include"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/definitions/nonEmptyString"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string"
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludeInteractions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "layout": {
+          "type": "string"
+        },
+        "presentation": {
+          "type": "string"
+        },
+        "presentationOption": {
+          "type": "string"
+        },
+        "positions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/viewPosition"
+          }
+        },
+        "legend": {
+          "$ref": "#/definitions/viewLegend"
+        },
+        "animation": {
+          "type": "array"
+        },
+        "steps": {
+          "type": "array"
+        },
+        "base": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "environment": {
+          "type": "string"
+        },
+        "openAt": {
+          "type": "string"
+        },
+        "colours": {
+          "$ref": "#/definitions/coloursMapEntry"
+        }
+      },
+      "additionalProperties": false
     },
     "modelMetadataEntry": {
       "type": "object",
@@ -96,6 +376,7 @@
         "refData": {
           "type": "string",
           "enum": [
+            "DIRECTIONTYPE",
             "INPUTTYPE",
             "INTERACTIONTYPE",
             "LAYOUTTYPE",
@@ -208,11 +489,8 @@
         "value": {
           "type": "string",
           "enum": [
-            "HorizontalFlow",
-            "VerticalFlow",
-            "Organic",
+            "Drag&Drop",
             "CenteredRectangle",
-            "Dynamic",
             "SystemGrid",
             "Sequence"
           ]
@@ -222,45 +500,6 @@
         },
         "refData": {
           "const": "LAYOUTTYPE"
-        },
-        "readOnly": {
-          "oneOf": [
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
-          ]
-        }
-      },
-      "additionalProperties": false
-    },
-    "viewEntry": {
-      "type": "object",
-      "required": [
-        "value",
-        "inputType",
-        "refData"
-      ],
-      "properties": {
-        "value": {
-          "type": "string",
-          "enum": [
-            "Architecture",
-            "Capability",
-            "Transition"
-          ]
-        },
-        "inputType": {
-          "const": "select"
-        },
-        "refData": {
-          "const": "VIEWTYPE"
         },
         "readOnly": {
           "oneOf": [
@@ -502,6 +741,9 @@
         },
         "isHydrated": {
           "type": "boolean"
+        },
+        "legend": {
+          "$ref": "#/definitions/viewLegend"
         }
       },
       "required": [
@@ -542,11 +784,8 @@
                 "properties": {
                   "value": {
                     "enum": [
-                      "HorizontalFlow",
-                      "VerticalFlow",
-                      "Organic",
+                      "Drag&Drop",
                       "CenteredRectangle",
-                      "Dynamic",
                       "SystemGrid"
                     ]
                   }
@@ -632,11 +871,8 @@
                 "properties": {
                   "value": {
                     "enum": [
-                      "HorizontalFlow",
-                      "VerticalFlow",
-                      "Organic",
+                      "Drag&Drop",
                       "CenteredRectangle",
-                      "Dynamic",
                       "SystemGrid"
                     ]
                   }
@@ -724,11 +960,8 @@
                 "properties": {
                   "value": {
                     "enum": [
-                      "HorizontalFlow",
-                      "VerticalFlow",
-                      "Organic",
+                      "Drag&Drop",
                       "CenteredRectangle",
-                      "Dynamic",
                       "SystemGrid"
                     ]
                   }
@@ -811,11 +1044,8 @@
                 "properties": {
                   "value": {
                     "enum": [
-                      "HorizontalFlow",
-                      "VerticalFlow",
-                      "Organic",
+                      "Drag&Drop",
                       "CenteredRectangle",
-                      "Dynamic",
                       "SystemGrid"
                     ]
                   }
@@ -838,6 +1068,8 @@
                         "BPMN_TIMER_START_INTERRUPTING",
                         "BPMN_MESSAGE_START_INTERRUPTING",
                         "BPMN_INTERMEDIATE_EVENT",
+                        "BPMN_TIMER_INTERMEDIATE",
+                        "BPMN_MESSAGE_INTERMEDIATE",
                         "BPMN_END_EVENT",
                         "BPMN_TASK",
                         "BPMN_SUBPROCESS",
@@ -845,6 +1077,7 @@
                         "BPMN_GATEWAY_EXCLUSIVE_PLAIN",
                         "BPMN_GATEWAY_INCLUSIVE",
                         "BPMN_AND_GATEWAY",
+                        "BPMN_EVENT_GATEWAY",
                         "BPMN_DATA_STORE",
                         "BPMN_DATA_OBJECT",
                         "GROUP",
@@ -868,7 +1101,9 @@
                     "TYPE": {
                       "type": "string",
                       "enum": [
-                        "->"
+                        "->",
+                        "BPMN_MESSAGE_FLOW",
+                        "BPMN_ASSOCIATION"
                       ]
                     }
                   }
@@ -909,11 +1144,8 @@
                 "properties": {
                   "value": {
                     "enum": [
-                      "HorizontalFlow",
-                      "VerticalFlow",
-                      "Organic",
+                      "Drag&Drop",
                       "CenteredRectangle",
-                      "Dynamic",
                       "SystemGrid"
                     ]
                   }
@@ -1134,11 +1366,8 @@
                 "properties": {
                   "value": {
                     "enum": [
-                      "HorizontalFlow",
-                      "VerticalFlow",
-                      "Organic",
+                      "Drag&Drop",
                       "CenteredRectangle",
-                      "Dynamic",
                       "SystemGrid"
                     ]
                   }
@@ -1227,6 +1456,8 @@
                         "BPMN_TIMER_START_INTERRUPTING",
                         "BPMN_MESSAGE_START_INTERRUPTING",
                         "BPMN_INTERMEDIATE_EVENT",
+                        "BPMN_TIMER_INTERMEDIATE",
+                        "BPMN_MESSAGE_INTERMEDIATE",
                         "BPMN_END_EVENT",
                         "BPMN_TASK",
                         "BPMN_SUBPROCESS",
@@ -1234,6 +1465,7 @@
                         "BPMN_GATEWAY_EXCLUSIVE_PLAIN",
                         "BPMN_GATEWAY_INCLUSIVE",
                         "BPMN_AND_GATEWAY",
+                        "BPMN_EVENT_GATEWAY",
                         "BPMN_DATA_STORE",
                         "BPMN_DATA_OBJECT",
                         "GROUP",
@@ -1278,6 +1510,8 @@
                         "<>-",
                         "<><-",
                         "-|>",
+                        "BPMN_MESSAGE_FLOW",
+                        "BPMN_ASSOCIATION",
                         "ASSOCIATION",
                         "FLOW",
                         "TRIGGERING",

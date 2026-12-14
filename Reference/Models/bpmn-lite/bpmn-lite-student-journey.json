@@ -1,0 +1,4545 @@
+{
+  "model": {
+    "TITLE": {
+      "value": "BPMN Lite: Student Journey (UCAS Application to Graduation)"
+    },
+    "AUTHOR": {
+      "value": "Revelation EA"
+    },
+    "MODELTYPE": {
+      "value": "BPMN_LITE",
+      "inputType": "select",
+      "refData": "MODELTYPE"
+    },
+    "DESCRIPTION": {
+      "value": "A generic UK undergraduate journey from UCAS application to graduation. Applications are assessed per university choice and replies follow the complete decision set. Confirmation honours firm-choice precedence, accepted unconditional offers, pending university decisions, Extra and Clearing; submission deadlines and Clearing dates are entry-cycle parameters. Each participant has connected sequence flow, with correlated messages across pools and ordinary subprocess entry/completion. The academic year schedules learning and individual assessment opportunities across modules, covering coursework, timed examinations, labs/practicals, oral/performance assessments and projects. Reasonable adjustments, circumstances consideration (including review) and academic appeals are separate university-owned services. Checkpoints allow circumstances before, during and after an assessment; approved actions update only affected components. Deferred first attempts, reassessment, mark caps, outstanding work and authorised carry-forward are recorded explicitly. Boards own academic decisions; students receive and act on them. Progression includes placement, repeat study, interruption/return, completion and withdrawal/exclusion; graduation may be in absentia. This is a descriptive BPMN Lite reference, not an executable workflow or a universal set of UK academic regulations. Loops abstract a schedule: learning, assessment preparation and work across modules may overlap in practice. It intentionally uses only the symbols needed to describe the journey.",
+      "inputType": "textarea"
+    },
+    "LAYOUT": {
+      "value": "Drag&Drop",
+      "inputType": "select",
+      "refData": "LAYOUTTYPE"
+    },
+    "DIRECTION": {
+      "value": "Horizontal",
+      "inputType": "select",
+      "refData": "DIRECTIONTYPE"
+    },
+    "POLICY_PARAMETERS": {
+      "value": "Configure by institution, programme and entry cycle: UCAS deadlines and eligibility; assessment methods, learning outcomes, credits and weighting; support arrangements and implementation; circumstances grounds, evidence, deadlines, review and permitted mitigations; attempt limits and mark caps; compensation/condonement and progression with outstanding work; professional requirements; appeal grounds; interruption and return criteria; award and graduation arrangements. No fixed extension length, pass threshold or credit rule is assumed.",
+      "inputType": "textarea"
+    },
+    "CORRELATION": {
+      "value": "Messages are matched to the active request and participant instance, using application/choice/request identifiers for admissions and student/module/assessment/attempt/claim identifiers for academic services. Multiple incoming message links are alternative senders for that active request. Choice distribution and repeated assessment opportunities are descriptive repetitions, not BPMN multi-instance markers. Preserve decision stage (progression versus award) through academic appeal review.",
+      "inputType": "textarea"
+    },
+    "REFERENCES": {
+      "value": "Design references (reviewed 22 October 2026): UCAS application dates https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications ; UCAS replies https://www.ucas.com/applying/after-you-apply/types-of-offers/replying-to-your-offers ; QAA assessment guidance https://www.qaa.ac.uk/en/the-quality-code/2024/advice-and-guidance-2024/quality-code-advice-and-guidance-principle-11 ; OIA additional consideration (England and Wales) https://www.oiahe.org.uk/resources-and-publications/good-practice-framework/requests-for-additional-consideration/ ; UCL support framework examples https://www.ucl.ac.uk/study/current-students/academic-manual/chapters/chapter-2-student-support-framework . Institutional examples inform the design and are not imposed as UK-wide rules.",
+      "inputType": "textarea"
+    }
+  },
+  "systems": [
+    {
+      "ID": "S1",
+      "TEXT": "Decides to apply to university",
+      "TYPE": "BPMN_START_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S2",
+      "TEXT": "Research courses, requirements and application routes",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S3",
+      "TEXT": "Prepare personal statement responses and supporting information",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S4",
+      "TEXT": "Complete UCAS application and arrange reference",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S5",
+      "TEXT": "UCAS application and choice set",
+      "TYPE": "BPMN_DATA_OBJECT",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S6",
+      "TEXT": "Check applicable course deadlines and submit in time",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "Description": "Submit when ready, by the applicable course deadline. October and January equal-consideration dates and late-application routes vary by course and entry cycle; there is no wait-until-deadline step."
+    },
+    {
+      "ID": "S7",
+      "TEXT": "Submit application via UCAS",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "A_WAIT",
+      "TEXT": "Await query or completed decision set",
+      "TYPE": "BPMN_EVENT_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S13",
+      "TEXT": "Further-information request received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S14",
+      "TEXT": "Supply requested information",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S25",
+      "TEXT": "Decisions for all active choices received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "A_OFFERS",
+      "TEXT": "Offers available?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S26",
+      "TEXT": "Review offers and choose firm / optional insurance",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "Description": "An insurance choice is available only with a conditional firm choice. Wait for all active choices to resolve or be withdrawn before replying."
+    },
+    {
+      "ID": "A_ACCEPT",
+      "TEXT": "Accept an offer?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S27",
+      "TEXT": "Confirm replies in UCAS Hub",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "A_PLACE_WAIT",
+      "TEXT": "Await confirmation or Clearing eligibility",
+      "TYPE": "BPMN_EVENT_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "A_CLEAR_ELIGIBLE",
+      "TEXT": "Clearing eligibility received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "A_OPTIONS",
+      "TEXT": "Further application route?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "A_EXTRA",
+      "TEXT": "Submit an eligible Extra choice",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "Description": "Use one additional choice at a time when eligible under the current UCAS rules; return to waiting for its decision."
+    },
+    {
+      "ID": "A_CLEAR_CHECK",
+      "TEXT": "Check Clearing eligibility and current opening dates",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "A_CLEAR_READY",
+      "TEXT": "Eligible and Clearing open?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "A_CLEAR_TIMER",
+      "TEXT": "Wait until next eligibility / opening review",
+      "TYPE": "BPMN_TIMER_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S20",
+      "TEXT": "Application journey ended without a place",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S8",
+      "TEXT": "Application received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S9",
+      "TEXT": "Check application completeness",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S10",
+      "TEXT": "Complete?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S11",
+      "TEXT": "Request missing information",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_QUERY_REPLY",
+      "TEXT": "Requested information received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S12",
+      "TEXT": "Distribute application to active university choices",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service",
+      "Description": "One correlated university admissions instance per active choice. The decision register tracks the full active choice set, including any formally withdrawn choices."
+    },
+    {
+      "ID": "C_CHOICE_REPLY",
+      "TEXT": "University choice decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_RECORD",
+      "TEXT": "Record decision against the university choice",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_ALL",
+      "TEXT": "All active choices resolved?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_SUMMARY",
+      "TEXT": "Publish complete choice decision set",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_APP_END",
+      "TEXT": "Application decisions published",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_EXTRA_START",
+      "TEXT": "Eligible Extra choice received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S15",
+      "TEXT": "Application for this university choice received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S16",
+      "TEXT": "Assess application and any interview / portfolio requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S17",
+      "TEXT": "Admissions decision register",
+      "TYPE": "BPMN_DATA_STORE",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S18",
+      "TEXT": "Offer a place?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S19",
+      "TEXT": "Record rejection for this choice",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S21",
+      "TEXT": "Offer conditions?",
+      "TYPE": "BPMN_GATEWAY_EXCLUSIVE_PLAIN",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S22",
+      "TEXT": "Record conditional offer",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S23",
+      "TEXT": "Record unconditional offer",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S24",
+      "TEXT": "Offer terms",
+      "TYPE": "BPMN_DATA_OBJECT",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_SEND_CHOICE",
+      "TEXT": "Send this choice decision to UCAS",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CHOICE_END",
+      "TEXT": "Choice assessment completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "C_REPLIES",
+      "TEXT": "Applicant replies received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S28",
+      "TEXT": "Record firm and any permitted insurance choice",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_FIRM_TYPE",
+      "TEXT": "Accepted firm offer unconditional?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_FIRM_REQUEST",
+      "TEXT": "Request current firm confirmation decision",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_FIRM_REPLY",
+      "TEXT": "Firm decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S29",
+      "TEXT": "Firm university decision?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_FIRM_WAIT",
+      "TEXT": "Wait until next firm confirmation update",
+      "TYPE": "BPMN_TIMER_INTERMEDIATE",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S33",
+      "TEXT": "Record confirmed firm place",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_INSURANCE",
+      "TEXT": "Insurance choice held?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_INS_REQUEST",
+      "TEXT": "Request current insurance confirmation decision",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_INS_REPLY",
+      "TEXT": "Insurance decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_INS_STATUS",
+      "TEXT": "Insurance university decision?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_INS_WAIT",
+      "TEXT": "Wait until next insurance confirmation update",
+      "TYPE": "BPMN_TIMER_INTERMEDIATE",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "S34",
+      "TEXT": "Record confirmed insurance place",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CONFIRM",
+      "TEXT": "Notify applicant and enrolling university of confirmed place",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CLEAR_NOTIFY",
+      "TEXT": "Notify applicant of Clearing eligibility",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CONFIRM_END",
+      "TEXT": "Confirmation response sent",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "U_CONFIRM_START",
+      "TEXT": "Confirmation enquiry received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CONFIRM_REVIEW",
+      "TEXT": "Review available results, conditions and admissions discretion",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions",
+      "Description": "Return pending when results or a decision are outstanding. Missing the stated grades does not itself imply rejection; the university decides whether to confirm, offer an agreed alternative, or decline."
+    },
+    {
+      "ID": "U_CONFIRM_ROLE",
+      "TEXT": "Which choice role?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_FIRM_SEND",
+      "TEXT": "Return firm confirmation status",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_INS_SEND",
+      "TEXT": "Return insurance confirmation status",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CONFIRM_END",
+      "TEXT": "Confirmation enquiry completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S35",
+      "TEXT": "Seek a place through Clearing",
+      "TYPE": "BPMN_SUBPROCESS",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "S36",
+      "TEXT": "Eligible Clearing search started",
+      "TYPE": "BPMN_START_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "S37",
+      "TEXT": "Search available Clearing courses",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "S38",
+      "TEXT": "Contact university about a Clearing place",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "S39",
+      "TEXT": "Clearing enquiry response received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "S40",
+      "TEXT": "Verbal offer available?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "S41",
+      "TEXT": "Add agreed Clearing choice in UCAS",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "A_CLEAR_DECISION",
+      "TEXT": "Formal Clearing decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "A_CLEAR_ACCEPTED",
+      "TEXT": "University confirmed the place?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "A_CLEAR_RETRY",
+      "TEXT": "Try another available course?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "A_CLEAR_SUCCESS",
+      "TEXT": "Clearing place confirmed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "S42",
+      "TEXT": "Clearing ended without a place",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant",
+      "PARENT": "S35"
+    },
+    {
+      "ID": "A_CLEAR_OUTCOME",
+      "TEXT": "Clearing result?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Applicant"
+    },
+    {
+      "ID": "U_CLEAR_START",
+      "TEXT": "Clearing enquiry received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CLEAR_REVIEW",
+      "TEXT": "Check vacancy and applicant suitability",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CLEAR_REPLY",
+      "TEXT": "Send verbal offer or unsuccessful enquiry response",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CLEAR_END",
+      "TEXT": "Clearing enquiry completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "C_CLEAR_START",
+      "TEXT": "Clearing choice added",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CLEAR_REQUEST",
+      "TEXT": "Request formal provider confirmation",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CLEAR_REPLY",
+      "TEXT": "Provider Clearing decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CLEAR_STATUS",
+      "TEXT": "Place confirmed?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CLEAR_YES",
+      "TEXT": "Notify applicant and university of confirmed Clearing place",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CLEAR_NO",
+      "TEXT": "Notify applicant that Clearing choice was not confirmed",
+      "TYPE": "BPMN_TASK",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "C_CLEAR_END",
+      "TEXT": "Clearing choice processed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "UCAS",
+      "Lane": "Admissions Service"
+    },
+    {
+      "ID": "U_CLEAR_CONFIRM_START",
+      "TEXT": "Formal Clearing choice received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CLEAR_CONFIRM",
+      "TEXT": "Make formal Clearing acceptance decision",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CLEAR_CONFIRM_SEND",
+      "TEXT": "Return formal Clearing decision",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "U_CLEAR_CONFIRM_END",
+      "TEXT": "Formal Clearing decision sent",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Admissions"
+    },
+    {
+      "ID": "S43",
+      "TEXT": "Place confirmed - prepare to enrol",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S45",
+      "TEXT": "Complete enrolment preparations",
+      "TYPE": "BPMN_AND_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S46",
+      "TEXT": "Complete online enrolment",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_ENROL_ACK",
+      "TEXT": "Enrolment accepted",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S47",
+      "TEXT": "Confirm tuition payment / student finance arrangements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_FEE_ACK",
+      "TEXT": "Funding arrangements accepted",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S48",
+      "TEXT": "Request student ID card",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_ID_ACK",
+      "TEXT": "Student ID available",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S49",
+      "TEXT": "Confirm accommodation or commuting arrangements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S55",
+      "TEXT": "Enrolment preparations complete",
+      "TYPE": "BPMN_AND_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S56",
+      "TEXT": "Attend induction and access student support",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S44",
+      "TEXT": "Confirmed entrant received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_ENROL_RECEIVE",
+      "TEXT": "Enrolment submission received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "S50",
+      "TEXT": "Validate and process enrolment record",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_ENROL_SEND",
+      "TEXT": "Confirm accepted enrolment",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_ENROL_END",
+      "TEXT": "Enrolment processing complete",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "S51",
+      "TEXT": "Student records and assessment outcomes",
+      "TYPE": "BPMN_DATA_STORE",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_FEE_START",
+      "TEXT": "Funding arrangement submitted",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Finance"
+    },
+    {
+      "ID": "S52",
+      "TEXT": "Validate payment or student finance arrangements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Finance"
+    },
+    {
+      "ID": "U_FEE_SEND",
+      "TEXT": "Confirm funding arrangements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Finance"
+    },
+    {
+      "ID": "U_FEE_END",
+      "TEXT": "Funding arrangements recorded",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Finance"
+    },
+    {
+      "ID": "S53",
+      "TEXT": "Student finance records",
+      "TYPE": "BPMN_DATA_STORE",
+      "Pool": "University",
+      "Lane": "Finance"
+    },
+    {
+      "ID": "U_ID_START",
+      "TEXT": "Student ID request received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "S54",
+      "TEXT": "Verify identity and issue student ID",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_ID_SEND",
+      "TEXT": "Notify student that ID is available",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_ID_END",
+      "TEXT": "ID request completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "S57",
+      "TEXT": "Academic year of study",
+      "TYPE": "BPMN_SUBPROCESS",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "Description": "Reusable year or stage. The activity loop abstracts a schedule across modules; it does not require all teaching to finish before assessment or prescribe a module order. Learning and assessment work may overlap in practice. Repeat only affected components on reassessment. Carry authorised outstanding work into the next stage when regulations permit."
+    },
+    {
+      "ID": "Y_START",
+      "TEXT": "Year / approved return to study begins",
+      "TYPE": "BPMN_START_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "S58",
+      "TEXT": "Confirm modules, credits and outstanding assessment requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57",
+      "Description": "Set the current year/stage and identify completed credits, authorised carried-forward work and any repeat or reassessment requirements. Progression starts the next stage; a return, repeat or reconsidered decision preserves the appropriate study and attempt history."
+    },
+    {
+      "ID": "Y_SUPPORT_CHECK",
+      "TEXT": "Support plan needs creation or review?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "Y_SUPPORT_REQUEST",
+      "TEXT": "Request or review reasonable adjustments",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "Y_SUPPORT_REPLY",
+      "TEXT": "Support arrangements decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "Y_SUPPORT_RECORD",
+      "TEXT": "Review agreed plan and implementation status",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "Y_PLAN",
+      "TEXT": "Plan learning activities and assessment opportunities",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "Y_NEXT",
+      "TEXT": "Next scheduled action?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57",
+      "Description": "Choose an activity across any registered module. Board review becomes available when results and outstanding requirements can be considered, or when interruption is requested. A pending or deferred component is not automatically a failure."
+    },
+    {
+      "ID": "S59",
+      "TEXT": "Participate in lectures, seminars, labs, fieldwork, studio or independent study",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57",
+      "Description": "Includes tutorials, supervision and formative feedback. A lab may be learning only, an assessed practical, or preparation for a separately assessed report."
+    },
+    {
+      "ID": "Y_AFTER_ASSESSMENT",
+      "TEXT": "Assessment status requires support review?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "S65",
+      "TEXT": "Schedule only required deferred / reassessment components",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57",
+      "Description": "Use the authorised assessment ID, method, attempt number and mark-cap status. A deferred first attempt remains distinct from a resit; dates alone do not determine attempt status."
+    },
+    {
+      "ID": "Y_BOARD_REQUEST",
+      "TEXT": "Request academic review of results and outstanding requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "Y_BOARD_REPLY",
+      "TEXT": "Academic review decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57",
+      "DecisionStage": "Progression"
+    },
+    {
+      "ID": "Y_REASSESS",
+      "TEXT": "Further assessment required before progression decision?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "S64",
+      "TEXT": "Year / stage decision available",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "D_SUPPORT",
+      "TEXT": "Agreed support plan and implementation status",
+      "TYPE": "BPMN_DATA_OBJECT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "Description": "Records agreed learning and assessment adjustments, their scope, implementation status and review needs. Examples include accessible materials and supervision, adapted lab equipment/workstations or assistance, assistive technology, extra time/rest breaks, assessment venue arrangements and approved deadline flexibility. Apply the agreed plan to relevant activities; preserve required learning outcomes and competence standards.",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "D_ASSESS",
+      "TEXT": "Assessment schedule, outcomes and attempt register",
+      "TYPE": "BPMN_DATA_OBJECT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "Description": "Keyed by student, module, assessment component and attempt. Records method, learning outcomes, weighting, deadline or sitting, adjustments, mitigation decision, submitted/missed/interrupted status, result, attempt number, mark-cap status, and next action. Pending work and authorised carry-forward remain explicit.",
+      "PARENT": "S57"
+    },
+    {
+      "ID": "T_ASSESS",
+      "TEXT": "Undertake an assessment component / attempt",
+      "TYPE": "BPMN_SUBPROCESS",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57",
+      "Description": "Repeated for scheduled components and authorised later opportunities. Explicit checkpoints represent circumstances identified before, during or after an attempt; BPMN Lite does not model interrupting boundary events. Unaffected components remain on the study schedule."
+    },
+    {
+      "ID": "T_START",
+      "TEXT": "Scheduled component / attempt begins",
+      "TYPE": "BPMN_START_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_REQUIREMENTS",
+      "TEXT": "Check assessment method, deadline and implemented adjustments",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Confirm that the current assessment method, deadline/sitting and required adjustments are implemented. Repeat this check after approved changes; an extension or rejected claim alone does not make unavailable adjustments ready."
+    },
+    {
+      "ID": "T_READY",
+      "TEXT": "Assessment arrangements and next action?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_TEMPORARY",
+      "TEXT": "Record pre-assessment checkpoint and request temporary mitigation",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_SUPPORT_STATUS",
+      "TEXT": "Record support review needed; retain outstanding assessment",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_END",
+      "TEXT": "Assessment status / next action recorded",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_PRE_STAGE",
+      "TEXT": "Record checkpoint: before assessment",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_PRE_EC",
+      "TEXT": "Circumstances affecting preparation or attendance?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_PREPARE",
+      "TEXT": "Prepare using confirmed assessment arrangements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_MODE",
+      "TEXT": "Assessment method?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "S60",
+      "TEXT": "Submit coursework, essay, report or portfolio",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Record whether the attempt was completed, interrupted or missed; report relevant circumstances at the next checkpoint."
+    },
+    {
+      "ID": "S61",
+      "TEXT": "Sit timed exam or test",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Record whether the attempt was completed, interrupted or missed; report relevant circumstances at the next checkpoint."
+    },
+    {
+      "ID": "T_PRACTICAL",
+      "TEXT": "Undertake assessed lab, practical, clinical or field activity",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Record whether the attempt was completed, interrupted or missed; report relevant circumstances at the next checkpoint."
+    },
+    {
+      "ID": "T_ORAL",
+      "TEXT": "Deliver presentation, oral examination or performance",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Record whether the attempt was completed, interrupted or missed; report relevant circumstances at the next checkpoint."
+    },
+    {
+      "ID": "S82",
+      "TEXT": "Submit dissertation or major project",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Record whether the attempt was completed, interrupted or missed; report relevant circumstances at the next checkpoint."
+    },
+    {
+      "ID": "T_DURING_STAGE",
+      "TEXT": "Record checkpoint: attempted, interrupted or missed",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_DURING_EC",
+      "TEXT": "Circumstances affected this attempt?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_REPORT",
+      "TEXT": "Submit work / report completed, interrupted or missed attempt",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_RESULT",
+      "TEXT": "Provisional result and feedback received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_POST_STAGE",
+      "TEXT": "Record checkpoint: result received",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_POST_EC",
+      "TEXT": "New circumstances requiring consideration?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_RECORD",
+      "TEXT": "Record component result and outstanding requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_APPLY_EC",
+      "TEXT": "Record consideration decision and approved action",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Update only the affected assessment(s). A rejected request retains the existing arrangements and result; it does not imply programme exclusion. Prevent repeat handling of an already resolved request unless review grounds arise."
+    },
+    {
+      "ID": "T_ACTION",
+      "TEXT": "Action authorised by consideration decision?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_SCHEDULE",
+      "TEXT": "Record deferred / replacement opportunity and attempt status",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Retain the authorised attempt number and mark-cap status. Return the outstanding component to the schedule; do not restart the whole year or treat a pending assessment as a fail."
+    },
+    {
+      "ID": "T_RESUME",
+      "TEXT": "Resume at affected assessment checkpoint",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_CORRECTION",
+      "TEXT": "Request any approved administrative result correction",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_CORRECTION_REPLY",
+      "TEXT": "Corrected result or unchanged result confirmed",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "T_EC",
+      "TEXT": "Request additional consideration for affected assessments",
+      "TYPE": "BPMN_SUBPROCESS",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_ASSESS",
+      "Description": "Preserve the original assessment checkpoint and attempt identity throughout consideration and any review. Unexpected circumstances can coexist with existing adjustments; temporary mitigation may be considered where required arrangements cannot be implemented before an imminent assessment."
+    },
+    {
+      "ID": "EC_START",
+      "TEXT": "Circumstances identified",
+      "TYPE": "BPMN_START_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_EC"
+    },
+    {
+      "ID": "S69",
+      "TEXT": "Submit circumstances, affected components and available evidence",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_EC"
+    },
+    {
+      "ID": "EC_REPLY",
+      "TEXT": "Consideration decision and reasons received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_EC"
+    },
+    {
+      "ID": "EC_REVIEW",
+      "TEXT": "Request review on permitted grounds?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_EC"
+    },
+    {
+      "ID": "EC_REVIEW_SEND",
+      "TEXT": "Submit review request with grounds / additional evidence",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_EC"
+    },
+    {
+      "ID": "EC_REVIEW_REPLY",
+      "TEXT": "Consideration review decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_EC"
+    },
+    {
+      "ID": "EC_END",
+      "TEXT": "Consideration outcome available",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "T_EC"
+    },
+    {
+      "ID": "U_SUPPORT_START",
+      "TEXT": "Adjustment request / review received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Student Support"
+    },
+    {
+      "ID": "U_SUPPORT_REVIEW",
+      "TEXT": "Agree reasonable adjustments with student and teaching teams",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Student Support",
+      "Description": "Consider learning and assessment access, including labs and practical work. Preserve required learning outcomes / competence standards. Review existing plans when needs change; do not require a fresh circumstances claim for every assessment covered by an agreed plan."
+    },
+    {
+      "ID": "U_SUPPORT_IMPLEMENT",
+      "TEXT": "Arrange implementation with departments / assessment office",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Student Support"
+    },
+    {
+      "ID": "U_SUPPORT_SEND",
+      "TEXT": "Confirm agreed plan, implementation status and next steps",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Student Support"
+    },
+    {
+      "ID": "U_SUPPORT_END",
+      "TEXT": "Support review completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Student Support"
+    },
+    {
+      "ID": "S68",
+      "TEXT": "Circumstances consideration and review",
+      "TYPE": "GROUP",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_EC_START",
+      "TEXT": "Circumstances request received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Registry",
+      "PARENT": "S68"
+    },
+    {
+      "ID": "U_EC_REVIEW_START",
+      "TEXT": "Consideration review request received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Registry",
+      "PARENT": "S68"
+    },
+    {
+      "ID": "U_EC_ASSESS",
+      "TEXT": "Assess circumstances, impact and affected components",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry",
+      "PARENT": "S68",
+      "Description": "Decide under institutional regulations: extension, approved late-penalty removal, deferred or replacement opportunity, approved alternative method, or no mitigation. Specify affected components, deadlines, attempt status and any mark cap. Pending consideration is not an exclusion decision; preserve required learning outcomes. Adjustments and circumstances may coexist."
+    },
+    {
+      "ID": "U_EC_REVIEW_ASSESS",
+      "TEXT": "Review original consideration decision on permitted grounds",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry",
+      "PARENT": "S68",
+      "Description": "Decide under institutional regulations: extension, approved late-penalty removal, deferred or replacement opportunity, approved alternative method, or no mitigation. Specify affected components, deadlines, attempt status and any mark cap. Pending consideration is not an exclusion decision; preserve required learning outcomes. Adjustments and circumstances may coexist."
+    },
+    {
+      "ID": "U_EC_ROUTE",
+      "TEXT": "Initial request or review?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "University",
+      "Lane": "Registry",
+      "PARENT": "S68"
+    },
+    {
+      "ID": "U_EC_SEND",
+      "TEXT": "Send consideration decision, reasons and review route",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry",
+      "PARENT": "S68"
+    },
+    {
+      "ID": "U_EC_REVIEW_SEND",
+      "TEXT": "Send reviewed consideration decision and reasons",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry",
+      "PARENT": "S68"
+    },
+    {
+      "ID": "U_EC_END",
+      "TEXT": "Consideration request completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Registry",
+      "PARENT": "S68"
+    },
+    {
+      "ID": "U_MARK_START",
+      "TEXT": "Assessment submission / attempt report received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Assessment"
+    },
+    {
+      "ID": "U_MARK",
+      "TEXT": "Mark and moderate, or record interrupted / missed assessment",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Assessment"
+    },
+    {
+      "ID": "U_MARK_SEND",
+      "TEXT": "Publish provisional component result and feedback",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Assessment"
+    },
+    {
+      "ID": "U_MARK_END",
+      "TEXT": "Component result recorded",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Assessment"
+    },
+    {
+      "ID": "U_CORRECT_START",
+      "TEXT": "Result administration request received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Assessment"
+    },
+    {
+      "ID": "U_CORRECT",
+      "TEXT": "Apply authorised administrative correction, or retain result",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Assessment"
+    },
+    {
+      "ID": "U_CORRECT_SEND",
+      "TEXT": "Confirm current component result",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Assessment"
+    },
+    {
+      "ID": "U_CORRECT_END",
+      "TEXT": "Result administration completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Assessment"
+    },
+    {
+      "ID": "U_BOARD_START",
+      "TEXT": "Academic review request received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "U_BOARD",
+      "TEXT": "Board reviews credits, component results and outstanding requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Examination Board",
+      "Description": "Apply programme regulations, approved mitigation and attempt limits. Outcomes include authorised progression with outstanding work, deferred assessment, reassessment, repeat study, interruption, completion or withdrawal / exclusion. Do not infer failure solely from pending work, or exclusion solely from a rejected circumstances request."
+    },
+    {
+      "ID": "U_BOARD_SEND",
+      "TEXT": "Notify student of academic decision and next requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "U_BOARD_END",
+      "TEXT": "Academic review completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S230",
+      "TEXT": "Review academic decision and appeal if appropriate",
+      "TYPE": "BPMN_SUBPROCESS",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "Description": "Used after a year/stage decision and after final award results. Retain the originating decision stage. An upheld appeal leads to reconsideration by the authorised academic body, not an automatic pass or mark increase."
+    },
+    {
+      "ID": "AP_START",
+      "TEXT": "Academic decision available",
+      "TYPE": "BPMN_START_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S230"
+    },
+    {
+      "ID": "AP_CHOICE",
+      "TEXT": "Appeal on permitted grounds?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S230"
+    },
+    {
+      "ID": "AP_SUBMIT",
+      "TEXT": "Submit academic appeal and supporting grounds",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S230"
+    },
+    {
+      "ID": "AP_REPLY",
+      "TEXT": "Appeal outcome and current academic decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S230"
+    },
+    {
+      "ID": "AP_END",
+      "TEXT": "Current academic decision available",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S230"
+    },
+    {
+      "ID": "A_DECISION_STAGE",
+      "TEXT": "Which decision was reviewed?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S63",
+      "TEXT": "Notified academic decision category?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S202",
+      "TEXT": "Undertake approved placement year",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_REPEAT",
+      "TEXT": "Confirm approved repeat-study requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_INTERRUPT",
+      "TEXT": "Arrange approved interruption and return plan",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_RETURN_WAIT",
+      "TEXT": "Wait until agreed return review date",
+      "TYPE": "BPMN_TIMER_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_RETURN_REQUEST",
+      "TEXT": "Request approval to resume study",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_RETURN_REPLY",
+      "TEXT": "Return-to-study decision received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_RETURN",
+      "TEXT": "Return approved?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S67",
+      "TEXT": "Programme ended by withdrawal / exclusion",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_AWARD_REQUEST",
+      "TEXT": "Request final award confirmation after course completion",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "U_AP_START",
+      "TEXT": "Academic appeal received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Academic Appeals"
+    },
+    {
+      "ID": "S70",
+      "TEXT": "Review academic appeal under permitted grounds",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Academic Appeals"
+    },
+    {
+      "ID": "S71",
+      "TEXT": "Appeal upheld?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "University",
+      "Lane": "Academic Appeals"
+    },
+    {
+      "ID": "U_AP_RECONSIDER",
+      "TEXT": "Obtain reconsidered decision from authorised academic body",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Academic Appeals"
+    },
+    {
+      "ID": "U_AP_RETAIN",
+      "TEXT": "Retain existing academic decision and record reasons",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Academic Appeals"
+    },
+    {
+      "ID": "U_AP_SEND",
+      "TEXT": "Notify appeal outcome and current academic decision",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Academic Appeals"
+    },
+    {
+      "ID": "U_AP_END",
+      "TEXT": "Academic appeal completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Academic Appeals"
+    },
+    {
+      "ID": "U_RETURN_START",
+      "TEXT": "Return-to-study request received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_RETURN_REVIEW",
+      "TEXT": "Review return plan, support and outstanding requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_RETURN_SEND",
+      "TEXT": "Notify return / continued interruption / withdrawal decision",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_RETURN_END",
+      "TEXT": "Return review completed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Registry"
+    },
+    {
+      "ID": "U_AWARD_START",
+      "TEXT": "Final award confirmation requested",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S85",
+      "TEXT": "Review final marks and award requirements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S86",
+      "TEXT": "Required classification reviews",
+      "TYPE": "BPMN_GATEWAY_INCLUSIVE",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S87",
+      "TEXT": "Check award calculation and eligibility",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S88",
+      "TEXT": "Complete required external moderation",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S89",
+      "TEXT": "Review borderline classification under regulations",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S90",
+      "TEXT": "Required reviews completed",
+      "TYPE": "BPMN_GATEWAY_INCLUSIVE",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S91",
+      "TEXT": "Ratify and publish final award outcome",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "U_AWARD_END",
+      "TEXT": "Final award outcome published",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Examination Board"
+    },
+    {
+      "ID": "S92",
+      "TEXT": "Final award results received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "DecisionStage": "Award"
+    },
+    {
+      "ID": "S93",
+      "TEXT": "Current award outcome?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S94",
+      "TEXT": "Programme ended without intended award",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_AWARD_REASSESS",
+      "TEXT": "Confirm outstanding requirements following award review",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S95",
+      "TEXT": "Confirm graduation arrangements / attendance preference",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S101",
+      "TEXT": "Graduation arrangements received",
+      "TYPE": "BPMN_MESSAGE_INTERMEDIATE",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_CEREMONY",
+      "TEXT": "Attend ceremony?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S102",
+      "TEXT": "Attend graduation ceremony",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_ABSENTIA",
+      "TEXT": "Complete graduation in absentia",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S103",
+      "TEXT": "Graduated",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "S96",
+      "TEXT": "Graduation arrangements request received",
+      "TYPE": "BPMN_MESSAGE_START_INTERRUPTING",
+      "Pool": "University",
+      "Lane": "Graduation Office"
+    },
+    {
+      "ID": "S97",
+      "TEXT": "Confirm award and graduation eligibility",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Graduation Office"
+    },
+    {
+      "ID": "S98",
+      "TEXT": "Arrange degree certificate production / delivery",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Graduation Office"
+    },
+    {
+      "ID": "S99",
+      "TEXT": "Degree certificate",
+      "TYPE": "BPMN_DATA_OBJECT",
+      "Pool": "University",
+      "Lane": "Graduation Office"
+    },
+    {
+      "ID": "S100",
+      "TEXT": "Confirm ceremony or in-absentia arrangements",
+      "TYPE": "BPMN_TASK",
+      "Pool": "University",
+      "Lane": "Graduation Office"
+    },
+    {
+      "ID": "U_GRAD_END",
+      "TEXT": "Graduation arrangements confirmed",
+      "TYPE": "BPMN_END_EVENT",
+      "Pool": "University",
+      "Lane": "Graduation Office"
+    },
+    {
+      "ID": "A_STUDY_ENTRY",
+      "TEXT": "Confirm plan for next / resumed study stage",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "Description": "Merge authorised progression, reassessment, repeat, placement return and interruption-return routes. Preserve the correct year/stage, completed credits and outstanding components."
+    },
+    {
+      "ID": "A_STUDY_ROUTE",
+      "TEXT": "Authorised study route?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "A_STUDY_END",
+      "TEXT": "Programme completion outcome?",
+      "TYPE": "BPMN_XOR_GATEWAY",
+      "Pool": "Applicant / Student",
+      "Lane": "Student"
+    },
+    {
+      "ID": "D_ATTEMPT",
+      "TEXT": "Component assessment / attempt record",
+      "TYPE": "BPMN_DATA_OBJECT",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "Description": "Current module, component and attempt ID; method, deadline/sitting, adjustments, circumstances decision, checkpoint, result and next action. Preserve deferred-first-attempt versus reassessment status and any authorised mark cap.",
+      "PARENT": "T_ASSESS"
+    },
+    {
+      "ID": "Y_RECORD",
+      "TEXT": "Update year schedule from component outcome",
+      "TYPE": "BPMN_TASK",
+      "Pool": "Applicant / Student",
+      "Lane": "Student",
+      "PARENT": "S57"
+    }
+  ],
+  "interactions": [
+    {
+      "ID": "I1",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S1",
+      "TOID": "S2"
+    },
+    {
+      "ID": "I2",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S2",
+      "TOID": "S3"
+    },
+    {
+      "ID": "I3",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S3",
+      "TOID": "S4"
+    },
+    {
+      "ID": "I5",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S4",
+      "TOID": "S6"
+    },
+    {
+      "ID": "I6",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S6",
+      "TOID": "S7"
+    },
+    {
+      "ID": "I305",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S7",
+      "TOID": "A_WAIT"
+    },
+    {
+      "ID": "I4",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S4",
+      "TOID": "S5"
+    },
+    {
+      "ID": "I307",
+      "TEXT": "Query received",
+      "TYPE": "->",
+      "FROMID": "A_WAIT",
+      "TOID": "S13"
+    },
+    {
+      "ID": "I308",
+      "TEXT": "Decision set received",
+      "TYPE": "->",
+      "FROMID": "A_WAIT",
+      "TOID": "S25"
+    },
+    {
+      "ID": "I13",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S13",
+      "TOID": "S14"
+    },
+    {
+      "ID": "I310",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S14",
+      "TOID": "A_WAIT"
+    },
+    {
+      "ID": "I311",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S25",
+      "TOID": "A_OFFERS"
+    },
+    {
+      "ID": "I312",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "A_OFFERS",
+      "TOID": "S26"
+    },
+    {
+      "ID": "I313",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "A_OFFERS",
+      "TOID": "A_OPTIONS"
+    },
+    {
+      "ID": "I314",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S26",
+      "TOID": "A_ACCEPT"
+    },
+    {
+      "ID": "I315",
+      "TEXT": "Accept firm; insurance only if applicable",
+      "TYPE": "->",
+      "FROMID": "A_ACCEPT",
+      "TOID": "S27"
+    },
+    {
+      "ID": "I316",
+      "TEXT": "Decline all offers",
+      "TYPE": "->",
+      "FROMID": "A_ACCEPT",
+      "TOID": "A_OPTIONS"
+    },
+    {
+      "ID": "I317",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S27",
+      "TOID": "A_PLACE_WAIT"
+    },
+    {
+      "ID": "I318",
+      "TEXT": "Place confirmed",
+      "TYPE": "->",
+      "FROMID": "A_PLACE_WAIT",
+      "TOID": "S43"
+    },
+    {
+      "ID": "I319",
+      "TEXT": "No confirmed place; eligible for Clearing",
+      "TYPE": "->",
+      "FROMID": "A_PLACE_WAIT",
+      "TOID": "A_CLEAR_ELIGIBLE"
+    },
+    {
+      "ID": "I320",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_ELIGIBLE",
+      "TOID": "A_CLEAR_CHECK"
+    },
+    {
+      "ID": "I321",
+      "TEXT": "Extra eligible and within window",
+      "TYPE": "->",
+      "FROMID": "A_OPTIONS",
+      "TOID": "A_EXTRA"
+    },
+    {
+      "ID": "I322",
+      "TEXT": "Explore Clearing",
+      "TYPE": "->",
+      "FROMID": "A_OPTIONS",
+      "TOID": "A_CLEAR_CHECK"
+    },
+    {
+      "ID": "I323",
+      "TEXT": "Stop / reapply in another cycle",
+      "TYPE": "->",
+      "FROMID": "A_OPTIONS",
+      "TOID": "S20"
+    },
+    {
+      "ID": "I324",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_EXTRA",
+      "TOID": "A_WAIT"
+    },
+    {
+      "ID": "I325",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_CHECK",
+      "TOID": "A_CLEAR_READY"
+    },
+    {
+      "ID": "I326",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_READY",
+      "TOID": "S35"
+    },
+    {
+      "ID": "I327",
+      "TEXT": "Not yet; continue waiting",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_READY",
+      "TOID": "A_CLEAR_TIMER"
+    },
+    {
+      "ID": "I328",
+      "TEXT": "No further route / stop",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_READY",
+      "TOID": "S20"
+    },
+    {
+      "ID": "I329",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_TIMER",
+      "TOID": "A_CLEAR_CHECK"
+    },
+    {
+      "ID": "I8",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S8",
+      "TOID": "S9"
+    },
+    {
+      "ID": "I9",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S9",
+      "TOID": "S10"
+    },
+    {
+      "ID": "I10",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "S10",
+      "TOID": "S11"
+    },
+    {
+      "ID": "I333",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S11",
+      "TOID": "C_QUERY_REPLY"
+    },
+    {
+      "ID": "I334",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_QUERY_REPLY",
+      "TOID": "S9"
+    },
+    {
+      "ID": "I11",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "S10",
+      "TOID": "S12"
+    },
+    {
+      "ID": "I336",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_EXTRA_START",
+      "TOID": "S12"
+    },
+    {
+      "ID": "I337",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S12",
+      "TOID": "C_CHOICE_REPLY"
+    },
+    {
+      "ID": "I338",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_CHOICE_REPLY",
+      "TOID": "C_RECORD"
+    },
+    {
+      "ID": "I339",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_RECORD",
+      "TOID": "C_ALL"
+    },
+    {
+      "ID": "I340",
+      "TEXT": "No; await remaining decisions",
+      "TYPE": "->",
+      "FROMID": "C_ALL",
+      "TOID": "C_CHOICE_REPLY"
+    },
+    {
+      "ID": "I341",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "C_ALL",
+      "TOID": "C_SUMMARY"
+    },
+    {
+      "ID": "I342",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_SUMMARY",
+      "TOID": "C_APP_END"
+    },
+    {
+      "ID": "I7",
+      "TEXT": "Application",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S7",
+      "TOID": "S8",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I12",
+      "TEXT": "Missing-information query",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S11",
+      "TOID": "S13",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I345",
+      "TEXT": "Query response",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S14",
+      "TOID": "C_QUERY_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I346",
+      "TEXT": "Eligible additional choice",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "A_EXTRA",
+      "TOID": "C_EXTRA_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I347",
+      "TEXT": "Complete decision set",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_SUMMARY",
+      "TOID": "S25",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I16",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S15",
+      "TOID": "S16"
+    },
+    {
+      "ID": "I18",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S16",
+      "TOID": "S18"
+    },
+    {
+      "ID": "I19",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "S18",
+      "TOID": "S19"
+    },
+    {
+      "ID": "I21",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "S18",
+      "TOID": "S21"
+    },
+    {
+      "ID": "I22",
+      "TEXT": "Requirements outstanding",
+      "TYPE": "->",
+      "FROMID": "S21",
+      "TOID": "S22"
+    },
+    {
+      "ID": "I23",
+      "TEXT": "Requirements satisfied",
+      "TYPE": "->",
+      "FROMID": "S21",
+      "TOID": "S23"
+    },
+    {
+      "ID": "I354",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S19",
+      "TOID": "U_SEND_CHOICE"
+    },
+    {
+      "ID": "I355",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S22",
+      "TOID": "U_SEND_CHOICE"
+    },
+    {
+      "ID": "I356",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S23",
+      "TOID": "U_SEND_CHOICE"
+    },
+    {
+      "ID": "I357",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_SEND_CHOICE",
+      "TOID": "U_CHOICE_END"
+    },
+    {
+      "ID": "I17",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S16",
+      "TOID": "S17"
+    },
+    {
+      "ID": "I24",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S22",
+      "TOID": "S24"
+    },
+    {
+      "ID": "I25",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S23",
+      "TOID": "S24"
+    },
+    {
+      "ID": "I15",
+      "TEXT": "Application for each active choice",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S12",
+      "TOID": "S15",
+      "Correlation": "Application ID + choice ID"
+    },
+    {
+      "ID": "I362",
+      "TEXT": "Offer or rejection for this choice",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_SEND_CHOICE",
+      "TOID": "C_CHOICE_REPLY",
+      "Correlation": "Application ID + choice ID"
+    },
+    {
+      "ID": "I363",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_REPLIES",
+      "TOID": "S28"
+    },
+    {
+      "ID": "I364",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S28",
+      "TOID": "C_FIRM_TYPE"
+    },
+    {
+      "ID": "I365",
+      "TEXT": "Yes; no grades-dependent wait",
+      "TYPE": "->",
+      "FROMID": "C_FIRM_TYPE",
+      "TOID": "S33"
+    },
+    {
+      "ID": "I366",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "C_FIRM_TYPE",
+      "TOID": "C_FIRM_REQUEST"
+    },
+    {
+      "ID": "I367",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_FIRM_REQUEST",
+      "TOID": "C_FIRM_REPLY"
+    },
+    {
+      "ID": "I368",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_FIRM_REPLY",
+      "TOID": "S29"
+    },
+    {
+      "ID": "I369",
+      "TEXT": "Confirmed by firm",
+      "TYPE": "->",
+      "FROMID": "S29",
+      "TOID": "S33"
+    },
+    {
+      "ID": "I370",
+      "TEXT": "Pending / information outstanding",
+      "TYPE": "->",
+      "FROMID": "S29",
+      "TOID": "C_FIRM_WAIT"
+    },
+    {
+      "ID": "I371",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_FIRM_WAIT",
+      "TOID": "C_FIRM_REQUEST"
+    },
+    {
+      "ID": "I372",
+      "TEXT": "Firm declined / released",
+      "TYPE": "->",
+      "FROMID": "S29",
+      "TOID": "C_INSURANCE"
+    },
+    {
+      "ID": "I373",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "C_INSURANCE",
+      "TOID": "C_INS_REQUEST"
+    },
+    {
+      "ID": "I374",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "C_INSURANCE",
+      "TOID": "C_CLEAR_NOTIFY"
+    },
+    {
+      "ID": "I375",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_INS_REQUEST",
+      "TOID": "C_INS_REPLY"
+    },
+    {
+      "ID": "I376",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_INS_REPLY",
+      "TOID": "C_INS_STATUS"
+    },
+    {
+      "ID": "I377",
+      "TEXT": "Confirmed by insurance",
+      "TYPE": "->",
+      "FROMID": "C_INS_STATUS",
+      "TOID": "S34"
+    },
+    {
+      "ID": "I378",
+      "TEXT": "Pending",
+      "TYPE": "->",
+      "FROMID": "C_INS_STATUS",
+      "TOID": "C_INS_WAIT"
+    },
+    {
+      "ID": "I379",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_INS_WAIT",
+      "TOID": "C_INS_REQUEST"
+    },
+    {
+      "ID": "I380",
+      "TEXT": "Insurance declined / released",
+      "TYPE": "->",
+      "FROMID": "C_INS_STATUS",
+      "TOID": "C_CLEAR_NOTIFY"
+    },
+    {
+      "ID": "I381",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S33",
+      "TOID": "C_CONFIRM"
+    },
+    {
+      "ID": "I382",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_CONFIRM",
+      "TOID": "C_CONFIRM_END"
+    },
+    {
+      "ID": "I383",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S34",
+      "TOID": "C_CONFIRM"
+    },
+    {
+      "ID": "I384",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_CLEAR_NOTIFY",
+      "TOID": "C_CONFIRM_END"
+    },
+    {
+      "ID": "I385",
+      "TEXT": "Firm and optional insurance replies",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S27",
+      "TOID": "C_REPLIES",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I386",
+      "TEXT": "Place confirmation",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_CONFIRM",
+      "TOID": "S43",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I387",
+      "TEXT": "Confirmed entrant",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_CONFIRM",
+      "TOID": "S44",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I388",
+      "TEXT": "Clearing eligibility",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_CLEAR_NOTIFY",
+      "TOID": "A_CLEAR_ELIGIBLE",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I389",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CONFIRM_START",
+      "TOID": "U_CONFIRM_REVIEW"
+    },
+    {
+      "ID": "I390",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CONFIRM_REVIEW",
+      "TOID": "U_CONFIRM_ROLE"
+    },
+    {
+      "ID": "I391",
+      "TEXT": "Firm",
+      "TYPE": "->",
+      "FROMID": "U_CONFIRM_ROLE",
+      "TOID": "U_FIRM_SEND"
+    },
+    {
+      "ID": "I392",
+      "TEXT": "Insurance",
+      "TYPE": "->",
+      "FROMID": "U_CONFIRM_ROLE",
+      "TOID": "U_INS_SEND"
+    },
+    {
+      "ID": "I393",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_FIRM_SEND",
+      "TOID": "U_CONFIRM_END"
+    },
+    {
+      "ID": "I394",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_INS_SEND",
+      "TOID": "U_CONFIRM_END"
+    },
+    {
+      "ID": "I395",
+      "TEXT": "Firm confirmation enquiry",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_FIRM_REQUEST",
+      "TOID": "U_CONFIRM_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I396",
+      "TEXT": "Insurance confirmation enquiry",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_INS_REQUEST",
+      "TOID": "U_CONFIRM_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I397",
+      "TEXT": "Confirmed / pending / declined",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_FIRM_SEND",
+      "TOID": "C_FIRM_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I398",
+      "TEXT": "Confirmed / pending / declined",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_INS_SEND",
+      "TOID": "C_INS_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I399",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "U_CONFIRM_REVIEW",
+      "TOID": "S17"
+    },
+    {
+      "ID": "I38",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S36",
+      "TOID": "S37"
+    },
+    {
+      "ID": "I39",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S37",
+      "TOID": "S38"
+    },
+    {
+      "ID": "I40",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S38",
+      "TOID": "S39"
+    },
+    {
+      "ID": "I41",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S39",
+      "TOID": "S40"
+    },
+    {
+      "ID": "I42",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "S40",
+      "TOID": "S41"
+    },
+    {
+      "ID": "I405",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "S40",
+      "TOID": "A_CLEAR_RETRY"
+    },
+    {
+      "ID": "I406",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S41",
+      "TOID": "A_CLEAR_DECISION"
+    },
+    {
+      "ID": "I407",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_DECISION",
+      "TOID": "A_CLEAR_ACCEPTED"
+    },
+    {
+      "ID": "I408",
+      "TEXT": "Confirmed",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_ACCEPTED",
+      "TOID": "A_CLEAR_SUCCESS"
+    },
+    {
+      "ID": "I409",
+      "TEXT": "Not confirmed",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_ACCEPTED",
+      "TOID": "A_CLEAR_RETRY"
+    },
+    {
+      "ID": "I410",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_RETRY",
+      "TOID": "S37"
+    },
+    {
+      "ID": "I411",
+      "TEXT": "No / window closed",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_RETRY",
+      "TOID": "S42"
+    },
+    {
+      "ID": "I412",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S35",
+      "TOID": "A_CLEAR_OUTCOME"
+    },
+    {
+      "ID": "I413",
+      "TEXT": "Confirmed place",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_OUTCOME",
+      "TOID": "S45"
+    },
+    {
+      "ID": "I414",
+      "TEXT": "No place",
+      "TYPE": "->",
+      "FROMID": "A_CLEAR_OUTCOME",
+      "TOID": "S20"
+    },
+    {
+      "ID": "I415",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CLEAR_START",
+      "TOID": "U_CLEAR_REVIEW"
+    },
+    {
+      "ID": "I416",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CLEAR_REVIEW",
+      "TOID": "U_CLEAR_REPLY"
+    },
+    {
+      "ID": "I417",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CLEAR_REPLY",
+      "TOID": "U_CLEAR_END"
+    },
+    {
+      "ID": "I418",
+      "TEXT": "Clearing enquiry",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S38",
+      "TOID": "U_CLEAR_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I419",
+      "TEXT": "Verbal offer or no offer",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_CLEAR_REPLY",
+      "TOID": "S39",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I420",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_CLEAR_START",
+      "TOID": "C_CLEAR_REQUEST"
+    },
+    {
+      "ID": "I421",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_CLEAR_REQUEST",
+      "TOID": "C_CLEAR_REPLY"
+    },
+    {
+      "ID": "I422",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_CLEAR_REPLY",
+      "TOID": "C_CLEAR_STATUS"
+    },
+    {
+      "ID": "I423",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "C_CLEAR_STATUS",
+      "TOID": "C_CLEAR_YES"
+    },
+    {
+      "ID": "I424",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "C_CLEAR_STATUS",
+      "TOID": "C_CLEAR_NO"
+    },
+    {
+      "ID": "I425",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_CLEAR_YES",
+      "TOID": "C_CLEAR_END"
+    },
+    {
+      "ID": "I426",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "C_CLEAR_NO",
+      "TOID": "C_CLEAR_END"
+    },
+    {
+      "ID": "I427",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CLEAR_CONFIRM_START",
+      "TOID": "U_CLEAR_CONFIRM"
+    },
+    {
+      "ID": "I428",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CLEAR_CONFIRM",
+      "TOID": "U_CLEAR_CONFIRM_SEND"
+    },
+    {
+      "ID": "I429",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CLEAR_CONFIRM_SEND",
+      "TOID": "U_CLEAR_CONFIRM_END"
+    },
+    {
+      "ID": "I430",
+      "TEXT": "Agreed Clearing choice",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S41",
+      "TOID": "C_CLEAR_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I431",
+      "TEXT": "Formal Clearing confirmation request",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_CLEAR_REQUEST",
+      "TOID": "U_CLEAR_CONFIRM_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I432",
+      "TEXT": "Formal acceptance or rejection",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_CLEAR_CONFIRM_SEND",
+      "TOID": "C_CLEAR_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I433",
+      "TEXT": "Place confirmed",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_CLEAR_YES",
+      "TOID": "A_CLEAR_DECISION",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I434",
+      "TEXT": "Place not confirmed",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_CLEAR_NO",
+      "TOID": "A_CLEAR_DECISION",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I435",
+      "TEXT": "Confirmed Clearing entrant",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "C_CLEAR_YES",
+      "TOID": "S44",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I51",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S43",
+      "TOID": "S45"
+    },
+    {
+      "ID": "I52",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S45",
+      "TOID": "S46"
+    },
+    {
+      "ID": "I438",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S46",
+      "TOID": "A_ENROL_ACK"
+    },
+    {
+      "ID": "I439",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_ENROL_ACK",
+      "TOID": "S55"
+    },
+    {
+      "ID": "I53",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S45",
+      "TOID": "S47"
+    },
+    {
+      "ID": "I441",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S47",
+      "TOID": "A_FEE_ACK"
+    },
+    {
+      "ID": "I442",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_FEE_ACK",
+      "TOID": "S55"
+    },
+    {
+      "ID": "I54",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S45",
+      "TOID": "S48"
+    },
+    {
+      "ID": "I444",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S48",
+      "TOID": "A_ID_ACK"
+    },
+    {
+      "ID": "I445",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_ID_ACK",
+      "TOID": "S55"
+    },
+    {
+      "ID": "I55",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S45",
+      "TOID": "S49"
+    },
+    {
+      "ID": "I65",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S49",
+      "TOID": "S55"
+    },
+    {
+      "ID": "I66",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S55",
+      "TOID": "S56"
+    },
+    {
+      "ID": "I84",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S56",
+      "TOID": "A_STUDY_ENTRY"
+    },
+    {
+      "ID": "I450",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S44",
+      "TOID": "U_ENROL_RECEIVE"
+    },
+    {
+      "ID": "I451",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_ENROL_RECEIVE",
+      "TOID": "S50"
+    },
+    {
+      "ID": "I452",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S50",
+      "TOID": "U_ENROL_SEND"
+    },
+    {
+      "ID": "I453",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_ENROL_SEND",
+      "TOID": "U_ENROL_END"
+    },
+    {
+      "ID": "I454",
+      "TEXT": "Enrolment submission",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S46",
+      "TOID": "U_ENROL_RECEIVE",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I455",
+      "TEXT": "Accepted enrolment",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_ENROL_SEND",
+      "TOID": "A_ENROL_ACK",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I57",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S50",
+      "TOID": "S51"
+    },
+    {
+      "ID": "I457",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_FEE_START",
+      "TOID": "S52"
+    },
+    {
+      "ID": "I458",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S52",
+      "TOID": "U_FEE_SEND"
+    },
+    {
+      "ID": "I459",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_FEE_SEND",
+      "TOID": "U_FEE_END"
+    },
+    {
+      "ID": "I460",
+      "TEXT": "Payment / funding evidence",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S47",
+      "TOID": "U_FEE_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I461",
+      "TEXT": "Funding acceptance",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_FEE_SEND",
+      "TOID": "A_FEE_ACK",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I60",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S52",
+      "TOID": "S53"
+    },
+    {
+      "ID": "I463",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_ID_START",
+      "TOID": "S54"
+    },
+    {
+      "ID": "I464",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S54",
+      "TOID": "U_ID_SEND"
+    },
+    {
+      "ID": "I465",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_ID_SEND",
+      "TOID": "U_ID_END"
+    },
+    {
+      "ID": "I466",
+      "TEXT": "ID request",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S48",
+      "TOID": "U_ID_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I467",
+      "TEXT": "ID availability",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_ID_SEND",
+      "TOID": "A_ID_ACK",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I468",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "Y_START",
+      "TOID": "S58"
+    },
+    {
+      "ID": "I469",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S58",
+      "TOID": "Y_SUPPORT_CHECK"
+    },
+    {
+      "ID": "I470",
+      "TEXT": "New or changed needs",
+      "TYPE": "->",
+      "FROMID": "Y_SUPPORT_CHECK",
+      "TOID": "Y_SUPPORT_REQUEST"
+    },
+    {
+      "ID": "I471",
+      "TEXT": "Current plan sufficient / no adjustments needed",
+      "TYPE": "->",
+      "FROMID": "Y_SUPPORT_CHECK",
+      "TOID": "Y_PLAN"
+    },
+    {
+      "ID": "I472",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "Y_SUPPORT_REQUEST",
+      "TOID": "Y_SUPPORT_REPLY"
+    },
+    {
+      "ID": "I473",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "Y_SUPPORT_REPLY",
+      "TOID": "Y_SUPPORT_RECORD"
+    },
+    {
+      "ID": "I474",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "Y_SUPPORT_RECORD",
+      "TOID": "Y_PLAN"
+    },
+    {
+      "ID": "I475",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "Y_PLAN",
+      "TOID": "Y_NEXT"
+    },
+    {
+      "ID": "I476",
+      "TEXT": "Learning / formative activity",
+      "TYPE": "->",
+      "FROMID": "Y_NEXT",
+      "TOID": "S59"
+    },
+    {
+      "ID": "I477",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S59",
+      "TOID": "Y_NEXT"
+    },
+    {
+      "ID": "I478",
+      "TEXT": "Assessment opportunity",
+      "TYPE": "->",
+      "FROMID": "Y_NEXT",
+      "TOID": "T_ASSESS"
+    },
+    {
+      "ID": "I479",
+      "TEXT": "Support needs changed",
+      "TYPE": "->",
+      "FROMID": "Y_NEXT",
+      "TOID": "Y_SUPPORT_REQUEST"
+    },
+    {
+      "ID": "I480",
+      "TEXT": "Ready for review / interruption requested",
+      "TYPE": "->",
+      "FROMID": "Y_NEXT",
+      "TOID": "Y_BOARD_REQUEST"
+    },
+    {
+      "ID": "I481",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_ASSESS",
+      "TOID": "Y_RECORD"
+    },
+    {
+      "ID": "I482",
+      "TEXT": "Arrangements missing or insufficient",
+      "TYPE": "->",
+      "FROMID": "Y_AFTER_ASSESSMENT",
+      "TOID": "Y_SUPPORT_REQUEST"
+    },
+    {
+      "ID": "I483",
+      "TEXT": "Outcome / pending opportunity recorded",
+      "TYPE": "->",
+      "FROMID": "Y_AFTER_ASSESSMENT",
+      "TOID": "Y_NEXT"
+    },
+    {
+      "ID": "I484",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "Y_BOARD_REQUEST",
+      "TOID": "Y_BOARD_REPLY"
+    },
+    {
+      "ID": "I485",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "Y_BOARD_REPLY",
+      "TOID": "Y_REASSESS"
+    },
+    {
+      "ID": "I486",
+      "TEXT": "Deferred assessment or permitted reassessment required",
+      "TYPE": "->",
+      "FROMID": "Y_REASSESS",
+      "TOID": "S65"
+    },
+    {
+      "ID": "I487",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S65",
+      "TOID": "Y_PLAN"
+    },
+    {
+      "ID": "I488",
+      "TEXT": "Progression / repeat / interruption / completion / withdrawal decision",
+      "TYPE": "->",
+      "FROMID": "Y_REASSESS",
+      "TOID": "S64"
+    },
+    {
+      "ID": "I489",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "Y_SUPPORT_RECORD",
+      "TOID": "D_SUPPORT"
+    },
+    {
+      "ID": "I490",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "Y_PLAN",
+      "TOID": "D_ASSESS"
+    },
+    {
+      "ID": "I491",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S65",
+      "TOID": "D_ASSESS"
+    },
+    {
+      "ID": "I492",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_START",
+      "TOID": "T_REQUIREMENTS"
+    },
+    {
+      "ID": "I493",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_REQUIREMENTS",
+      "TOID": "T_READY"
+    },
+    {
+      "ID": "I494",
+      "TEXT": "Not ready; request support review",
+      "TYPE": "->",
+      "FROMID": "T_READY",
+      "TOID": "T_SUPPORT_STATUS"
+    },
+    {
+      "ID": "I495",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_SUPPORT_STATUS",
+      "TOID": "T_END"
+    },
+    {
+      "ID": "I496",
+      "TEXT": "Ready",
+      "TYPE": "->",
+      "FROMID": "T_READY",
+      "TOID": "T_PRE_STAGE"
+    },
+    {
+      "ID": "I497",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_PRE_STAGE",
+      "TOID": "T_PRE_EC"
+    },
+    {
+      "ID": "I498",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "T_PRE_EC",
+      "TOID": "T_EC"
+    },
+    {
+      "ID": "I499",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "T_PRE_EC",
+      "TOID": "T_PREPARE"
+    },
+    {
+      "ID": "I500",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_PREPARE",
+      "TOID": "T_MODE"
+    },
+    {
+      "ID": "I501",
+      "TEXT": "Coursework / portfolio",
+      "TYPE": "->",
+      "FROMID": "T_MODE",
+      "TOID": "S60"
+    },
+    {
+      "ID": "I502",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S60",
+      "TOID": "T_DURING_STAGE"
+    },
+    {
+      "ID": "I503",
+      "TEXT": "Timed exam / test",
+      "TYPE": "->",
+      "FROMID": "T_MODE",
+      "TOID": "S61"
+    },
+    {
+      "ID": "I504",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S61",
+      "TOID": "T_DURING_STAGE"
+    },
+    {
+      "ID": "I505",
+      "TEXT": "Practical / lab / clinical",
+      "TYPE": "->",
+      "FROMID": "T_MODE",
+      "TOID": "T_PRACTICAL"
+    },
+    {
+      "ID": "I506",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_PRACTICAL",
+      "TOID": "T_DURING_STAGE"
+    },
+    {
+      "ID": "I507",
+      "TEXT": "Oral / presentation / performance",
+      "TYPE": "->",
+      "FROMID": "T_MODE",
+      "TOID": "T_ORAL"
+    },
+    {
+      "ID": "I508",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_ORAL",
+      "TOID": "T_DURING_STAGE"
+    },
+    {
+      "ID": "I509",
+      "TEXT": "Dissertation / project",
+      "TYPE": "->",
+      "FROMID": "T_MODE",
+      "TOID": "S82"
+    },
+    {
+      "ID": "I510",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S82",
+      "TOID": "T_DURING_STAGE"
+    },
+    {
+      "ID": "I511",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_DURING_STAGE",
+      "TOID": "T_DURING_EC"
+    },
+    {
+      "ID": "I512",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "T_DURING_EC",
+      "TOID": "T_EC"
+    },
+    {
+      "ID": "I513",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "T_DURING_EC",
+      "TOID": "T_REPORT"
+    },
+    {
+      "ID": "I514",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_REPORT",
+      "TOID": "T_RESULT"
+    },
+    {
+      "ID": "I515",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_RESULT",
+      "TOID": "T_POST_STAGE"
+    },
+    {
+      "ID": "I516",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_POST_STAGE",
+      "TOID": "T_POST_EC"
+    },
+    {
+      "ID": "I517",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "T_POST_EC",
+      "TOID": "T_EC"
+    },
+    {
+      "ID": "I518",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "T_POST_EC",
+      "TOID": "T_RECORD"
+    },
+    {
+      "ID": "I519",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_RECORD",
+      "TOID": "T_END"
+    },
+    {
+      "ID": "I520",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_EC",
+      "TOID": "T_APPLY_EC"
+    },
+    {
+      "ID": "I521",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_APPLY_EC",
+      "TOID": "T_ACTION"
+    },
+    {
+      "ID": "I522",
+      "TEXT": "Deferred / replacement opportunity authorised",
+      "TYPE": "->",
+      "FROMID": "T_ACTION",
+      "TOID": "T_SCHEDULE"
+    },
+    {
+      "ID": "I523",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_SCHEDULE",
+      "TOID": "T_END"
+    },
+    {
+      "ID": "I524",
+      "TEXT": "Continue existing attempt with approved changes, or request not upheld",
+      "TYPE": "->",
+      "FROMID": "T_ACTION",
+      "TOID": "T_RESUME"
+    },
+    {
+      "ID": "I525",
+      "TEXT": "Before assessment: recheck current deadline, method and arrangements",
+      "TYPE": "->",
+      "FROMID": "T_RESUME",
+      "TOID": "T_REQUIREMENTS"
+    },
+    {
+      "ID": "I526",
+      "TEXT": "Attempt completed, interrupted or missed",
+      "TYPE": "->",
+      "FROMID": "T_RESUME",
+      "TOID": "T_REPORT"
+    },
+    {
+      "ID": "I527",
+      "TEXT": "Result received: implement approved correction if any",
+      "TYPE": "->",
+      "FROMID": "T_RESUME",
+      "TOID": "T_CORRECTION"
+    },
+    {
+      "ID": "I528",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_CORRECTION",
+      "TOID": "T_CORRECTION_REPLY"
+    },
+    {
+      "ID": "I529",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_CORRECTION_REPLY",
+      "TOID": "T_RECORD"
+    },
+    {
+      "ID": "I530",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "T_REQUIREMENTS",
+      "TOID": "D_SUPPORT"
+    },
+    {
+      "ID": "I531",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "T_REQUIREMENTS",
+      "TOID": "D_ATTEMPT"
+    },
+    {
+      "ID": "I532",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "T_RECORD",
+      "TOID": "D_ATTEMPT"
+    },
+    {
+      "ID": "I533",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "T_SCHEDULE",
+      "TOID": "D_ATTEMPT"
+    },
+    {
+      "ID": "I534",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "T_APPLY_EC",
+      "TOID": "D_ATTEMPT"
+    },
+    {
+      "ID": "I535",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "EC_START",
+      "TOID": "S69"
+    },
+    {
+      "ID": "I536",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S69",
+      "TOID": "EC_REPLY"
+    },
+    {
+      "ID": "I537",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "EC_REPLY",
+      "TOID": "EC_REVIEW"
+    },
+    {
+      "ID": "I538",
+      "TEXT": "No",
+      "TYPE": "->",
+      "FROMID": "EC_REVIEW",
+      "TOID": "EC_END"
+    },
+    {
+      "ID": "I539",
+      "TEXT": "Yes",
+      "TYPE": "->",
+      "FROMID": "EC_REVIEW",
+      "TOID": "EC_REVIEW_SEND"
+    },
+    {
+      "ID": "I540",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "EC_REVIEW_SEND",
+      "TOID": "EC_REVIEW_REPLY"
+    },
+    {
+      "ID": "I541",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "EC_REVIEW_REPLY",
+      "TOID": "EC_END"
+    },
+    {
+      "ID": "I542",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_SUPPORT_START",
+      "TOID": "U_SUPPORT_REVIEW"
+    },
+    {
+      "ID": "I543",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_SUPPORT_REVIEW",
+      "TOID": "U_SUPPORT_IMPLEMENT"
+    },
+    {
+      "ID": "I544",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_SUPPORT_IMPLEMENT",
+      "TOID": "U_SUPPORT_SEND"
+    },
+    {
+      "ID": "I545",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_SUPPORT_SEND",
+      "TOID": "U_SUPPORT_END"
+    },
+    {
+      "ID": "I546",
+      "TEXT": "Support needs / review request",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "Y_SUPPORT_REQUEST",
+      "TOID": "U_SUPPORT_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I547",
+      "TEXT": "Agreed adjustments and implementation status",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_SUPPORT_SEND",
+      "TOID": "Y_SUPPORT_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I548",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_EC_START",
+      "TOID": "U_EC_ASSESS"
+    },
+    {
+      "ID": "I549",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_EC_ASSESS",
+      "TOID": "U_EC_ROUTE"
+    },
+    {
+      "ID": "I550",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_EC_REVIEW_START",
+      "TOID": "U_EC_REVIEW_ASSESS"
+    },
+    {
+      "ID": "I551",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_EC_REVIEW_ASSESS",
+      "TOID": "U_EC_ROUTE"
+    },
+    {
+      "ID": "I552",
+      "TEXT": "Initial request",
+      "TYPE": "->",
+      "FROMID": "U_EC_ROUTE",
+      "TOID": "U_EC_SEND"
+    },
+    {
+      "ID": "I553",
+      "TEXT": "Review",
+      "TYPE": "->",
+      "FROMID": "U_EC_ROUTE",
+      "TOID": "U_EC_REVIEW_SEND"
+    },
+    {
+      "ID": "I554",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_EC_SEND",
+      "TOID": "U_EC_END"
+    },
+    {
+      "ID": "I555",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_EC_REVIEW_SEND",
+      "TOID": "U_EC_END"
+    },
+    {
+      "ID": "I556",
+      "TEXT": "Circumstances and affected assessment IDs",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S69",
+      "TOID": "U_EC_START",
+      "Correlation": "Student ID + affected assessment IDs + claim ID"
+    },
+    {
+      "ID": "I557",
+      "TEXT": "Decision and permitted action",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_EC_SEND",
+      "TOID": "EC_REPLY",
+      "Correlation": "Student ID + affected assessment IDs + claim ID"
+    },
+    {
+      "ID": "I558",
+      "TEXT": "Review grounds and claim ID",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "EC_REVIEW_SEND",
+      "TOID": "U_EC_REVIEW_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I559",
+      "TEXT": "Reviewed consideration decision",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_EC_REVIEW_SEND",
+      "TOID": "EC_REVIEW_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I560",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_MARK_START",
+      "TOID": "U_MARK"
+    },
+    {
+      "ID": "I561",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_MARK",
+      "TOID": "U_MARK_SEND"
+    },
+    {
+      "ID": "I562",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_MARK_SEND",
+      "TOID": "U_MARK_END"
+    },
+    {
+      "ID": "I563",
+      "TEXT": "Work / attempt status and approved arrangements",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "T_REPORT",
+      "TOID": "U_MARK_START",
+      "Correlation": "Student ID + module ID + assessment ID + attempt ID"
+    },
+    {
+      "ID": "I564",
+      "TEXT": "Component result and feedback",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_MARK_SEND",
+      "TOID": "T_RESULT",
+      "Correlation": "Student ID + module ID + assessment ID + attempt ID"
+    },
+    {
+      "ID": "I565",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "U_MARK",
+      "TOID": "S51"
+    },
+    {
+      "ID": "I566",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CORRECT_START",
+      "TOID": "U_CORRECT"
+    },
+    {
+      "ID": "I567",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CORRECT",
+      "TOID": "U_CORRECT_SEND"
+    },
+    {
+      "ID": "I568",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_CORRECT_SEND",
+      "TOID": "U_CORRECT_END"
+    },
+    {
+      "ID": "I569",
+      "TEXT": "Consideration decision and existing result",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "T_CORRECTION",
+      "TOID": "U_CORRECT_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I570",
+      "TEXT": "Current component result",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_CORRECT_SEND",
+      "TOID": "T_CORRECTION_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I571",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "U_CORRECT",
+      "TOID": "S51"
+    },
+    {
+      "ID": "I572",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_BOARD_START",
+      "TOID": "U_BOARD"
+    },
+    {
+      "ID": "I573",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_BOARD",
+      "TOID": "U_BOARD_SEND"
+    },
+    {
+      "ID": "I574",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_BOARD_SEND",
+      "TOID": "U_BOARD_END"
+    },
+    {
+      "ID": "I575",
+      "TEXT": "Current results, pending work and review request",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "Y_BOARD_REQUEST",
+      "TOID": "U_BOARD_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I576",
+      "TEXT": "Academic decision and authorised next steps",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_BOARD_SEND",
+      "TOID": "Y_BOARD_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I577",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "U_BOARD",
+      "TOID": "S51"
+    },
+    {
+      "ID": "I578",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "AP_START",
+      "TOID": "AP_CHOICE"
+    },
+    {
+      "ID": "I579",
+      "TEXT": "Accept decision / no appeal",
+      "TYPE": "->",
+      "FROMID": "AP_CHOICE",
+      "TOID": "AP_END"
+    },
+    {
+      "ID": "I580",
+      "TEXT": "Appeal",
+      "TYPE": "->",
+      "FROMID": "AP_CHOICE",
+      "TOID": "AP_SUBMIT"
+    },
+    {
+      "ID": "I581",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "AP_SUBMIT",
+      "TOID": "AP_REPLY"
+    },
+    {
+      "ID": "I582",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "AP_REPLY",
+      "TOID": "AP_END"
+    },
+    {
+      "ID": "I583",
+      "TEXT": "Progression decision; retain decision stage",
+      "TYPE": "->",
+      "FROMID": "S57",
+      "TOID": "S230"
+    },
+    {
+      "ID": "I584",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S230",
+      "TOID": "A_DECISION_STAGE"
+    },
+    {
+      "ID": "I585",
+      "TEXT": "Year / progression decision",
+      "TYPE": "->",
+      "FROMID": "A_DECISION_STAGE",
+      "TOID": "S63"
+    },
+    {
+      "ID": "I586",
+      "TEXT": "Final award decision",
+      "TYPE": "->",
+      "FROMID": "A_DECISION_STAGE",
+      "TOID": "S93"
+    },
+    {
+      "ID": "I207",
+      "TEXT": "Progression or further assessment authorised; retain correct stage",
+      "TYPE": "->",
+      "FROMID": "A_STUDY_ROUTE",
+      "TOID": "A_STUDY_ENTRY"
+    },
+    {
+      "ID": "I208",
+      "TEXT": "Approved placement year",
+      "TYPE": "->",
+      "FROMID": "A_STUDY_ROUTE",
+      "TOID": "S202"
+    },
+    {
+      "ID": "I209",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S202",
+      "TOID": "A_STUDY_ENTRY"
+    },
+    {
+      "ID": "I590",
+      "TEXT": "Repeat study approved",
+      "TYPE": "->",
+      "FROMID": "A_STUDY_ROUTE",
+      "TOID": "A_REPEAT"
+    },
+    {
+      "ID": "I591",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_REPEAT",
+      "TOID": "A_STUDY_ENTRY"
+    },
+    {
+      "ID": "I592",
+      "TEXT": "Interruption approved",
+      "TYPE": "->",
+      "FROMID": "S63",
+      "TOID": "A_INTERRUPT"
+    },
+    {
+      "ID": "I593",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_INTERRUPT",
+      "TOID": "A_RETURN_WAIT"
+    },
+    {
+      "ID": "I594",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_RETURN_WAIT",
+      "TOID": "A_RETURN_REQUEST"
+    },
+    {
+      "ID": "I595",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_RETURN_REQUEST",
+      "TOID": "A_RETURN_REPLY"
+    },
+    {
+      "ID": "I596",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_RETURN_REPLY",
+      "TOID": "A_RETURN"
+    },
+    {
+      "ID": "I597",
+      "TEXT": "Yes; retain completed credits and remaining work",
+      "TYPE": "->",
+      "FROMID": "A_RETURN",
+      "TOID": "A_STUDY_ENTRY"
+    },
+    {
+      "ID": "I598",
+      "TEXT": "Further interruption approved",
+      "TYPE": "->",
+      "FROMID": "A_RETURN",
+      "TOID": "A_RETURN_WAIT"
+    },
+    {
+      "ID": "I599",
+      "TEXT": "No return / withdrawal",
+      "TYPE": "->",
+      "FROMID": "A_RETURN",
+      "TOID": "S67"
+    },
+    {
+      "ID": "I77",
+      "TEXT": "Withdrawal / exclusion confirmed",
+      "TYPE": "->",
+      "FROMID": "A_STUDY_END",
+      "TOID": "S67"
+    },
+    {
+      "ID": "I601",
+      "TEXT": "Course complete",
+      "TYPE": "->",
+      "FROMID": "A_STUDY_END",
+      "TOID": "A_AWARD_REQUEST"
+    },
+    {
+      "ID": "I603",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_AP_START",
+      "TOID": "S70"
+    },
+    {
+      "ID": "I79",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S70",
+      "TOID": "S71"
+    },
+    {
+      "ID": "I605",
+      "TEXT": "Upheld",
+      "TYPE": "->",
+      "FROMID": "S71",
+      "TOID": "U_AP_RECONSIDER"
+    },
+    {
+      "ID": "I606",
+      "TEXT": "Not upheld",
+      "TYPE": "->",
+      "FROMID": "S71",
+      "TOID": "U_AP_RETAIN"
+    },
+    {
+      "ID": "I607",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_AP_RECONSIDER",
+      "TOID": "U_AP_SEND"
+    },
+    {
+      "ID": "I608",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_AP_SEND",
+      "TOID": "U_AP_END"
+    },
+    {
+      "ID": "I609",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_AP_RETAIN",
+      "TOID": "U_AP_SEND"
+    },
+    {
+      "ID": "I610",
+      "TEXT": "Decision stage, decision ID and appeal grounds",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "AP_SUBMIT",
+      "TOID": "U_AP_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I611",
+      "TEXT": "Appeal outcome and authorised current decision",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_AP_SEND",
+      "TOID": "AP_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I612",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "U_AP_RECONSIDER",
+      "TOID": "S51"
+    },
+    {
+      "ID": "I613",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_RETURN_START",
+      "TOID": "U_RETURN_REVIEW"
+    },
+    {
+      "ID": "I614",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_RETURN_REVIEW",
+      "TOID": "U_RETURN_SEND"
+    },
+    {
+      "ID": "I615",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_RETURN_SEND",
+      "TOID": "U_RETURN_END"
+    },
+    {
+      "ID": "I616",
+      "TEXT": "Return plan",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "A_RETURN_REQUEST",
+      "TOID": "U_RETURN_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I617",
+      "TEXT": "Return decision",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "U_RETURN_SEND",
+      "TOID": "A_RETURN_REPLY",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I618",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "U_AWARD_START",
+      "TOID": "S85"
+    },
+    {
+      "ID": "I98",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S85",
+      "TOID": "S86"
+    },
+    {
+      "ID": "I99",
+      "TEXT": "Always: award calculation and eligibility",
+      "TYPE": "->",
+      "FROMID": "S86",
+      "TOID": "S87"
+    },
+    {
+      "ID": "I100",
+      "TEXT": "External moderation required",
+      "TYPE": "->",
+      "FROMID": "S86",
+      "TOID": "S88"
+    },
+    {
+      "ID": "I101",
+      "TEXT": "Borderline review required",
+      "TYPE": "->",
+      "FROMID": "S86",
+      "TOID": "S89"
+    },
+    {
+      "ID": "I102",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S87",
+      "TOID": "S90"
+    },
+    {
+      "ID": "I103",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S88",
+      "TOID": "S90"
+    },
+    {
+      "ID": "I104",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S89",
+      "TOID": "S90"
+    },
+    {
+      "ID": "I105",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S90",
+      "TOID": "S91"
+    },
+    {
+      "ID": "I627",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S91",
+      "TOID": "U_AWARD_END"
+    },
+    {
+      "ID": "I97",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S85",
+      "TOID": "S51"
+    },
+    {
+      "ID": "I629",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S91",
+      "TOID": "S51"
+    },
+    {
+      "ID": "I630",
+      "TEXT": "Completed-course record and award request",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "A_AWARD_REQUEST",
+      "TOID": "U_AWARD_START",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I106",
+      "TEXT": "Ratified award outcome",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S91",
+      "TOID": "S92",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I632",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_AWARD_REQUEST",
+      "TOID": "S92"
+    },
+    {
+      "ID": "I633",
+      "TEXT": "Award decision; retain decision stage",
+      "TYPE": "->",
+      "FROMID": "S92",
+      "TOID": "S230"
+    },
+    {
+      "ID": "I109",
+      "TEXT": "Award confirmed",
+      "TYPE": "->",
+      "FROMID": "S93",
+      "TOID": "S95"
+    },
+    {
+      "ID": "I635",
+      "TEXT": "Further assessment / study authorised",
+      "TYPE": "->",
+      "FROMID": "S93",
+      "TOID": "A_AWARD_REASSESS"
+    },
+    {
+      "ID": "I636",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_AWARD_REASSESS",
+      "TOID": "A_STUDY_ENTRY"
+    },
+    {
+      "ID": "I108",
+      "TEXT": "No award; no further study authorised",
+      "TYPE": "->",
+      "FROMID": "S93",
+      "TOID": "S94"
+    },
+    {
+      "ID": "I638",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S95",
+      "TOID": "S101"
+    },
+    {
+      "ID": "I639",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S101",
+      "TOID": "A_CEREMONY"
+    },
+    {
+      "ID": "I640",
+      "TEXT": "Attend",
+      "TYPE": "->",
+      "FROMID": "A_CEREMONY",
+      "TOID": "S102"
+    },
+    {
+      "ID": "I641",
+      "TEXT": "In absentia",
+      "TYPE": "->",
+      "FROMID": "A_CEREMONY",
+      "TOID": "A_ABSENTIA"
+    },
+    {
+      "ID": "I118",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S102",
+      "TOID": "S103"
+    },
+    {
+      "ID": "I643",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_ABSENTIA",
+      "TOID": "S103"
+    },
+    {
+      "ID": "I111",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S96",
+      "TOID": "S97"
+    },
+    {
+      "ID": "I113",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S97",
+      "TOID": "S98"
+    },
+    {
+      "ID": "I115",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S98",
+      "TOID": "S100"
+    },
+    {
+      "ID": "I647",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "S100",
+      "TOID": "U_GRAD_END"
+    },
+    {
+      "ID": "I110",
+      "TEXT": "Graduation details and attendance preference",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S95",
+      "TOID": "S96",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I116",
+      "TEXT": "Ceremony / in-absentia arrangements",
+      "TYPE": "BPMN_MESSAGE_FLOW",
+      "FROMID": "S100",
+      "TOID": "S101",
+      "Correlation": "Student/application ID and request ID"
+    },
+    {
+      "ID": "I112",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S97",
+      "TOID": "S51"
+    },
+    {
+      "ID": "I114",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "S98",
+      "TOID": "S99"
+    },
+    {
+      "ID": "I_TEMPORARY_REQUEST",
+      "TEXT": "Not ready; seek temporary mitigation for imminent assessment",
+      "TYPE": "->",
+      "FROMID": "T_READY",
+      "TOID": "T_TEMPORARY"
+    },
+    {
+      "ID": "I_TEMPORARY_CONSIDERATION",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "T_TEMPORARY",
+      "TOID": "T_EC"
+    },
+    {
+      "ID": "I_YEAR_ENTRY",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "A_STUDY_ENTRY",
+      "TOID": "S57"
+    },
+    {
+      "ID": "I_CONTINUE_STUDY",
+      "TEXT": "Continued study authorised",
+      "TYPE": "->",
+      "FROMID": "S63",
+      "TOID": "A_STUDY_ROUTE"
+    },
+    {
+      "ID": "I_END_STUDY",
+      "TEXT": "Course complete or programme ended",
+      "TYPE": "->",
+      "FROMID": "S63",
+      "TOID": "A_STUDY_END"
+    },
+    {
+      "ID": "I_YEAR_RECORD",
+      "TEXT": "",
+      "TYPE": "->",
+      "FROMID": "Y_RECORD",
+      "TOID": "Y_AFTER_ASSESSMENT"
+    },
+    {
+      "ID": "I_YEAR_REGISTER",
+      "TEXT": "",
+      "TYPE": "BPMN_ASSOCIATION",
+      "FROMID": "Y_RECORD",
+      "TOID": "D_ASSESS"
+    }
+  ]
+}

@@ -46,7 +46,6 @@
       "TEXT": "Virtual Learning Environment",
       "TYPE": "SYSTEM",
       "Description": "Central platform for course content, assignments, discussions, and grades.",
-      "Typical Products": "Blackboard Learn; Moodle; Canvas",
       "Key Capabilities": "Course content delivery; Assessment management; Discussion forums; Gradebook; Learning tools integration"
     },
     {
@@ -54,7 +53,6 @@
       "TEXT": "Lecture Capture System",
       "TYPE": "SYSTEM",
       "Description": "Records, manages, and streams lecture content for on-demand viewing.",
-      "Typical Products": "Panopto; Echo360; Kaltura",
       "Key Capabilities": "Lecture recording; Streaming; Captioning; Playback analytics; Content management"
     },
     {
@@ -62,7 +60,6 @@
       "TEXT": "Assessment & Feedback Platform",
       "TYPE": "SYSTEM",
       "Description": "Manages assignment submission, marking workflows, and feedback delivery.",
-      "Typical Products": "Turnitin Feedback Studio; Gradescope; Inspera",
       "Key Capabilities": "Submission handling; Marking workflows; Rubrics; Feedback delivery; Grade export"
     },
     {
@@ -70,7 +67,6 @@
       "TEXT": "Plagiarism Detection",
       "TYPE": "SYSTEM",
       "Description": "Checks academic work for similarity and integrity risks.",
-      "Typical Products": "Turnitin; Urkund",
       "Key Capabilities": "Similarity checking; Source matching; Report generation; Integrity dashboards"
     },
     {
@@ -78,7 +74,6 @@
       "TEXT": "Virtual Classroom Platform",
       "TYPE": "SYSTEM",
       "Description": "Supports synchronous online teaching with meetings, chat, and collaboration.",
-      "Typical Products": "Microsoft Teams; Zoom; Blackboard Collaborate",
       "Key Capabilities": "Live sessions; Screen sharing; Breakout rooms; Attendance reporting; Recording"
     },
     {
@@ -86,7 +81,6 @@
       "TEXT": "Reading List Management",
       "TYPE": "SYSTEM",
       "Description": "Creates and publishes curated reading lists for modules.",
-      "Typical Products": "Talis Aspire; EBSCO Content Management",
       "Key Capabilities": "Reading list authoring; Resource linking; License checks; Publishing workflows"
     },
     {
@@ -94,7 +88,6 @@
       "TEXT": "E-Portfolio System",
       "TYPE": "SYSTEM",
       "Description": "Supports reflective learning, portfolios, and placement evidence.",
-      "Typical Products": "PebblePad; Mahara",
       "Key Capabilities": "Portfolio creation; Reflection journals; Evidence collection; Sharing and review"
     },
     {
@@ -102,7 +95,6 @@
       "TEXT": "Student Engagement Analytics",
       "TYPE": "SYSTEM",
       "Description": "Aggregates learning activity data to identify engagement trends and risks.",
-      "Typical Products": "Blackboard Analytics; Civitas Learning; Helix",
       "Key Capabilities": "Engagement dashboards; Early alerting; Risk scoring; Intervention tracking"
     },
     {
@@ -110,7 +102,6 @@
       "TEXT": "Student Information System",
       "TYPE": "SYSTEM",
       "Description": "System of record for student enrollment, registration, and academic records.",
-      "Typical Products": "Banner; SITS; Campus Solutions",
       "Key Capabilities": "Enrollment management; Student records; Module registrations; Awards and progression"
     },
     {
@@ -118,7 +109,6 @@
       "TEXT": "Identity & Access Management",
       "TYPE": "SYSTEM",
       "Description": "Provides authentication, authorization, and single sign-on.",
-      "Typical Products": "Active Directory; Azure AD; LDAP; Shibboleth",
       "Key Capabilities": "SSO; User provisioning; Role-based access; Multi-factor authentication"
     },
     {
@@ -126,7 +116,6 @@
       "TEXT": "Timetabling System",
       "TYPE": "SYSTEM",
       "Description": "Plans teaching schedules, rooms, and resource allocations.",
-      "Typical Products": "Scientia; CMIS; Celcat",
       "Key Capabilities": "Timetable generation; Room allocation; Conflict management; Calendar export"
     },
     {
@@ -134,7 +123,6 @@
       "TEXT": "Library Management System",
       "TYPE": "SYSTEM",
       "Description": "Manages library catalogues, access, and digital resources.",
-      "Typical Products": "Ex Libris Alma; OCLC WorldShare",
       "Key Capabilities": "Catalog management; Licensing; Access control; Discovery services"
     },
     {
@@ -142,7 +130,6 @@
       "TEXT": "Student Support System",
       "TYPE": "SYSTEM",
       "Description": "Tracks support cases, wellbeing interventions, and tutoring.",
-      "Typical Products": "Advisely; Symplicity Advise",
       "Key Capabilities": "Case management; Advising notes; Intervention workflows; Appointment scheduling"
     },
     {
@@ -150,7 +137,6 @@
       "TEXT": "Research Systems",
       "TYPE": "SYSTEM",
       "Description": "Manages research outputs and supports research-led teaching links.",
-      "Typical Products": "Pure; Symplectic; Institutional repository",
       "Key Capabilities": "Research output management; Researcher profiles; Metadata export; Reporting"
     },
     {
@@ -158,7 +144,6 @@
       "TEXT": "Email & Messaging",
       "TYPE": "SYSTEM",
       "Description": "Delivers notifications, announcements, and calendar invites.",
-      "Typical Products": "Microsoft 365; Google Workspace",
       "Key Capabilities": "Email delivery; Calendar invites; Messaging; Notification tracking"
     },
     {

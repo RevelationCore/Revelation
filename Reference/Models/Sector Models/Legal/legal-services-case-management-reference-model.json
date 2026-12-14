@@ -14,11 +14,6 @@
       "inputType": "select",
       "refData": "LAYOUTTYPE"
     },
-    "VIEW": {
-      "value": "Architecture",
-      "inputType": "select",
-      "refData": "VIEWTYPE"
-    },
     "Detailed Description": {
       "inputType": "url",
       "value": "https://example.com/legal-services-reference-model-detailed-documentation"
@@ -59,8 +54,7 @@
       "TYPE": "SYSTEM",
       "Description": "Manages legal cases, workflows, tasks, and document tracking.",
       "Key Capabilities": "Case intake; Timeline management; Task assignment; Legal calendaring; Workflow automation; Core matter data storage",
-      "Legal Domain": "Core Legal Operations",
-      "Commercial Examples": "Clio, Thomson Reuters Legal Tracker, PracticePanther, Aderant, Elite 3E"
+      "Legal Domain": "Core Legal Operations"
     },
     {
       "ID": "DMS",
@@ -68,8 +62,7 @@
       "TYPE": "SYSTEM",
       "Description": "Stores and manages legal documents, contracts, and templates.",
       "Key Capabilities": "Version control; Access control; Document tagging; Search & retrieval; Email management; Secure sharing",
-      "Legal Domain": "Knowledge & Document Management",
-      "Commercial Examples": "iManage, NetDocuments, Worldox, SharePoint Online"
+      "Legal Domain": "Knowledge & Document Management"
     },
     {
       "ID": "BILL",
@@ -77,8 +70,7 @@
       "TYPE": "SYSTEM",
       "Description": "Tracks billable hours, generates invoices, manages client accounts, and handles financial postings.",
       "Key Capabilities": "Time capture; Expense tracking; Rate management; Invoicing; Trust accounting; General Ledger integration",
-      "Legal Domain": "Finance & Billing",
-      "Commercial Examples": "Timeslips, Bill4Time, Zola Suite, Aderant, Elite 3E, Sage Intacct"
+      "Legal Domain": "Finance & Billing"
     },
     {
       "ID": "CRM",
@@ -86,8 +78,7 @@
       "TYPE": "SYSTEM",
       "Description": "Manages client engagement, prospective client data, marketing activities, and communication history.",
       "Key Capabilities": "Client intake; Contact tracking; Communication logs; Marketing automation; Lead management; Opportunity tracking",
-      "Legal Domain": "Client & Relationship Management",
-      "Commercial Examples": "Law Ruler, HubSpot, Salesforce (Legal templates), Intapp OnePlace"
+      "Legal Domain": "Client & Relationship Management"
     },
     {
       "ID": "KM",
@@ -95,8 +86,7 @@
       "TYPE": "SYSTEM",
       "Description": "Curates and disseminates legal research, precedents, internal expertise, and legal memos.",
       "Key Capabilities": "Research indexing; Precedent library; Expertise locator; Enterprise search; Internal publications",
-      "Legal Domain": "Knowledge & Document Management",
-      "Commercial Examples": "LexisNexis, Westlaw Edge, Harvey AI, Luminance, Internal SharePoint/Teams portals"
+      "Legal Domain": "Knowledge & Document Management"
     },
     {
       "ID": "HR",
@@ -104,8 +94,7 @@
       "TYPE": "SYSTEM",
       "Description": "Manages legal staff, roles, availability, professional development, and leave.",
       "Key Capabilities": "Recruitment; Onboarding; Training; Licensing tracking; Availability tracking; Performance management",
-      "Legal Domain": "Enterprise Operations",
-      "Commercial Examples": "BambooHR, Workday, SAP SuccessFactors, ADP"
+      "Legal Domain": "Enterprise Operations"
     },
     {
       "ID": "EDRMS",
@@ -113,8 +102,7 @@
       "TYPE": "SYSTEM",
       "Description": "Tracks physical and electronic case files and correspondence, ensuring compliance with retention policies.",
       "Key Capabilities": "Retention policies; Archiving; Legal holds; Audit trails; Records classification; Disposition management",
-      "Legal Domain": "Compliance & Risk",
-      "Commercial Examples": "OpenText, M-Files, Microsoft SharePoint (with Records Management features), HPE Content Manager"
+      "Legal Domain": "Compliance & Risk"
     },
     {
       "ID": "RISK",
@@ -122,8 +110,7 @@
       "TYPE": "SYSTEM",
       "Description": "Ensures adherence to legal, ethical, and professional regulations, managing conflicts and compliance risks.",
       "Key Capabilities": "Conflict checks; Compliance dashboards; Ethical walls; Sanctions screening; Audit logs; AML/KYC checks",
-      "Legal Domain": "Compliance & Risk",
-      "Commercial Examples": "Intapp Conflicts, NAVEX Global, Thomson Reuters CLEAR, OneTrust"
+      "Legal Domain": "Compliance & Risk"
     },
     {
       "ID": "PORTAL",
@@ -131,8 +118,7 @@
       "TYPE": "SYSTEM",
       "Description": "Provides secure, self-service access for clients to view case status, share documents, and communicate.",
       "Key Capabilities": "Document sharing; Case status tracking; Secure messaging; Notifications; Online payments",
-      "Legal Domain": "Client & Relationship Management",
-      "Commercial Examples": "MyCase, Actionstep Client Portal, Clio Grow, Custom client portals"
+      "Legal Domain": "Client & Relationship Management"
     },
     {
       "ID": "DOCGEN",
@@ -140,8 +126,7 @@
       "TYPE": "SYSTEM",
       "Description": "Generates legal documents using templates, structured data, and predefined logic.",
       "Key Capabilities": "Template library; Data-driven generation; Clause management; Approval workflows; Digital signatures integration",
-      "Legal Domain": "Knowledge & Document Management",
-      "Commercial Examples": "HotDocs, ContractExpress, Woodpecker, Litera Drafting, DocuSign Gen"
+      "Legal Domain": "Knowledge & Document Management"
     },
     {
       "ID": "ANALYTICS",
@@ -149,8 +134,7 @@
       "TYPE": "SYSTEM",
       "Description": "Provides insights on case trends, litigation risks, operational efficiency, and financial performance.",
       "Key Capabilities": "Outcome prediction; Workload analysis; Time-to-resolution metrics; Benchmarking; Financial reporting; Matter budgeting",
-      "Legal Domain": "Core Legal Operations; Finance & Billing",
-      "Commercial Examples": "Premonition, Lex Machina, Everlaw, Power BI, Tableau, Aderant BI"
+      "Legal Domain": "Core Legal Operations; Finance & Billing"
     },
     {
       "ID": "IDM",
@@ -158,8 +142,7 @@
       "TYPE": "SYSTEM",
       "Description": "Manages user identities, authentication, and authorization across all firm systems.",
       "Key Capabilities": "Single Sign-On (SSO); Multi-Factor Authentication (MFA); User Provisioning/De-provisioning; Access Governance; Directory Services",
-      "Legal Domain": "Enterprise Operations; Security",
-      "Commercial Examples": "Azure Active Directory, Okta, Ping Identity, Microsoft Entra ID"
+      "Legal Domain": "Enterprise Operations; Security"
     },
     {
       "ID": "COMMS",
@@ -167,8 +150,7 @@
       "TYPE": "SYSTEM",
       "Description": "Manages internal and external communications, including email, calendaring, and collaboration tools.",
       "Key Capabilities": "Email; Calendaring; Instant Messaging; Video Conferencing; File Sharing; Archiving",
-      "Legal Domain": "Enterprise Operations",
-      "Commercial Examples": "Microsoft 365 (Exchange, Teams), Google Workspace, Zoom, Cisco Webex"
+      "Legal Domain": "Enterprise Operations"
     },
     {
       "ID": "LAWYER",
@@ -176,8 +158,7 @@
       "TYPE": "ACTOR",
       "Description": "Legal professionals responsible for managing cases, advising clients, drafting documents, and recording time.",
       "Key Capabilities": "Case Management; Document Drafting; Legal Research; Client Communication; Time Recording",
-      "Legal Domain": "Core Legal Operations",
-      "Commercial Examples": "N/A"
+      "Legal Domain": "Core Legal Operations"
     },
     {
       "ID": "PARALEGAL",
@@ -185,8 +166,7 @@
       "TYPE": "ACTOR",
       "Description": "Legal support staff assisting lawyers with case administration, document preparation, and research.",
       "Key Capabilities": "Case Administration; Document Preparation; Research Assistance; Scheduling; Communication Support",
-      "Legal Domain": "Core Legal Operations",
-      "Commercial Examples": "N/A"
+      "Legal Domain": "Core Legal Operations"
     },
     {
       "ID": "CLIENT",
@@ -194,8 +174,7 @@
       "TYPE": "ACTOR",
       "Description": "Individuals or organizations seeking legal services from the firm.",
       "Key Capabilities": "Case Inquiry; Document Review; Communication; Payment",
-      "Legal Domain": "External Stakeholder",
-      "Commercial Examples": "N/A"
+      "Legal Domain": "External Stakeholder"
     },
     {
       "ID": "FINANCE",
@@ -203,8 +182,7 @@
       "TYPE": "ACTOR",
       "Description": "Personnel responsible for financial operations, invoicing, and client accounting.",
       "Key Capabilities": "Invoicing; Payment Processing; Trust Accounting; Financial Reporting",
-      "Legal Domain": "Finance & Billing",
-      "Commercial Examples": "N/A"
+      "Legal Domain": "Finance & Billing"
     },
     {
       "ID": "ADMIN_STAFF",
@@ -212,8 +190,7 @@
       "TYPE": "ACTOR",
       "Description": "General administrative and support personnel for the firm's operations.",
       "Key Capabilities": "Scheduling; Data Entry; Records Management; Office Support",
-      "Legal Domain": "Enterprise Operations",
-      "Commercial Examples": "N/A"
+      "Legal Domain": "Enterprise Operations"
     }
   ],
   "interactions": [

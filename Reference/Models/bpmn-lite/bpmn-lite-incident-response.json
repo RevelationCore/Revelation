@@ -17,7 +17,7 @@
     },
     "LAYOUT": {
       "inputType": "select",
-      "value": "HorizontalFlow",
+      "value": "Drag&Drop",
       "refData": "LAYOUTTYPE"
     }
   },

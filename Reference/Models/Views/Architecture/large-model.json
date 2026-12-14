@@ -14,11 +14,6 @@
       "inputType": "select",
       "refData": "LAYOUTTYPE"
     },
-    "VIEW": {
-      "value": "Architecture",
-      "inputType": "select",
-      "refData": "VIEWTYPE"
-    },
     "Detailed Description": {
       "value": "http://revelationcore.com.com/enterprise-reference-model",
       "inputType": "url"
@@ -33,7 +28,6 @@
       "ID": "SYS001",
       "TEXT": "Dummy System 1",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct1",
       "Description": "This is a dummy description for Dummy System 1.",
       "Key Capabilities": "Capability 1a, Capability 1b, Capability 1c",
       "Business Domain": "Domain 1"
@@ -42,7 +36,6 @@
       "ID": "SYS002",
       "TEXT": "Dummy System 2",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct2",
       "Description": "This is a dummy description for Dummy System 2.",
       "Key Capabilities": "Capability 2a, Capability 2b, Capability 2c",
       "Business Domain": "Domain 4"
@@ -51,7 +44,6 @@
       "ID": "SYS003",
       "TEXT": "Dummy System 3",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct3",
       "Description": "This is a dummy description for Dummy System 3.",
       "Key Capabilities": "Capability 3a, Capability 3b, Capability 3c",
       "Business Domain": "Domain 2"
@@ -60,7 +52,6 @@
       "ID": "SYS004",
       "TEXT": "Dummy System 4",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct4",
       "Description": "This is a dummy description for Dummy System 4.",
       "Key Capabilities": "Capability 4a, Capability 4b, Capability 4c",
       "Business Domain": "Domain 1"
@@ -69,7 +60,6 @@
       "ID": "SYS005",
       "TEXT": "Dummy System 5",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct5",
       "Description": "This is a dummy description for Dummy System 5.",
       "Key Capabilities": "Capability 5a, Capability 5b, Capability 5c",
       "Business Domain": "Domain 5"
@@ -78,7 +68,6 @@
       "ID": "SYS006",
       "TEXT": "Dummy System 6",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct6",
       "Description": "This is a dummy description for Dummy System 6.",
       "Key Capabilities": "Capability 6a, Capability 6b, Capability 6c",
       "Business Domain": "Domain 3"
@@ -87,7 +76,6 @@
       "ID": "SYS007",
       "TEXT": "Dummy System 7",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct7",
       "Description": "This is a dummy description for Dummy System 7.",
       "Key Capabilities": "Capability 7a, Capability 7b, Capability 7c",
       "Business Domain": "Domain 2"
@@ -96,7 +84,6 @@
       "ID": "SYS008",
       "TEXT": "Dummy System 8",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct8",
       "Description": "This is a dummy description for Dummy System 8.",
       "Key Capabilities": "Capability 8a, Capability 8b, Capability 8c",
       "Business Domain": "Domain 3"
@@ -105,7 +92,6 @@
       "ID": "SYS009",
       "TEXT": "Dummy System 9",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct9",
       "Description": "This is a dummy description for Dummy System 9.",
       "Key Capabilities": "Capability 9a, Capability 9b, Capability 9c",
       "Business Domain": "Domain 3"
@@ -114,7 +100,6 @@
       "ID": "SYS010",
       "TEXT": "Dummy System 10",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct10",
       "Description": "This is a dummy description for Dummy System 10.",
       "Key Capabilities": "Capability 10a, Capability 10b, Capability 10c",
       "Business Domain": "Domain 2"
@@ -123,7 +108,6 @@
       "ID": "SYS011",
       "TEXT": "Dummy System 11",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct11",
       "Description": "This is a dummy description for Dummy System 11.",
       "Key Capabilities": "Capability 11a, Capability 11b, Capability 11c",
       "Business Domain": "Domain 4"
@@ -132,7 +116,6 @@
       "ID": "SYS012",
       "TEXT": "Dummy System 12",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct12",
       "Description": "This is a dummy description for Dummy System 12.",
       "Key Capabilities": "Capability 12a, Capability 12b, Capability 12c",
       "Business Domain": "Domain 3"
@@ -141,7 +124,6 @@
       "ID": "SYS013",
       "TEXT": "Dummy System 13",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct13",
       "Description": "This is a dummy description for Dummy System 13.",
       "Key Capabilities": "Capability 13a, Capability 13b, Capability 13c",
       "Business Domain": "Domain 2"
@@ -150,7 +132,6 @@
       "ID": "SYS014",
       "TEXT": "Dummy System 14",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct14",
       "Description": "This is a dummy description for Dummy System 14.",
       "Key Capabilities": "Capability 14a, Capability 14b, Capability 14c",
       "Business Domain": "Domain 4"
@@ -159,7 +140,6 @@
       "ID": "SYS015",
       "TEXT": "Dummy System 15",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct15",
       "Description": "This is a dummy description for Dummy System 15.",
       "Key Capabilities": "Capability 15a, Capability 15b, Capability 15c",
       "Business Domain": "Domain 3"
@@ -168,7 +148,6 @@
       "ID": "SYS016",
       "TEXT": "Dummy System 16",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct16",
       "Description": "This is a dummy description for Dummy System 16.",
       "Key Capabilities": "Capability 16a, Capability 16b, Capability 16c",
       "Business Domain": "Domain 3"
@@ -177,7 +156,6 @@
       "ID": "SYS017",
       "TEXT": "Dummy System 17",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct17",
       "Description": "This is a dummy description for Dummy System 17.",
       "Key Capabilities": "Capability 17a, Capability 17b, Capability 17c",
       "Business Domain": "Domain 1"
@@ -186,7 +164,6 @@
       "ID": "SYS018",
       "TEXT": "Dummy System 18",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct18",
       "Description": "This is a dummy description for Dummy System 18.",
       "Key Capabilities": "Capability 18a, Capability 18b, Capability 18c",
       "Business Domain": "Domain 4"
@@ -195,7 +172,6 @@
       "ID": "SYS019",
       "TEXT": "Dummy System 19",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct19",
       "Description": "This is a dummy description for Dummy System 19.",
       "Key Capabilities": "Capability 19a, Capability 19b, Capability 19c",
       "Business Domain": "Domain 2"
@@ -204,7 +180,6 @@
       "ID": "SYS020",
       "TEXT": "Dummy System 20",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct20",
       "Description": "This is a dummy description for Dummy System 20.",
       "Key Capabilities": "Capability 20a, Capability 20b, Capability 20c",
       "Business Domain": "Domain 1"
@@ -213,7 +188,6 @@
       "ID": "SYS021",
       "TEXT": "Dummy System 21",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct21",
       "Description": "This is a dummy description for Dummy System 21.",
       "Key Capabilities": "Capability 21a, Capability 21b, Capability 21c",
       "Business Domain": "Domain 4"
@@ -222,7 +196,6 @@
       "ID": "SYS022",
       "TEXT": "Dummy System 22",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct22",
       "Description": "This is a dummy description for Dummy System 22.",
       "Key Capabilities": "Capability 22a, Capability 22b, Capability 22c",
       "Business Domain": "Domain 4"
@@ -231,7 +204,6 @@
       "ID": "SYS023",
       "TEXT": "Dummy System 23",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct23",
       "Description": "This is a dummy description for Dummy System 23.",
       "Key Capabilities": "Capability 23a, Capability 23b, Capability 23c",
       "Business Domain": "Domain 2"
@@ -240,7 +212,6 @@
       "ID": "SYS024",
       "TEXT": "Dummy System 24",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct24",
       "Description": "This is a dummy description for Dummy System 24.",
       "Key Capabilities": "Capability 24a, Capability 24b, Capability 24c",
       "Business Domain": "Domain 1"
@@ -249,7 +220,6 @@
       "ID": "SYS025",
       "TEXT": "Dummy System 25",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct25",
       "Description": "This is a dummy description for Dummy System 25.",
       "Key Capabilities": "Capability 25a, Capability 25b, Capability 25c",
       "Business Domain": "Domain 5"
@@ -258,7 +228,6 @@
       "ID": "SYS026",
       "TEXT": "Dummy System 26",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct26",
       "Description": "This is a dummy description for Dummy System 26.",
       "Key Capabilities": "Capability 26a, Capability 26b, Capability 26c",
       "Business Domain": "Domain 4"
@@ -267,7 +236,6 @@
       "ID": "SYS027",
       "TEXT": "Dummy System 27",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct27",
       "Description": "This is a dummy description for Dummy System 27.",
       "Key Capabilities": "Capability 27a, Capability 27b, Capability 27c",
       "Business Domain": "Domain 3"
@@ -276,7 +244,6 @@
       "ID": "SYS028",
       "TEXT": "Dummy System 28",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct28",
       "Description": "This is a dummy description for Dummy System 28.",
       "Key Capabilities": "Capability 28a, Capability 28b, Capability 28c",
       "Business Domain": "Domain 3"
@@ -285,7 +252,6 @@
       "ID": "SYS029",
       "TEXT": "Dummy System 29",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct29",
       "Description": "This is a dummy description for Dummy System 29.",
       "Key Capabilities": "Capability 29a, Capability 29b, Capability 29c",
       "Business Domain": "Domain 3"
@@ -294,7 +260,6 @@
       "ID": "SYS030",
       "TEXT": "Dummy System 30",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct30",
       "Description": "This is a dummy description for Dummy System 30.",
       "Key Capabilities": "Capability 30a, Capability 30b, Capability 30c",
       "Business Domain": "Domain 5"
@@ -303,7 +268,6 @@
       "ID": "SYS031",
       "TEXT": "Dummy System 31",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct31",
       "Description": "This is a dummy description for Dummy System 31.",
       "Key Capabilities": "Capability 31a, Capability 31b, Capability 31c",
       "Business Domain": "Domain 1"
@@ -312,7 +276,6 @@
       "ID": "SYS032",
       "TEXT": "Dummy System 32",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct32",
       "Description": "This is a dummy description for Dummy System 32.",
       "Key Capabilities": "Capability 32a, Capability 32b, Capability 32c",
       "Business Domain": "Domain 1"
@@ -321,7 +284,6 @@
       "ID": "SYS033",
       "TEXT": "Dummy System 33",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct33",
       "Description": "This is a dummy description for Dummy System 33.",
       "Key Capabilities": "Capability 33a, Capability 33b, Capability 33c",
       "Business Domain": "Domain 3"
@@ -330,7 +292,6 @@
       "ID": "SYS034",
       "TEXT": "Dummy System 34",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct34",
       "Description": "This is a dummy description for Dummy System 34.",
       "Key Capabilities": "Capability 34a, Capability 34b, Capability 34c",
       "Business Domain": "Domain 1"
@@ -339,7 +300,6 @@
       "ID": "SYS035",
       "TEXT": "Dummy System 35",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct35",
       "Description": "This is a dummy description for Dummy System 35.",
       "Key Capabilities": "Capability 35a, Capability 35b, Capability 35c",
       "Business Domain": "Domain 1"
@@ -348,7 +308,6 @@
       "ID": "SYS036",
       "TEXT": "Dummy System 36",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct36",
       "Description": "This is a dummy description for Dummy System 36.",
       "Key Capabilities": "Capability 36a, Capability 36b, Capability 36c",
       "Business Domain": "Domain 5"
@@ -357,7 +316,6 @@
       "ID": "SYS037",
       "TEXT": "Dummy System 37",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct37",
       "Description": "This is a dummy description for Dummy System 37.",
       "Key Capabilities": "Capability 37a, Capability 37b, Capability 37c",
       "Business Domain": "Domain 5"
@@ -366,7 +324,6 @@
       "ID": "SYS038",
       "TEXT": "Dummy System 38",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct38",
       "Description": "This is a dummy description for Dummy System 38.",
       "Key Capabilities": "Capability 38a, Capability 38b, Capability 38c",
       "Business Domain": "Domain 3"
@@ -375,7 +332,6 @@
       "ID": "SYS039",
       "TEXT": "Dummy System 39",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct39",
       "Description": "This is a dummy description for Dummy System 39.",
       "Key Capabilities": "Capability 39a, Capability 39b, Capability 39c",
       "Business Domain": "Domain 1"
@@ -384,7 +340,6 @@
       "ID": "SYS040",
       "TEXT": "Dummy System 40",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct40",
       "Description": "This is a dummy description for Dummy System 40.",
       "Key Capabilities": "Capability 40a, Capability 40b, Capability 40c",
       "Business Domain": "Domain 5"
@@ -393,7 +348,6 @@
       "ID": "SYS041",
       "TEXT": "Dummy System 41",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct41",
       "Description": "This is a dummy description for Dummy System 41.",
       "Key Capabilities": "Capability 41a, Capability 41b, Capability 41c",
       "Business Domain": "Domain 3"
@@ -402,7 +356,6 @@
       "ID": "SYS042",
       "TEXT": "Dummy System 42",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct42",
       "Description": "This is a dummy description for Dummy System 42.",
       "Key Capabilities": "Capability 42a, Capability 42b, Capability 42c",
       "Business Domain": "Domain 2"
@@ -411,7 +364,6 @@
       "ID": "SYS043",
       "TEXT": "Dummy System 43",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct43",
       "Description": "This is a dummy description for Dummy System 43.",
       "Key Capabilities": "Capability 43a, Capability 43b, Capability 43c",
       "Business Domain": "Domain 5"
@@ -420,7 +372,6 @@
       "ID": "SYS044",
       "TEXT": "Dummy System 44",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct44",
       "Description": "This is a dummy description for Dummy System 44.",
       "Key Capabilities": "Capability 44a, Capability 44b, Capability 44c",
       "Business Domain": "Domain 5"
@@ -429,7 +380,6 @@
       "ID": "SYS045",
       "TEXT": "Dummy System 45",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct45",
       "Description": "This is a dummy description for Dummy System 45.",
       "Key Capabilities": "Capability 45a, Capability 45b, Capability 45c",
       "Business Domain": "Domain 3"
@@ -438,7 +388,6 @@
       "ID": "SYS046",
       "TEXT": "Dummy System 46",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct46",
       "Description": "This is a dummy description for Dummy System 46.",
       "Key Capabilities": "Capability 46a, Capability 46b, Capability 46c",
       "Business Domain": "Domain 3"
@@ -447,7 +396,6 @@
       "ID": "SYS047",
       "TEXT": "Dummy System 47",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct47",
       "Description": "This is a dummy description for Dummy System 47.",
       "Key Capabilities": "Capability 47a, Capability 47b, Capability 47c",
       "Business Domain": "Domain 5"
@@ -456,7 +404,6 @@
       "ID": "SYS048",
       "TEXT": "Dummy System 48",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct48",
       "Description": "This is a dummy description for Dummy System 48.",
       "Key Capabilities": "Capability 48a, Capability 48b, Capability 48c",
       "Business Domain": "Domain 3"
@@ -465,7 +412,6 @@
       "ID": "SYS049",
       "TEXT": "Dummy System 49",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct49",
       "Description": "This is a dummy description for Dummy System 49.",
       "Key Capabilities": "Capability 49a, Capability 49b, Capability 49c",
       "Business Domain": "Domain 4"
@@ -474,7 +420,6 @@
       "ID": "SYS050",
       "TEXT": "Dummy System 50",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct50",
       "Description": "This is a dummy description for Dummy System 50.",
       "Key Capabilities": "Capability 50a, Capability 50b, Capability 50c",
       "Business Domain": "Domain 5"
@@ -483,7 +428,6 @@
       "ID": "SYS051",
       "TEXT": "Dummy System 51",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct51",
       "Description": "This is a dummy description for Dummy System 51.",
       "Key Capabilities": "Capability 51a, Capability 51b, Capability 51c",
       "Business Domain": "Domain 2"
@@ -492,7 +436,6 @@
       "ID": "SYS052",
       "TEXT": "Dummy System 52",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct52",
       "Description": "This is a dummy description for Dummy System 52.",
       "Key Capabilities": "Capability 52a, Capability 52b, Capability 52c",
       "Business Domain": "Domain 2"
@@ -501,7 +444,6 @@
       "ID": "SYS053",
       "TEXT": "Dummy System 53",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct53",
       "Description": "This is a dummy description for Dummy System 53.",
       "Key Capabilities": "Capability 53a, Capability 53b, Capability 53c",
       "Business Domain": "Domain 3"
@@ -510,7 +452,6 @@
       "ID": "SYS054",
       "TEXT": "Dummy System 54",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct54",
       "Description": "This is a dummy description for Dummy System 54.",
       "Key Capabilities": "Capability 54a, Capability 54b, Capability 54c",
       "Business Domain": "Domain 2"
@@ -519,7 +460,6 @@
       "ID": "SYS055",
       "TEXT": "Dummy System 55",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct55",
       "Description": "This is a dummy description for Dummy System 55.",
       "Key Capabilities": "Capability 55a, Capability 55b, Capability 55c",
       "Business Domain": "Domain 4"
@@ -528,7 +468,6 @@
       "ID": "SYS056",
       "TEXT": "Dummy System 56",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct56",
       "Description": "This is a dummy description for Dummy System 56.",
       "Key Capabilities": "Capability 56a, Capability 56b, Capability 56c",
       "Business Domain": "Domain 2"
@@ -537,7 +476,6 @@
       "ID": "SYS057",
       "TEXT": "Dummy System 57",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct57",
       "Description": "This is a dummy description for Dummy System 57.",
       "Key Capabilities": "Capability 57a, Capability 57b, Capability 57c",
       "Business Domain": "Domain 2"
@@ -546,7 +484,6 @@
       "ID": "SYS058",
       "TEXT": "Dummy System 58",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct58",
       "Description": "This is a dummy description for Dummy System 58.",
       "Key Capabilities": "Capability 58a, Capability 58b, Capability 58c",
       "Business Domain": "Domain 1"
@@ -555,7 +492,6 @@
       "ID": "SYS059",
       "TEXT": "Dummy System 59",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct59",
       "Description": "This is a dummy description for Dummy System 59.",
       "Key Capabilities": "Capability 59a, Capability 59b, Capability 59c",
       "Business Domain": "Domain 3"
@@ -564,7 +500,6 @@
       "ID": "SYS060",
       "TEXT": "Dummy System 60",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct60",
       "Description": "This is a dummy description for Dummy System 60.",
       "Key Capabilities": "Capability 60a, Capability 60b, Capability 60c",
       "Business Domain": "Domain 2"
@@ -573,7 +508,6 @@
       "ID": "SYS061",
       "TEXT": "Dummy System 61",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct61",
       "Description": "This is a dummy description for Dummy System 61.",
       "Key Capabilities": "Capability 61a, Capability 61b, Capability 61c",
       "Business Domain": "Domain 5"
@@ -582,7 +516,6 @@
       "ID": "SYS062",
       "TEXT": "Dummy System 62",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct62",
       "Description": "This is a dummy description for Dummy System 62.",
       "Key Capabilities": "Capability 62a, Capability 62b, Capability 62c",
       "Business Domain": "Domain 3"
@@ -591,7 +524,6 @@
       "ID": "SYS063",
       "TEXT": "Dummy System 63",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct63",
       "Description": "This is a dummy description for Dummy System 63.",
       "Key Capabilities": "Capability 63a, Capability 63b, Capability 63c",
       "Business Domain": "Domain 3"
@@ -600,7 +532,6 @@
       "ID": "SYS064",
       "TEXT": "Dummy System 64",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct64",
       "Description": "This is a dummy description for Dummy System 64.",
       "Key Capabilities": "Capability 64a, Capability 64b, Capability 64c",
       "Business Domain": "Domain 3"
@@ -609,7 +540,6 @@
       "ID": "SYS065",
       "TEXT": "Dummy System 65",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct65",
       "Description": "This is a dummy description for Dummy System 65.",
       "Key Capabilities": "Capability 65a, Capability 65b, Capability 65c",
       "Business Domain": "Domain 3"
@@ -618,7 +548,6 @@
       "ID": "SYS066",
       "TEXT": "Dummy System 66",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct66",
       "Description": "This is a dummy description for Dummy System 66.",
       "Key Capabilities": "Capability 66a, Capability 66b, Capability 66c",
       "Business Domain": "Domain 4"
@@ -627,7 +556,6 @@
       "ID": "SYS067",
       "TEXT": "Dummy System 67",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct67",
       "Description": "This is a dummy description for Dummy System 67.",
       "Key Capabilities": "Capability 67a, Capability 67b, Capability 67c",
       "Business Domain": "Domain 5"
@@ -636,7 +564,6 @@
       "ID": "SYS068",
       "TEXT": "Dummy System 68",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct68",
       "Description": "This is a dummy description for Dummy System 68.",
       "Key Capabilities": "Capability 68a, Capability 68b, Capability 68c",
       "Business Domain": "Domain 4"
@@ -645,7 +572,6 @@
       "ID": "SYS069",
       "TEXT": "Dummy System 69",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct69",
       "Description": "This is a dummy description for Dummy System 69.",
       "Key Capabilities": "Capability 69a, Capability 69b, Capability 69c",
       "Business Domain": "Domain 5"
@@ -654,7 +580,6 @@
       "ID": "SYS070",
       "TEXT": "Dummy System 70",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct70",
       "Description": "This is a dummy description for Dummy System 70.",
       "Key Capabilities": "Capability 70a, Capability 70b, Capability 70c",
       "Business Domain": "Domain 4"
@@ -663,7 +588,6 @@
       "ID": "SYS071",
       "TEXT": "Dummy System 71",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct71",
       "Description": "This is a dummy description for Dummy System 71.",
       "Key Capabilities": "Capability 71a, Capability 71b, Capability 71c",
       "Business Domain": "Domain 1"
@@ -672,7 +596,6 @@
       "ID": "SYS072",
       "TEXT": "Dummy System 72",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct72",
       "Description": "This is a dummy description for Dummy System 72.",
       "Key Capabilities": "Capability 72a, Capability 72b, Capability 72c",
       "Business Domain": "Domain 4"
@@ -681,7 +604,6 @@
       "ID": "SYS073",
       "TEXT": "Dummy System 73",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct73",
       "Description": "This is a dummy description for Dummy System 73.",
       "Key Capabilities": "Capability 73a, Capability 73b, Capability 73c",
       "Business Domain": "Domain 1"
@@ -690,7 +612,6 @@
       "ID": "SYS074",
       "TEXT": "Dummy System 74",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct74",
       "Description": "This is a dummy description for Dummy System 74.",
       "Key Capabilities": "Capability 74a, Capability 74b, Capability 74c",
       "Business Domain": "Domain 4"
@@ -699,7 +620,6 @@
       "ID": "SYS075",
       "TEXT": "Dummy System 75",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct75",
       "Description": "This is a dummy description for Dummy System 75.",
       "Key Capabilities": "Capability 75a, Capability 75b, Capability 75c",
       "Business Domain": "Domain 3"
@@ -708,7 +628,6 @@
       "ID": "SYS076",
       "TEXT": "Dummy System 76",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct76",
       "Description": "This is a dummy description for Dummy System 76.",
       "Key Capabilities": "Capability 76a, Capability 76b, Capability 76c",
       "Business Domain": "Domain 5"
@@ -717,7 +636,6 @@
       "ID": "SYS077",
       "TEXT": "Dummy System 77",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct77",
       "Description": "This is a dummy description for Dummy System 77.",
       "Key Capabilities": "Capability 77a, Capability 77b, Capability 77c",
       "Business Domain": "Domain 4"
@@ -726,7 +644,6 @@
       "ID": "SYS078",
       "TEXT": "Dummy System 78",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct78",
       "Description": "This is a dummy description for Dummy System 78.",
       "Key Capabilities": "Capability 78a, Capability 78b, Capability 78c",
       "Business Domain": "Domain 3"
@@ -735,7 +652,6 @@
       "ID": "SYS079",
       "TEXT": "Dummy System 79",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct79",
       "Description": "This is a dummy description for Dummy System 79.",
       "Key Capabilities": "Capability 79a, Capability 79b, Capability 79c",
       "Business Domain": "Domain 2"
@@ -744,7 +660,6 @@
       "ID": "SYS080",
       "TEXT": "Dummy System 80",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct80",
       "Description": "This is a dummy description for Dummy System 80.",
       "Key Capabilities": "Capability 80a, Capability 80b, Capability 80c",
       "Business Domain": "Domain 3"
@@ -753,7 +668,6 @@
       "ID": "SYS081",
       "TEXT": "Dummy System 81",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct81",
       "Description": "This is a dummy description for Dummy System 81.",
       "Key Capabilities": "Capability 81a, Capability 81b, Capability 81c",
       "Business Domain": "Domain 4"
@@ -762,7 +676,6 @@
       "ID": "SYS082",
       "TEXT": "Dummy System 82",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct82",
       "Description": "This is a dummy description for Dummy System 82.",
       "Key Capabilities": "Capability 82a, Capability 82b, Capability 82c",
       "Business Domain": "Domain 5"
@@ -771,7 +684,6 @@
       "ID": "SYS083",
       "TEXT": "Dummy System 83",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct83",
       "Description": "This is a dummy description for Dummy System 83.",
       "Key Capabilities": "Capability 83a, Capability 83b, Capability 83c",
       "Business Domain": "Domain 5"
@@ -780,7 +692,6 @@
       "ID": "SYS084",
       "TEXT": "Dummy System 84",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct84",
       "Description": "This is a dummy description for Dummy System 84.",
       "Key Capabilities": "Capability 84a, Capability 84b, Capability 84c",
       "Business Domain": "Domain 3"
@@ -789,7 +700,6 @@
       "ID": "SYS085",
       "TEXT": "Dummy System 85",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct85",
       "Description": "This is a dummy description for Dummy System 85.",
       "Key Capabilities": "Capability 85a, Capability 85b, Capability 85c",
       "Business Domain": "Domain 5"
@@ -798,7 +708,6 @@
       "ID": "SYS086",
       "TEXT": "Dummy System 86",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct86",
       "Description": "This is a dummy description for Dummy System 86.",
       "Key Capabilities": "Capability 86a, Capability 86b, Capability 86c",
       "Business Domain": "Domain 4"
@@ -807,7 +716,6 @@
       "ID": "SYS087",
       "TEXT": "Dummy System 87",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct87",
       "Description": "This is a dummy description for Dummy System 87.",
       "Key Capabilities": "Capability 87a, Capability 87b, Capability 87c",
       "Business Domain": "Domain 3"
@@ -816,7 +724,6 @@
       "ID": "SYS088",
       "TEXT": "Dummy System 88",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct88",
       "Description": "This is a dummy description for Dummy System 88.",
       "Key Capabilities": "Capability 88a, Capability 88b, Capability 88c",
       "Business Domain": "Domain 3"
@@ -825,7 +732,6 @@
       "ID": "SYS089",
       "TEXT": "Dummy System 89",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct89",
       "Description": "This is a dummy description for Dummy System 89.",
       "Key Capabilities": "Capability 89a, Capability 89b, Capability 89c",
       "Business Domain": "Domain 2"
@@ -834,7 +740,6 @@
       "ID": "SYS090",
       "TEXT": "Dummy System 90",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct90",
       "Description": "This is a dummy description for Dummy System 90.",
       "Key Capabilities": "Capability 90a, Capability 90b, Capability 90c",
       "Business Domain": "Domain 4"
@@ -843,7 +748,6 @@
       "ID": "SYS091",
       "TEXT": "Dummy System 91",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct91",
       "Description": "This is a dummy description for Dummy System 91.",
       "Key Capabilities": "Capability 91a, Capability 91b, Capability 91c",
       "Business Domain": "Domain 2"
@@ -852,7 +756,6 @@
       "ID": "SYS092",
       "TEXT": "Dummy System 92",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct92",
       "Description": "This is a dummy description for Dummy System 92.",
       "Key Capabilities": "Capability 92a, Capability 92b, Capability 92c",
       "Business Domain": "Domain 5"
@@ -861,7 +764,6 @@
       "ID": "SYS093",
       "TEXT": "Dummy System 93",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct93",
       "Description": "This is a dummy description for Dummy System 93.",
       "Key Capabilities": "Capability 93a, Capability 93b, Capability 93c",
       "Business Domain": "Domain 5"
@@ -870,7 +772,6 @@
       "ID": "SYS094",
       "TEXT": "Dummy System 94",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct94",
       "Description": "This is a dummy description for Dummy System 94.",
       "Key Capabilities": "Capability 94a, Capability 94b, Capability 94c",
       "Business Domain": "Domain 5"
@@ -879,7 +780,6 @@
       "ID": "SYS095",
       "TEXT": "Dummy System 95",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct95",
       "Description": "This is a dummy description for Dummy System 95.",
       "Key Capabilities": "Capability 95a, Capability 95b, Capability 95c",
       "Business Domain": "Domain 2"
@@ -888,7 +788,6 @@
       "ID": "SYS096",
       "TEXT": "Dummy System 96",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct96",
       "Description": "This is a dummy description for Dummy System 96.",
       "Key Capabilities": "Capability 96a, Capability 96b, Capability 96c",
       "Business Domain": "Domain 3"
@@ -897,7 +796,6 @@
       "ID": "SYS097",
       "TEXT": "Dummy System 97",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct97",
       "Description": "This is a dummy description for Dummy System 97.",
       "Key Capabilities": "Capability 97a, Capability 97b, Capability 97c",
       "Business Domain": "Domain 3"
@@ -906,7 +804,6 @@
       "ID": "SYS098",
       "TEXT": "Dummy System 98",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct98",
       "Description": "This is a dummy description for Dummy System 98.",
       "Key Capabilities": "Capability 98a, Capability 98b, Capability 98c",
       "Business Domain": "Domain 4"
@@ -915,7 +812,6 @@
       "ID": "SYS099",
       "TEXT": "Dummy System 99",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct99",
       "Description": "This is a dummy description for Dummy System 99.",
       "Key Capabilities": "Capability 99a, Capability 99b, Capability 99c",
       "Business Domain": "Domain 5"
@@ -924,7 +820,6 @@
       "ID": "SYS100",
       "TEXT": "Dummy System 100",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct100",
       "Description": "This is a dummy description for Dummy System 100.",
       "Key Capabilities": "Capability 100a, Capability 100b, Capability 100c",
       "Business Domain": "Domain 5"
@@ -933,7 +828,6 @@
       "ID": "SYS101",
       "TEXT": "Dummy System 101",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct101",
       "Description": "This is a dummy description for Dummy System 101.",
       "Key Capabilities": "Capability 101a, Capability 101b, Capability 101c",
       "Business Domain": "Domain 1"
@@ -942,7 +836,6 @@
       "ID": "SYS102",
       "TEXT": "Dummy System 102",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct102",
       "Description": "This is a dummy description for Dummy System 102.",
       "Key Capabilities": "Capability 102a, Capability 102b, Capability 102c",
       "Business Domain": "Domain 2"
@@ -951,7 +844,6 @@
       "ID": "SYS103",
       "TEXT": "Dummy System 103",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct103",
       "Description": "This is a dummy description for Dummy System 103.",
       "Key Capabilities": "Capability 103a, Capability 103b, Capability 103c",
       "Business Domain": "Domain 1"
@@ -960,7 +852,6 @@
       "ID": "SYS104",
       "TEXT": "Dummy System 104",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct104",
       "Description": "This is a dummy description for Dummy System 104.",
       "Key Capabilities": "Capability 104a, Capability 104b, Capability 104c",
       "Business Domain": "Domain 4"
@@ -969,7 +860,6 @@
       "ID": "SYS105",
       "TEXT": "Dummy System 105",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct105",
       "Description": "This is a dummy description for Dummy System 105.",
       "Key Capabilities": "Capability 105a, Capability 105b, Capability 105c",
       "Business Domain": "Domain 2"
@@ -978,7 +868,6 @@
       "ID": "SYS106",
       "TEXT": "Dummy System 106",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct106",
       "Description": "This is a dummy description for Dummy System 106.",
       "Key Capabilities": "Capability 106a, Capability 106b, Capability 106c",
       "Business Domain": "Domain 5"
@@ -987,7 +876,6 @@
       "ID": "SYS107",
       "TEXT": "Dummy System 107",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct107",
       "Description": "This is a dummy description for Dummy System 107.",
       "Key Capabilities": "Capability 107a, Capability 107b, Capability 107c",
       "Business Domain": "Domain 3"
@@ -996,7 +884,6 @@
       "ID": "SYS108",
       "TEXT": "Dummy System 108",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct108",
       "Description": "This is a dummy description for Dummy System 108.",
       "Key Capabilities": "Capability 108a, Capability 108b, Capability 108c",
       "Business Domain": "Domain 4"
@@ -1005,7 +892,6 @@
       "ID": "SYS109",
       "TEXT": "Dummy System 109",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct109",
       "Description": "This is a dummy description for Dummy System 109.",
       "Key Capabilities": "Capability 109a, Capability 109b, Capability 109c",
       "Business Domain": "Domain 3"
@@ -1014,7 +900,6 @@
       "ID": "SYS110",
       "TEXT": "Dummy System 110",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct110",
       "Description": "This is a dummy description for Dummy System 110.",
       "Key Capabilities": "Capability 110a, Capability 110b, Capability 110c",
       "Business Domain": "Domain 5"
@@ -1023,7 +908,6 @@
       "ID": "SYS111",
       "TEXT": "Dummy System 111",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct111",
       "Description": "This is a dummy description for Dummy System 111.",
       "Key Capabilities": "Capability 111a, Capability 111b, Capability 111c",
       "Business Domain": "Domain 4"
@@ -1032,7 +916,6 @@
       "ID": "SYS112",
       "TEXT": "Dummy System 112",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct112",
       "Description": "This is a dummy description for Dummy System 112.",
       "Key Capabilities": "Capability 112a, Capability 112b, Capability 112c",
       "Business Domain": "Domain 1"
@@ -1041,7 +924,6 @@
       "ID": "SYS113",
       "TEXT": "Dummy System 113",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct113",
       "Description": "This is a dummy description for Dummy System 113.",
       "Key Capabilities": "Capability 113a, Capability 113b, Capability 113c",
       "Business Domain": "Domain 4"
@@ -1050,7 +932,6 @@
       "ID": "SYS114",
       "TEXT": "Dummy System 114",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct114",
       "Description": "This is a dummy description for Dummy System 114.",
       "Key Capabilities": "Capability 114a, Capability 114b, Capability 114c",
       "Business Domain": "Domain 5"
@@ -1059,7 +940,6 @@
       "ID": "SYS115",
       "TEXT": "Dummy System 115",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct115",
       "Description": "This is a dummy description for Dummy System 115.",
       "Key Capabilities": "Capability 115a, Capability 115b, Capability 115c",
       "Business Domain": "Domain 2"
@@ -1068,7 +948,6 @@
       "ID": "SYS116",
       "TEXT": "Dummy System 116",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct116",
       "Description": "This is a dummy description for Dummy System 116.",
       "Key Capabilities": "Capability 116a, Capability 116b, Capability 116c",
       "Business Domain": "Domain 1"
@@ -1077,7 +956,6 @@
       "ID": "SYS117",
       "TEXT": "Dummy System 117",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct117",
       "Description": "This is a dummy description for Dummy System 117.",
       "Key Capabilities": "Capability 117a, Capability 117b, Capability 117c",
       "Business Domain": "Domain 3"
@@ -1086,7 +964,6 @@
       "ID": "SYS118",
       "TEXT": "Dummy System 118",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct118",
       "Description": "This is a dummy description for Dummy System 118.",
       "Key Capabilities": "Capability 118a, Capability 118b, Capability 118c",
       "Business Domain": "Domain 2"
@@ -1095,7 +972,6 @@
       "ID": "SYS119",
       "TEXT": "Dummy System 119",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct119",
       "Description": "This is a dummy description for Dummy System 119.",
       "Key Capabilities": "Capability 119a, Capability 119b, Capability 119c",
       "Business Domain": "Domain 3"
@@ -1104,7 +980,6 @@
       "ID": "SYS120",
       "TEXT": "Dummy System 120",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct120",
       "Description": "This is a dummy description for Dummy System 120.",
       "Key Capabilities": "Capability 120a, Capability 120b, Capability 120c",
       "Business Domain": "Domain 3"
@@ -1113,7 +988,6 @@
       "ID": "SYS121",
       "TEXT": "Dummy System 121",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct121",
       "Description": "This is a dummy description for Dummy System 121.",
       "Key Capabilities": "Capability 121a, Capability 121b, Capability 121c",
       "Business Domain": "Domain 5"
@@ -1122,7 +996,6 @@
       "ID": "SYS122",
       "TEXT": "Dummy System 122",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct122",
       "Description": "This is a dummy description for Dummy System 122.",
       "Key Capabilities": "Capability 122a, Capability 122b, Capability 122c",
       "Business Domain": "Domain 3"
@@ -1131,7 +1004,6 @@
       "ID": "SYS123",
       "TEXT": "Dummy System 123",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct123",
       "Description": "This is a dummy description for Dummy System 123.",
       "Key Capabilities": "Capability 123a, Capability 123b, Capability 123c",
       "Business Domain": "Domain 3"
@@ -1140,7 +1012,6 @@
       "ID": "SYS124",
       "TEXT": "Dummy System 124",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct124",
       "Description": "This is a dummy description for Dummy System 124.",
       "Key Capabilities": "Capability 124a, Capability 124b, Capability 124c",
       "Business Domain": "Domain 2"
@@ -1149,7 +1020,6 @@
       "ID": "SYS125",
       "TEXT": "Dummy System 125",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct125",
       "Description": "This is a dummy description for Dummy System 125.",
       "Key Capabilities": "Capability 125a, Capability 125b, Capability 125c",
       "Business Domain": "Domain 3"
@@ -1158,7 +1028,6 @@
       "ID": "SYS126",
       "TEXT": "Dummy System 126",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct126",
       "Description": "This is a dummy description for Dummy System 126.",
       "Key Capabilities": "Capability 126a, Capability 126b, Capability 126c",
       "Business Domain": "Domain 3"
@@ -1167,7 +1036,6 @@
       "ID": "SYS127",
       "TEXT": "Dummy System 127",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct127",
       "Description": "This is a dummy description for Dummy System 127.",
       "Key Capabilities": "Capability 127a, Capability 127b, Capability 127c",
       "Business Domain": "Domain 3"
@@ -1176,7 +1044,6 @@
       "ID": "SYS128",
       "TEXT": "Dummy System 128",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct128",
       "Description": "This is a dummy description for Dummy System 128.",
       "Key Capabilities": "Capability 128a, Capability 128b, Capability 128c",
       "Business Domain": "Domain 5"
@@ -1185,7 +1052,6 @@
       "ID": "SYS129",
       "TEXT": "Dummy System 129",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct129",
       "Description": "This is a dummy description for Dummy System 129.",
       "Key Capabilities": "Capability 129a, Capability 129b, Capability 129c",
       "Business Domain": "Domain 4"
@@ -1194,7 +1060,6 @@
       "ID": "SYS130",
       "TEXT": "Dummy System 130",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct130",
       "Description": "This is a dummy description for Dummy System 130.",
       "Key Capabilities": "Capability 130a, Capability 130b, Capability 130c",
       "Business Domain": "Domain 4"
@@ -1203,7 +1068,6 @@
       "ID": "SYS131",
       "TEXT": "Dummy System 131",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct131",
       "Description": "This is a dummy description for Dummy System 131.",
       "Key Capabilities": "Capability 131a, Capability 131b, Capability 131c",
       "Business Domain": "Domain 3"
@@ -1212,7 +1076,6 @@
       "ID": "SYS132",
       "TEXT": "Dummy System 132",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct132",
       "Description": "This is a dummy description for Dummy System 132.",
       "Key Capabilities": "Capability 132a, Capability 132b, Capability 132c",
       "Business Domain": "Domain 3"
@@ -1221,7 +1084,6 @@
       "ID": "SYS133",
       "TEXT": "Dummy System 133",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct133",
       "Description": "This is a dummy description for Dummy System 133.",
       "Key Capabilities": "Capability 133a, Capability 133b, Capability 133c",
       "Business Domain": "Domain 2"
@@ -1230,7 +1092,6 @@
       "ID": "SYS134",
       "TEXT": "Dummy System 134",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct134",
       "Description": "This is a dummy description for Dummy System 134.",
       "Key Capabilities": "Capability 134a, Capability 134b, Capability 134c",
       "Business Domain": "Domain 2"
@@ -1239,7 +1100,6 @@
       "ID": "SYS135",
       "TEXT": "Dummy System 135",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct135",
       "Description": "This is a dummy description for Dummy System 135.",
       "Key Capabilities": "Capability 135a, Capability 135b, Capability 135c",
       "Business Domain": "Domain 2"
@@ -1248,7 +1108,6 @@
       "ID": "SYS136",
       "TEXT": "Dummy System 136",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct136",
       "Description": "This is a dummy description for Dummy System 136.",
       "Key Capabilities": "Capability 136a, Capability 136b, Capability 136c",
       "Business Domain": "Domain 3"
@@ -1257,7 +1116,6 @@
       "ID": "SYS137",
       "TEXT": "Dummy System 137",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct137",
       "Description": "This is a dummy description for Dummy System 137.",
       "Key Capabilities": "Capability 137a, Capability 137b, Capability 137c",
       "Business Domain": "Domain 5"
@@ -1266,7 +1124,6 @@
       "ID": "SYS138",
       "TEXT": "Dummy System 138",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct138",
       "Description": "This is a dummy description for Dummy System 138.",
       "Key Capabilities": "Capability 138a, Capability 138b, Capability 138c",
       "Business Domain": "Domain 5"
@@ -1275,7 +1132,6 @@
       "ID": "SYS139",
       "TEXT": "Dummy System 139",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct139",
       "Description": "This is a dummy description for Dummy System 139.",
       "Key Capabilities": "Capability 139a, Capability 139b, Capability 139c",
       "Business Domain": "Domain 2"
@@ -1284,7 +1140,6 @@
       "ID": "SYS140",
       "TEXT": "Dummy System 140",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct140",
       "Description": "This is a dummy description for Dummy System 140.",
       "Key Capabilities": "Capability 140a, Capability 140b, Capability 140c",
       "Business Domain": "Domain 4"
@@ -1293,7 +1148,6 @@
       "ID": "SYS141",
       "TEXT": "Dummy System 141",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct141",
       "Description": "This is a dummy description for Dummy System 141.",
       "Key Capabilities": "Capability 141a, Capability 141b, Capability 141c",
       "Business Domain": "Domain 3"
@@ -1302,7 +1156,6 @@
       "ID": "SYS142",
       "TEXT": "Dummy System 142",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct142",
       "Description": "This is a dummy description for Dummy System 142.",
       "Key Capabilities": "Capability 142a, Capability 142b, Capability 142c",
       "Business Domain": "Domain 4"
@@ -1311,7 +1164,6 @@
       "ID": "SYS143",
       "TEXT": "Dummy System 143",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct143",
       "Description": "This is a dummy description for Dummy System 143.",
       "Key Capabilities": "Capability 143a, Capability 143b, Capability 143c",
       "Business Domain": "Domain 3"
@@ -1320,7 +1172,6 @@
       "ID": "SYS144",
       "TEXT": "Dummy System 144",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct144",
       "Description": "This is a dummy description for Dummy System 144.",
       "Key Capabilities": "Capability 144a, Capability 144b, Capability 144c",
       "Business Domain": "Domain 1"
@@ -1329,7 +1180,6 @@
       "ID": "SYS145",
       "TEXT": "Dummy System 145",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct145",
       "Description": "This is a dummy description for Dummy System 145.",
       "Key Capabilities": "Capability 145a, Capability 145b, Capability 145c",
       "Business Domain": "Domain 1"
@@ -1338,7 +1188,6 @@
       "ID": "SYS146",
       "TEXT": "Dummy System 146",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct146",
       "Description": "This is a dummy description for Dummy System 146.",
       "Key Capabilities": "Capability 146a, Capability 146b, Capability 146c",
       "Business Domain": "Domain 4"
@@ -1347,7 +1196,6 @@
       "ID": "SYS147",
       "TEXT": "Dummy System 147",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct147",
       "Description": "This is a dummy description for Dummy System 147.",
       "Key Capabilities": "Capability 147a, Capability 147b, Capability 147c",
       "Business Domain": "Domain 1"
@@ -1356,7 +1204,6 @@
       "ID": "SYS148",
       "TEXT": "Dummy System 148",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct148",
       "Description": "This is a dummy description for Dummy System 148.",
       "Key Capabilities": "Capability 148a, Capability 148b, Capability 148c",
       "Business Domain": "Domain 5"
@@ -1365,7 +1212,6 @@
       "ID": "SYS149",
       "TEXT": "Dummy System 149",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct149",
       "Description": "This is a dummy description for Dummy System 149.",
       "Key Capabilities": "Capability 149a, Capability 149b, Capability 149c",
       "Business Domain": "Domain 5"
@@ -1374,7 +1220,6 @@
       "ID": "SYS150",
       "TEXT": "Dummy System 150",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct150",
       "Description": "This is a dummy description for Dummy System 150.",
       "Key Capabilities": "Capability 150a, Capability 150b, Capability 150c",
       "Business Domain": "Domain 4"
@@ -1383,7 +1228,6 @@
       "ID": "SYS151",
       "TEXT": "Dummy System 151",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct151",
       "Description": "This is a dummy description for Dummy System 151.",
       "Key Capabilities": "Capability 151a, Capability 151b, Capability 151c",
       "Business Domain": "Domain 1"
@@ -1392,7 +1236,6 @@
       "ID": "SYS152",
       "TEXT": "Dummy System 152",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct152",
       "Description": "This is a dummy description for Dummy System 152.",
       "Key Capabilities": "Capability 152a, Capability 152b, Capability 152c",
       "Business Domain": "Domain 1"
@@ -1401,7 +1244,6 @@
       "ID": "SYS153",
       "TEXT": "Dummy System 153",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct153",
       "Description": "This is a dummy description for Dummy System 153.",
       "Key Capabilities": "Capability 153a, Capability 153b, Capability 153c",
       "Business Domain": "Domain 4"
@@ -1410,7 +1252,6 @@
       "ID": "SYS154",
       "TEXT": "Dummy System 154",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct154",
       "Description": "This is a dummy description for Dummy System 154.",
       "Key Capabilities": "Capability 154a, Capability 154b, Capability 154c",
       "Business Domain": "Domain 1"
@@ -1419,7 +1260,6 @@
       "ID": "SYS155",
       "TEXT": "Dummy System 155",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct155",
       "Description": "This is a dummy description for Dummy System 155.",
       "Key Capabilities": "Capability 155a, Capability 155b, Capability 155c",
       "Business Domain": "Domain 3"
@@ -1428,7 +1268,6 @@
       "ID": "SYS156",
       "TEXT": "Dummy System 156",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct156",
       "Description": "This is a dummy description for Dummy System 156.",
       "Key Capabilities": "Capability 156a, Capability 156b, Capability 156c",
       "Business Domain": "Domain 1"
@@ -1437,7 +1276,6 @@
       "ID": "SYS157",
       "TEXT": "Dummy System 157",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct157",
       "Description": "This is a dummy description for Dummy System 157.",
       "Key Capabilities": "Capability 157a, Capability 157b, Capability 157c",
       "Business Domain": "Domain 3"
@@ -1446,7 +1284,6 @@
       "ID": "SYS158",
       "TEXT": "Dummy System 158",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct158",
       "Description": "This is a dummy description for Dummy System 158.",
       "Key Capabilities": "Capability 158a, Capability 158b, Capability 158c",
       "Business Domain": "Domain 3"
@@ -1455,7 +1292,6 @@
       "ID": "SYS159",
       "TEXT": "Dummy System 159",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct159",
       "Description": "This is a dummy description for Dummy System 159.",
       "Key Capabilities": "Capability 159a, Capability 159b, Capability 159c",
       "Business Domain": "Domain 1"
@@ -1464,7 +1300,6 @@
       "ID": "SYS160",
       "TEXT": "Dummy System 160",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct160",
       "Description": "This is a dummy description for Dummy System 160.",
       "Key Capabilities": "Capability 160a, Capability 160b, Capability 160c",
       "Business Domain": "Domain 5"
@@ -1473,7 +1308,6 @@
       "ID": "SYS161",
       "TEXT": "Dummy System 161",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct161",
       "Description": "This is a dummy description for Dummy System 161.",
       "Key Capabilities": "Capability 161a, Capability 161b, Capability 161c",
       "Business Domain": "Domain 4"
@@ -1482,7 +1316,6 @@
       "ID": "SYS162",
       "TEXT": "Dummy System 162",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct162",
       "Description": "This is a dummy description for Dummy System 162.",
       "Key Capabilities": "Capability 162a, Capability 162b, Capability 162c",
       "Business Domain": "Domain 1"
@@ -1491,7 +1324,6 @@
       "ID": "SYS163",
       "TEXT": "Dummy System 163",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct163",
       "Description": "This is a dummy description for Dummy System 163.",
       "Key Capabilities": "Capability 163a, Capability 163b, Capability 163c",
       "Business Domain": "Domain 5"
@@ -1500,7 +1332,6 @@
       "ID": "SYS164",
       "TEXT": "Dummy System 164",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct164",
       "Description": "This is a dummy description for Dummy System 164.",
       "Key Capabilities": "Capability 164a, Capability 164b, Capability 164c",
       "Business Domain": "Domain 3"
@@ -1509,7 +1340,6 @@
       "ID": "SYS165",
       "TEXT": "Dummy System 165",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct165",
       "Description": "This is a dummy description for Dummy System 165.",
       "Key Capabilities": "Capability 165a, Capability 165b, Capability 165c",
       "Business Domain": "Domain 3"
@@ -1518,7 +1348,6 @@
       "ID": "SYS166",
       "TEXT": "Dummy System 166",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct166",
       "Description": "This is a dummy description for Dummy System 166.",
       "Key Capabilities": "Capability 166a, Capability 166b, Capability 166c",
       "Business Domain": "Domain 5"
@@ -1527,7 +1356,6 @@
       "ID": "SYS167",
       "TEXT": "Dummy System 167",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct167",
       "Description": "This is a dummy description for Dummy System 167.",
       "Key Capabilities": "Capability 167a, Capability 167b, Capability 167c",
       "Business Domain": "Domain 1"
@@ -1536,7 +1364,6 @@
       "ID": "SYS168",
       "TEXT": "Dummy System 168",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct168",
       "Description": "This is a dummy description for Dummy System 168.",
       "Key Capabilities": "Capability 168a, Capability 168b, Capability 168c",
       "Business Domain": "Domain 4"
@@ -1545,7 +1372,6 @@
       "ID": "SYS169",
       "TEXT": "Dummy System 169",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct169",
       "Description": "This is a dummy description for Dummy System 169.",
       "Key Capabilities": "Capability 169a, Capability 169b, Capability 169c",
       "Business Domain": "Domain 5"
@@ -1554,7 +1380,6 @@
       "ID": "SYS170",
       "TEXT": "Dummy System 170",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct170",
       "Description": "This is a dummy description for Dummy System 170.",
       "Key Capabilities": "Capability 170a, Capability 170b, Capability 170c",
       "Business Domain": "Domain 4"
@@ -1563,7 +1388,6 @@
       "ID": "SYS171",
       "TEXT": "Dummy System 171",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct171",
       "Description": "This is a dummy description for Dummy System 171.",
       "Key Capabilities": "Capability 171a, Capability 171b, Capability 171c",
       "Business Domain": "Domain 4"
@@ -1572,7 +1396,6 @@
       "ID": "SYS172",
       "TEXT": "Dummy System 172",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct172",
       "Description": "This is a dummy description for Dummy System 172.",
       "Key Capabilities": "Capability 172a, Capability 172b, Capability 172c",
       "Business Domain": "Domain 1"
@@ -1581,7 +1404,6 @@
       "ID": "SYS173",
       "TEXT": "Dummy System 173",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct173",
       "Description": "This is a dummy description for Dummy System 173.",
       "Key Capabilities": "Capability 173a, Capability 173b, Capability 173c",
       "Business Domain": "Domain 5"
@@ -1590,7 +1412,6 @@
       "ID": "SYS174",
       "TEXT": "Dummy System 174",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct174",
       "Description": "This is a dummy description for Dummy System 174.",
       "Key Capabilities": "Capability 174a, Capability 174b, Capability 174c",
       "Business Domain": "Domain 3"
@@ -1599,7 +1420,6 @@
       "ID": "SYS175",
       "TEXT": "Dummy System 175",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct175",
       "Description": "This is a dummy description for Dummy System 175.",
       "Key Capabilities": "Capability 175a, Capability 175b, Capability 175c",
       "Business Domain": "Domain 2"
@@ -1608,7 +1428,6 @@
       "ID": "SYS176",
       "TEXT": "Dummy System 176",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct176",
       "Description": "This is a dummy description for Dummy System 176.",
       "Key Capabilities": "Capability 176a, Capability 176b, Capability 176c",
       "Business Domain": "Domain 4"
@@ -1617,7 +1436,6 @@
       "ID": "SYS177",
       "TEXT": "Dummy System 177",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct177",
       "Description": "This is a dummy description for Dummy System 177.",
       "Key Capabilities": "Capability 177a, Capability 177b, Capability 177c",
       "Business Domain": "Domain 2"
@@ -1626,7 +1444,6 @@
       "ID": "SYS178",
       "TEXT": "Dummy System 178",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct178",
       "Description": "This is a dummy description for Dummy System 178.",
       "Key Capabilities": "Capability 178a, Capability 178b, Capability 178c",
       "Business Domain": "Domain 5"
@@ -1635,7 +1452,6 @@
       "ID": "SYS179",
       "TEXT": "Dummy System 179",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct179",
       "Description": "This is a dummy description for Dummy System 179.",
       "Key Capabilities": "Capability 179a, Capability 179b, Capability 179c",
       "Business Domain": "Domain 3"
@@ -1644,7 +1460,6 @@
       "ID": "SYS180",
       "TEXT": "Dummy System 180",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct180",
       "Description": "This is a dummy description for Dummy System 180.",
       "Key Capabilities": "Capability 180a, Capability 180b, Capability 180c",
       "Business Domain": "Domain 4"
@@ -1653,7 +1468,6 @@
       "ID": "SYS181",
       "TEXT": "Dummy System 181",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct181",
       "Description": "This is a dummy description for Dummy System 181.",
       "Key Capabilities": "Capability 181a, Capability 181b, Capability 181c",
       "Business Domain": "Domain 1"
@@ -1662,7 +1476,6 @@
       "ID": "SYS182",
       "TEXT": "Dummy System 182",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct182",
       "Description": "This is a dummy description for Dummy System 182.",
       "Key Capabilities": "Capability 182a, Capability 182b, Capability 182c",
       "Business Domain": "Domain 4"
@@ -1671,7 +1484,6 @@
       "ID": "SYS183",
       "TEXT": "Dummy System 183",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct183",
       "Description": "This is a dummy description for Dummy System 183.",
       "Key Capabilities": "Capability 183a, Capability 183b, Capability 183c",
       "Business Domain": "Domain 4"
@@ -1680,7 +1492,6 @@
       "ID": "SYS184",
       "TEXT": "Dummy System 184",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct184",
       "Description": "This is a dummy description for Dummy System 184.",
       "Key Capabilities": "Capability 184a, Capability 184b, Capability 184c",
       "Business Domain": "Domain 1"
@@ -1689,7 +1500,6 @@
       "ID": "SYS185",
       "TEXT": "Dummy System 185",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct185",
       "Description": "This is a dummy description for Dummy System 185.",
       "Key Capabilities": "Capability 185a, Capability 185b, Capability 185c",
       "Business Domain": "Domain 5"
@@ -1698,7 +1508,6 @@
       "ID": "SYS186",
       "TEXT": "Dummy System 186",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct186",
       "Description": "This is a dummy description for Dummy System 186.",
       "Key Capabilities": "Capability 186a, Capability 186b, Capability 186c",
       "Business Domain": "Domain 1"
@@ -1707,7 +1516,6 @@
       "ID": "SYS187",
       "TEXT": "Dummy System 187",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct187",
       "Description": "This is a dummy description for Dummy System 187.",
       "Key Capabilities": "Capability 187a, Capability 187b, Capability 187c",
       "Business Domain": "Domain 1"
@@ -1716,7 +1524,6 @@
       "ID": "SYS188",
       "TEXT": "Dummy System 188",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct188",
       "Description": "This is a dummy description for Dummy System 188.",
       "Key Capabilities": "Capability 188a, Capability 188b, Capability 188c",
       "Business Domain": "Domain 5"
@@ -1725,7 +1532,6 @@
       "ID": "SYS189",
       "TEXT": "Dummy System 189",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct189",
       "Description": "This is a dummy description for Dummy System 189.",
       "Key Capabilities": "Capability 189a, Capability 189b, Capability 189c",
       "Business Domain": "Domain 3"
@@ -1734,7 +1540,6 @@
       "ID": "SYS190",
       "TEXT": "Dummy System 190",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct190",
       "Description": "This is a dummy description for Dummy System 190.",
       "Key Capabilities": "Capability 190a, Capability 190b, Capability 190c",
       "Business Domain": "Domain 1"
@@ -1743,7 +1548,6 @@
       "ID": "SYS191",
       "TEXT": "Dummy System 191",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct191",
       "Description": "This is a dummy description for Dummy System 191.",
       "Key Capabilities": "Capability 191a, Capability 191b, Capability 191c",
       "Business Domain": "Domain 5"
@@ -1752,7 +1556,6 @@
       "ID": "SYS192",
       "TEXT": "Dummy System 192",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct192",
       "Description": "This is a dummy description for Dummy System 192.",
       "Key Capabilities": "Capability 192a, Capability 192b, Capability 192c",
       "Business Domain": "Domain 3"
@@ -1761,7 +1564,6 @@
       "ID": "SYS193",
       "TEXT": "Dummy System 193",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct193",
       "Description": "This is a dummy description for Dummy System 193.",
       "Key Capabilities": "Capability 193a, Capability 193b, Capability 193c",
       "Business Domain": "Domain 1"
@@ -1770,7 +1572,6 @@
       "ID": "SYS194",
       "TEXT": "Dummy System 194",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct194",
       "Description": "This is a dummy description for Dummy System 194.",
       "Key Capabilities": "Capability 194a, Capability 194b, Capability 194c",
       "Business Domain": "Domain 5"
@@ -1779,7 +1580,6 @@
       "ID": "SYS195",
       "TEXT": "Dummy System 195",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct195",
       "Description": "This is a dummy description for Dummy System 195.",
       "Key Capabilities": "Capability 195a, Capability 195b, Capability 195c",
       "Business Domain": "Domain 1"
@@ -1788,7 +1588,6 @@
       "ID": "SYS196",
       "TEXT": "Dummy System 196",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct196",
       "Description": "This is a dummy description for Dummy System 196.",
       "Key Capabilities": "Capability 196a, Capability 196b, Capability 196c",
       "Business Domain": "Domain 4"
@@ -1797,7 +1596,6 @@
       "ID": "SYS197",
       "TEXT": "Dummy System 197",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct197",
       "Description": "This is a dummy description for Dummy System 197.",
       "Key Capabilities": "Capability 197a, Capability 197b, Capability 197c",
       "Business Domain": "Domain 3"
@@ -1806,7 +1604,6 @@
       "ID": "SYS198",
       "TEXT": "Dummy System 198",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct198",
       "Description": "This is a dummy description for Dummy System 198.",
       "Key Capabilities": "Capability 198a, Capability 198b, Capability 198c",
       "Business Domain": "Domain 3"
@@ -1815,7 +1612,6 @@
       "ID": "SYS199",
       "TEXT": "Dummy System 199",
       "TYPE": "SYSTEM",
-      "Example Products": "ExampleProduct199",
       "Description": "This is a dummy description for Dummy System 199.",
       "Key Capabilities": "Capability 199a, Capability 199b, Capability 199c",
       "Business Domain": "Domain 5"
@@ -1824,7 +1620,6 @@
       "ID": "SYS200",
       "TEXT": "Dummy System 200",
       "TYPE": "ACTOR",
-      "Example Products": "ExampleProduct200",
       "Description": "This is a dummy description for Dummy System 200.",
       "Key Capabilities": "Capability 200a, Capability 200b, Capability 200c",
       "Business Domain": "Domain 5"

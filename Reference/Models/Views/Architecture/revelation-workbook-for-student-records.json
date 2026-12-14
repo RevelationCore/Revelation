@@ -1,7 +1,7 @@
 {
   "model": {
     "TITLE": {
-      "value": "Revelation Workbook for Student Records",
+      "value": "Student Records Integration Landscape",
       "inputType": "text"
     },
     "MODELTYPE": {
@@ -13,11 +13,6 @@
       "value": "CenteredRectangle",
       "inputType": "select",
       "refData": "LAYOUTTYPE"
-    },
-    "VIEW": {
-      "value": "Architecture",
-      "inputType": "select",
-      "refData": "VIEWTYPE"
     },
     "Detailed Description": {
       "value": "https://www.revelationcore.com/blogs/the-revelation-workbook-for-higher-education.html",
@@ -31,15 +26,15 @@
   "systems": [
     {
       "ID": "ACC",
-      "TEXT": "Accomm & Conf Sys (Kinetic Solutions)",
+      "TEXT": "Accomm & Conf Sys (Roomvane)",
       "TYPE": "SYSTEM",
       "Description": "Manage on-campus accommodation and external event bookings",
       "Key Capabilities": "Room allocation; Conference scheduling; Payments",
       "Higher Education Domain": "Campus & Facilities",
       "Business Owner": "Facilities Management",
       "Technical Owner": "IT Infrastructure",
-      "Product": "Kinetic Solutions",
-      "Vendor": "Kinetic",
+      "Product": "Roomvane",
+      "Vendor": "Halvard Systems",
       "Number of Users": 2500,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -58,15 +53,15 @@
     },
     {
       "ID": "AM",
-      "TEXT": "Attendance Monitoring (SEAtS Analytics)",
+      "TEXT": "Attendance Monitoring (Attendra)",
       "TYPE": "SYSTEM",
       "Description": "Track student attendance and engagement",
       "Key Capabilities": "Attendance tracking; Engagement analytics; Early-warning alerts",
       "Higher Education Domain": "Student Lifecycle & Experience",
       "Business Owner": "Student Administration",
       "Technical Owner": "Enterprise Applications",
-      "Product": "SEAtS Analytics",
-      "Vendor": "SEAtS",
+      "Product": "Attendra",
+      "Vendor": "Tallyfield",
       "Number of Users": 5000,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -85,15 +80,15 @@
     },
     {
       "ID": "BI",
-      "TEXT": "Business Intelligence (Power BI)",
+      "TEXT": "Business Intelligence (Lumetric BI)",
       "TYPE": "SYSTEM",
       "Description": "Provide analytics and reporting",
       "Key Capabilities": "Data aggregation; Predictive insights; Performance reporting",
       "Higher Education Domain": "Institutional Analytics & Reporting",
       "Business Owner": "Institutional Research",
       "Technical Owner": "Data Analytics",
-      "Product": "Power BI",
-      "Vendor": "Microsoft",
+      "Product": "Lumetric BI",
+      "Vendor": "Corvane",
       "Number of Users": 800,
       "License Type": "Enterprise Agreement",
       "Cost": "£***",
@@ -112,14 +107,14 @@
     },
     {
       "ID": "CMS",
-      "TEXT": "Content Mgmt Systems (Drupal)",
+      "TEXT": "Content Mgmt Systems (Folioscape)",
       "TYPE": "SYSTEM",
       "Description": "Manage digital content for web and portals",
       "Key Capabilities": "Content workflow; Publishing & archiving",
       "Higher Education Domain": "IT & Digital Infrastructure",
       "Business Owner": "Marketing & Communications",
       "Technical Owner": "Web Development",
-      "Product": "Drupal",
+      "Product": "Folioscape",
       "Vendor": "Open Source",
       "Number of Users": 5000,
       "License Type": "Open Source",
@@ -139,15 +134,15 @@
     },
     {
       "ID": "CRIS",
-      "TEXT": "CRIS (Elsevier Pure)",
+      "TEXT": "CRIS (Scholarion)",
       "TYPE": "SYSTEM",
       "Description": "Track research outputs and compliance",
       "Key Capabilities": "Publications management; Collaboration tracking",
       "Higher Education Domain": "Research & Innovation",
       "Business Owner": "Research Admin",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Elsevier Pure",
-      "Vendor": "Elsevier",
+      "Product": "Scholarion",
+      "Vendor": "Quillmere",
       "Number of Users": 1500,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -166,15 +161,15 @@
     },
     {
       "ID": "CRM",
-      "TEXT": "CRM (Salesforce)",
+      "TEXT": "CRM (Relatia CRM)",
       "TYPE": "SYSTEM",
       "Description": "Manage student and alumni relationships",
       "Key Capabilities": "Lead management; Recruitment automation",
       "Higher Education Domain": "Student Lifecycle & Experience",
       "Business Owner": "Admissions Office",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Salesforce",
-      "Vendor": "Salesforce",
+      "Product": "Relatia CRM",
+      "Vendor": "Brightwell",
       "Number of Users": 1000,
       "License Type": "Per User License",
       "Cost": "£***",
@@ -193,15 +188,15 @@
     },
     {
       "ID": "CM",
-      "TEXT": "Curriculum Mgmt (CourseLoop)",
+      "TEXT": "Curriculum Mgmt (Syllabrix)",
       "TYPE": "SYSTEM",
       "Description": "Define and manage course structures",
       "Key Capabilities": "Program/module design; Learning outcomes",
       "Higher Education Domain": "Academic & Program Management",
       "Business Owner": "Academic Registry",
       "Technical Owner": "Enterprise Applications",
-      "Product": "CourseLoop",
-      "Vendor": "CourseLoop",
+      "Product": "Syllabrix",
+      "Vendor": "Merrow Academic",
       "Number of Users": 500,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -220,15 +215,15 @@
     },
     {
       "ID": "DW",
-      "TEXT": "Data Warehouse (Snowflake)",
+      "TEXT": "Data Warehouse (Strataform)",
       "TYPE": "SYSTEM",
       "Description": "Institutional data repository",
       "Key Capabilities": "Data aggregation; Centralized reporting",
       "Higher Education Domain": "Institutional Analytics & Reporting",
       "Business Owner": "Data Governance",
       "Technical Owner": "Data Analytics",
-      "Product": "Snowflake",
-      "Vendor": "Snowflake",
+      "Product": "Strataform",
+      "Vendor": "Stratavale",
       "Number of Users": 500,
       "License Type": "Enterprise Agreement",
       "Cost": "£***",
@@ -247,15 +242,15 @@
     },
     {
       "ID": "EDRMS",
-      "TEXT": "EDRMS (Microsoft SharePoint)",
+      "TEXT": "EDRMS (Docuvane)",
       "TYPE": "SYSTEM",
       "Description": "Manage electronic documents",
       "Key Capabilities": "Version control; Compliance & auditing",
       "Higher Education Domain": "Enterprise Administration",
       "Business Owner": "Enterprise Admin",
       "Technical Owner": "Data Analytics",
-      "Product": "Microsoft SharePoint",
-      "Vendor": "Microsoft",
+      "Product": "Docuvane",
+      "Vendor": "Corvane",
       "Number of Users": 10000,
       "License Type": "Enterprise Agreement",
       "Cost": "£***",
@@ -274,15 +269,15 @@
     },
     {
       "ID": "ESB",
-      "TEXT": "Enterprise Service Bus (MuleSoft)",
+      "TEXT": "Enterprise Service Bus (Meshlink ESB)",
       "TYPE": "SYSTEM",
       "Description": "Facilitate system-to-system integration",
       "Key Capabilities": "Message routing; Event-driven architecture",
       "Higher Education Domain": "IT & Digital Infrastructure",
       "Business Owner": "IT Services",
       "Technical Owner": "Cloud Services",
-      "Product": "MuleSoft",
-      "Vendor": "MuleSoft",
+      "Product": "Meshlink ESB",
+      "Vendor": "Ferrow",
       "Number of Users": 300,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -301,15 +296,15 @@
     },
     {
       "ID": "EWP",
-      "TEXT": "Enterprise Web Portal (Liferay)",
+      "TEXT": "Enterprise Web Portal (Portalis)",
       "TYPE": "SYSTEM",
       "Description": "Provide role-based web access",
       "Key Capabilities": "SSO; Personalized dashboards",
       "Higher Education Domain": "IT & Digital Infrastructure",
       "Business Owner": "IT Services",
       "Technical Owner": "Web Development",
-      "Product": "Liferay",
-      "Vendor": "Liferay",
+      "Product": "Portalis",
+      "Vendor": "Lanternfield",
       "Number of Users": 5000,
       "License Type": "Open Source",
       "Cost": 0,
@@ -328,15 +323,15 @@
     },
     {
       "ID": "EST",
-      "TEXT": "Estates (Planon)",
+      "TEXT": "Estates (Estatica)",
       "TYPE": "SYSTEM",
       "Description": "Manage campus facilities",
       "Key Capabilities": "Room allocation; Maintenance scheduling",
       "Higher Education Domain": "Campus & Facilities",
       "Business Owner": "Facilities Management",
       "Technical Owner": "IT Infrastructure",
-      "Product": "Planon",
-      "Vendor": "Planon",
+      "Product": "Estatica",
+      "Vendor": "Ostwick",
       "Number of Users": 300,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -355,15 +350,15 @@
     },
     {
       "ID": "FIN",
-      "TEXT": "Finance (SAP S/4HANA)",
+      "TEXT": "Finance (Ledgerine)",
       "TYPE": "SYSTEM",
       "Description": "Manage financial transactions",
       "Key Capabilities": "Budgeting; Procurement",
       "Higher Education Domain": "Enterprise Administration",
       "Business Owner": "Finance Department",
       "Technical Owner": "Enterprise Applications",
-      "Product": "SAP S/4HANA",
-      "Vendor": "SAP",
+      "Product": "Ledgerine",
+      "Vendor": "Valtren",
       "Number of Users": 200,
       "License Type": "Enterprise Agreement",
       "Cost": "£***",
@@ -382,15 +377,15 @@
     },
     {
       "ID": "HR",
-      "TEXT": "HR (Workday)",
+      "TEXT": "HR (Ashcombe HR)",
       "TYPE": "SYSTEM",
       "Description": "Support HR processes and payroll",
       "Key Capabilities": "Recruitment; Performance reviews",
       "Higher Education Domain": "Enterprise Administration",
       "Business Owner": "HR Department",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Workday",
-      "Vendor": "Workday",
+      "Product": "Ashcombe HR",
+      "Vendor": "Ashcombe",
       "Number of Users": 1500,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -409,15 +404,15 @@
     },
     {
       "ID": "IAM",
-      "TEXT": "Identity & Access Mgmt (Okta)",
+      "TEXT": "Identity & Access Mgmt (Keystrand)",
       "TYPE": "SYSTEM",
       "Description": "Provision and manage user identities and access rights across enterprise systems",
       "Key Capabilities": "User provisioning; Authentication; Role-based access; Single sign-on",
       "Higher Education Domain": "IT & Digital Infrastructure",
       "Business Owner": "IT Services",
       "Technical Owner": "Cloud Services",
-      "Product": "Okta",
-      "Vendor": "Okta",
+      "Product": "Keystrand",
+      "Vendor": "Sentrel",
       "Number of Users": 15000,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -436,15 +431,15 @@
     },
     {
       "ID": "LIB",
-      "TEXT": "Library (Ex Libris)",
+      "TEXT": "Library (Shelfwise)",
       "TYPE": "SYSTEM",
       "Description": "Manage library resources",
       "Key Capabilities": "Cataloging; E-resource management",
       "Higher Education Domain": "Teaching & Learning",
       "Business Owner": "Library Services",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Ex Libris",
-      "Vendor": "Clarivate",
+      "Product": "Shelfwise",
+      "Vendor": "Bindery Labs",
       "Number of Users": 5000,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -463,15 +458,15 @@
     },
     {
       "ID": "PAY",
-      "TEXT": "Payroll (Workday)",
+      "TEXT": "Payroll (Ashcombe Payroll)",
       "TYPE": "SYSTEM",
       "Description": "Manage payroll and tax deductions",
       "Key Capabilities": "Payroll calculation; Tax contributions",
       "Higher Education Domain": "Enterprise Administration",
       "Business Owner": "Finance Department",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Workday",
-      "Vendor": "Workday",
+      "Product": "Ashcombe Payroll",
+      "Vendor": "Ashcombe",
       "Number of Users": 1000,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -490,15 +485,15 @@
     },
     {
       "ID": "RP",
-      "TEXT": "Research Proposals (Workday Grants)",
+      "TEXT": "Research Proposals (Ashcombe Grants)",
       "TYPE": "SYSTEM",
       "Description": "Support the submission,  management,  and tracking of research funding and contracts",
       "Key Capabilities": "Grant application workflow; Compliance checks; Award management; Contract tracking",
       "Higher Education Domain": "Research & Innovation",
       "Business Owner": "Research Administration",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Workday Grants",
-      "Vendor": "Workday",
+      "Product": "Ashcombe Grants",
+      "Vendor": "Ashcombe",
       "Number of Users": 500,
       "License Type": "Per User License",
       "Cost": "£***",
@@ -517,15 +512,15 @@
     },
     {
       "ID": "SETS",
-      "TEXT": "Stud Eval Teach Soft (Blue Explorance)",
+      "TEXT": "Stud Eval Teach Soft (Opinara)",
       "TYPE": "SYSTEM",
       "Description": "Collect and analyze student feedback on modules,  lecturers,  and teaching effectiveness",
       "Key Capabilities": "Feedback surveys; Data analysis & reporting; Action tracking; Quality enhancement",
       "Higher Education Domain": "Teaching & Learning",
       "Business Owner": "Academic Affairs",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Blue Explorance",
-      "Vendor": "Explorance",
+      "Product": "Opinara",
+      "Vendor": "Elmstead Analytics",
       "Number of Users": 4000,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -544,15 +539,15 @@
     },
     {
       "ID": "SIS",
-      "TEXT": "Student Records (Ellucian Banner)",
+      "TEXT": "Student Records (Registrum)",
       "TYPE": "SYSTEM",
       "Description": "Core SIS functionality to manage student data,  enrolment,  enrolment,  and awards",
       "Key Capabilities": "Enrolment & registration; Academic records; Grades & progression; Graduation & award management",
       "Higher Education Domain": "Student Lifecycle & Experience",
       "Business Owner": "Student Administration",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Ellucian Banner",
-      "Vendor": "Ellucian",
+      "Product": "Registrum",
+      "Vendor": "Calder Education",
       "Number of Users": 5000,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -571,15 +566,15 @@
     },
     {
       "ID": "TTB",
-      "TEXT": "Timetabling (Celcat Timetabler)",
+      "TEXT": "Timetabling (Chronoslot)",
       "TYPE": "SYSTEM",
       "Description": "Create and manage academic timetables for classes,  rooms,  and other resources",
       "Key Capabilities": "Schedule generation; Room allocation; Conflict resolution; Calendar integration",
       "Higher Education Domain": "Teaching & Learning",
       "Business Owner": "Academic Scheduling",
       "Technical Owner": "Enterprise Applications",
-      "Product": "Celcat Timetabler",
-      "Vendor": "Celcat",
+      "Product": "Chronoslot",
+      "Vendor": "Penrose Scheduling",
       "Number of Users": 300,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -598,14 +593,14 @@
     },
     {
       "ID": "VLE",
-      "TEXT": "Virtual Learning Env (Moodle)",
+      "TEXT": "Virtual Learning Env (Learnwell)",
       "TYPE": "SYSTEM",
       "Description": "Deliver and manage online learning content,  assessments,  and collaboration tools",
       "Key Capabilities": "Course content hosting; Online assessments; Discussion forums; Gradebook",
       "Higher Education Domain": "Teaching & Learning",
       "Business Owner": "Academic Registry",
       "Technical Owner": "Cloud Services",
-      "Product": "Moodle",
+      "Product": "Learnwell",
       "Vendor": "Open Source",
       "Number of Users": 8000,
       "License Type": "Open Source",
@@ -625,15 +620,15 @@
     },
     {
       "ID": "OIV",
-      "TEXT": "Online ID Verification (TrustID)",
+      "TEXT": "Online ID Verification (Provenid)",
       "TYPE": "SYSTEM",
       "Description": "Electronic identity verification service for student personal data and documents",
       "Key Capabilities": "Document scanning; ID matching; Fraud detection; Verification status updates",
       "Higher Education Domain": "Student Lifecycle & Experience",
       "Business Owner": "Student Administration",
       "Technical Owner": "Enterprise Applications",
-      "Product": "TrustID",
-      "Vendor": "TrustID",
+      "Product": "Provenid",
+      "Vendor": "Idwell",
       "Number of Users": 1000,
       "License Type": "Annual Subscription",
       "Cost": "£***",
@@ -665,8 +660,8 @@
       "Issues/Challenges": "Data duplication or missing fields from app forms",
       "Future Improvements/Plans": "Move to real-time API integration for immediate updates",
       "Data Entities Flowing": "Applicant personal details, chosen program, admission status, name, department, course assignment info",
-      "From": "Attendance Monitoring (SEAtS Analytics)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Attendance Monitoring (Attendra)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT002",
@@ -682,8 +677,8 @@
       "Issues/Challenges": "Inconsistent department codes between systems",
       "Future Improvements/Plans": "Implement data dictionary and automated data mapping",
       "Data Entities Flowing": "Staff ID, name, department, course assignment info, student IDs, payment status, amounts",
-      "From": "HR (Workday)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "HR (Ashcombe HR)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT003",
@@ -698,8 +693,8 @@
       "Issues/Challenges": "Overnight batch delay in updating student balances",
       "Future Improvements/Plans": "Transition to near real-time posting via web service",
       "Data Entities Flowing": "Invoice IDs, student IDs, payment status, amounts, student account, amount paid, timestamp",
-      "From": "Finance (SAP S/4HANA)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Finance (Ledgerine)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT004",
@@ -714,8 +709,8 @@
       "Issues/Challenges": "Payment confirmation lost if SIS endpoint is down",
       "Future Improvements/Plans": "Introduce message queue to buffer and retry transactions",
       "Data Entities Flowing": "Transaction ID, student account, amount paid, timestamp, course ID, grade/marks",
-      "From": "Payroll (Workday)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Payroll (Ashcombe Payroll)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT005",
@@ -730,8 +725,8 @@
       "Issues/Challenges": "Grade data mismatches or failed transfers",
       "Future Improvements/Plans": "Adopt standardized grade schema and validation checks",
       "Data Entities Flowing": "Student ID, course ID, grade/marks, class times, room numbers, instructor ID",
-      "From": "Virtual Learning Env (Moodle)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Virtual Learning Env (Learnwell)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT006",
@@ -746,8 +741,8 @@
       "Issues/Challenges": "Scheduling changes not reflected promptly in SIS",
       "Future Improvements/Plans": "Implement event-driven updates for immediate schedule changes",
       "Data Entities Flowing": "Course code, class times, room numbers, instructor ID, fine amount, hold flag",
-      "From": "Timetabling (Celcat Timetabler)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Timetabling (Chronoslot)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT007",
@@ -762,8 +757,8 @@
       "Issues/Challenges": "Delayed library hold updates affecting registration",
       "Future Improvements/Plans": "Integrate via API for instant hold clearing once fines paid",
       "Data Entities Flowing": "Student ID, fine amount, hold flag, dorm/residence ID, room number, occupancy status",
-      "From": "Library (Ex Libris)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Library (Shelfwise)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT008",
@@ -778,8 +773,8 @@
       "Issues/Challenges": "Different student ID references between systems",
       "Future Improvements/Plans": "Implement IAM integration for unified student IDs across systems",
       "Data Entities Flowing": "Student ID, dorm/residence ID, room number, occupancy status, document type, receipt status, doc reference ID",
-      "From": "Accomm & Conf Sys (Kinetic Solutions)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Accomm & Conf Sys (Roomvane)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT009",
@@ -795,8 +790,8 @@
       "Issues/Challenges": "Documents received but not flagged in SIS due to queue errors",
       "Future Improvements/Plans": "Add monitoring and retry logic for message processing",
       "Data Entities Flowing": "Student ID, document type, receipt status, doc reference ID, visa type, expiration date, visa status",
-      "From": "EDRMS (Microsoft SharePoint)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "EDRMS (Docuvane)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT010",
@@ -811,8 +806,8 @@
       "Issues/Challenges": "Lag in visa info could violate compliance if not updated",
       "Future Improvements/Plans": "Plan for real-time integration with government visa databases",
       "Data Entities Flowing": "Student ID, visa type, expiration date, visa status, titles, credit values, prerequisites",
-      "From": "Online ID Verification (TrustID)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Online ID Verification (Provenid)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT011",
@@ -827,8 +822,8 @@
       "Issues/Challenges": "Missing course attributes or mismatches in SIS fields",
       "Future Improvements/Plans": "Develop a unified curriculum repository or direct module in SIS",
       "Data Entities Flowing": "Course codes, titles, credit values, prerequisites, milestone achieved, date of completion",
-      "From": "Content Mgmt Systems (Drupal)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Content Mgmt Systems (Folioscape)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT012",
@@ -843,8 +838,8 @@
       "Issues/Challenges": "Research milestone updates may not sync if formats differ",
       "Future Improvements/Plans": "Switch to standardized API with JSON data format",
       "Data Entities Flowing": "Student ID, milestone achieved, date of completion, email, phone, address changes",
-      "From": "CRIS (Elsevier Pure)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "CRIS (Scholarion)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT013",
@@ -859,8 +854,8 @@
       "Issues/Challenges": "Conflicting updates if students change data in multiple systems",
       "Future Improvements/Plans": "Enable bi-directional sync or single system of truth for profile updates",
       "Data Entities Flowing": "Student ID, email, phone, address changes, risk score/alert type, timestamp",
-      "From": "CRM (Salesforce)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "CRM (Relatia CRM)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT014",
@@ -875,8 +870,8 @@
       "Issues/Challenges": "High volume of alerts could overwhelm SIS or be missed",
       "Future Improvements/Plans": "Incorporate filtering/thresholds and a dedicated alert handling service",
       "Data Entities Flowing": "Student ID, risk score/alert type, timestamp, selected course IDs, semester, enrollment status",
-      "From": "Stud Eval Teach Soft (Blue Explorance)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Stud Eval Teach Soft (Opinara)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT015",
@@ -892,8 +887,8 @@
       "Issues/Challenges": "Session timeouts or data loss during peak enrollment",
       "Future Improvements/Plans": "Scale system and use message queue to handle peak loads",
       "Data Entities Flowing": "Student ID, selected course IDs, semester, enrollment status, course IDs, roles",
-      "From": "Enterprise Web Portal (Liferay)",
-      "To": "Student Records (Ellucian Banner)"
+      "From": "Enterprise Web Portal (Portalis)",
+      "To": "Student Records (Registrum)"
     },
     {
       "ID": "INT016",
@@ -908,8 +903,8 @@
       "Issues/Challenges": "Enrollment updates lag or mismatches in course data",
       "Future Improvements/Plans": "Adopt standard integration (LTI); real-time sync",
       "Data Entities Flowing": "Student enrollments, course IDs, roles, course registrations, class sections",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Virtual Learning Env (Moodle)"
+      "From": "Student Records (Registrum)",
+      "To": "Virtual Learning Env (Learnwell)"
     },
     {
       "ID": "INT017",
@@ -924,8 +919,8 @@
       "Issues/Challenges": "Schedule updates delayed until next batch",
       "Future Improvements/Plans": "Implement API for instant timetable updates",
       "Data Entities Flowing": "Student IDs, course registrations, class sections, amounts, due dates",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Timetabling (Celcat Timetabler)"
+      "From": "Student Records (Registrum)",
+      "To": "Timetabling (Chronoslot)"
     },
     {
       "ID": "INT018",
@@ -940,8 +935,8 @@
       "Issues/Challenges": "Reconciliation needed if transactions fail; processing delay",
       "Future Improvements/Plans": "Real-time billing updates via web service",
       "Data Entities Flowing": "Student ID, charges, amounts, due dates, amount due",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Finance (SAP S/4HANA)"
+      "From": "Student Records (Registrum)",
+      "To": "Finance (Ledgerine)"
     },
     {
       "ID": "INT019",
@@ -956,8 +951,8 @@
       "Issues/Challenges": "Payment updates not instant in SIS without feedback",
       "Future Improvements/Plans": "Use webhooks for immediate payment confirmation in SIS",
       "Data Entities Flowing": "Invoice ID, student account, amount due, program, graduation date",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Payroll (Workday)"
+      "From": "Student Records (Registrum)",
+      "To": "Payroll (Ashcombe Payroll)"
     },
     {
       "ID": "INT020",
@@ -972,8 +967,8 @@
       "Issues/Challenges": "Data mapping differences (SIS vs CRM fields); duplicate records",
       "Future Improvements/Plans": "Event-driven updates on graduation; improved data mapping",
       "Data Entities Flowing": "Contact details, program, graduation date, role, status",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "CRM (Salesforce)"
+      "From": "Student Records (Registrum)",
+      "To": "CRM (Relatia CRM)"
     },
     {
       "ID": "INT021",
@@ -989,8 +984,8 @@
       "Issues/Challenges": "Missed or duplicate messages can affect account creation",
       "Future Improvements/Plans": "Direct API integration with IAM or confirmation feedback",
       "Data Entities Flowing": "Username, email, role, status, library ID",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Identity & Access Mgmt (Okta)"
+      "From": "Student Records (Registrum)",
+      "To": "Identity & Access Mgmt (Keystrand)"
     },
     {
       "ID": "INT022",
@@ -1005,8 +1000,8 @@
       "Issues/Challenges": "New students can’t use library until next day if delayed",
       "Future Improvements/Plans": "Real-time API sync for immediate activation",
       "Data Entities Flowing": "Student ID, enrollment status, library ID, financial records",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Library (Ex Libris)"
+      "From": "Student Records (Registrum)",
+      "To": "Library (Shelfwise)"
     },
     {
       "ID": "INT023",
@@ -1021,8 +1016,8 @@
       "Issues/Challenges": "Reporting data is stale until next day; large ETL loads",
       "Future Improvements/Plans": "Real-time data streaming to DW or data lake",
       "Data Entities Flowing": "Enrollment data, grades, financial records, personal data",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Data Warehouse (Snowflake)"
+      "From": "Student Records (Registrum)",
+      "To": "Data Warehouse (Strataform)"
     },
     {
       "ID": "INT024",
@@ -1037,8 +1032,8 @@
       "Issues/Challenges": "Large file transfers; ensure all records sent without error",
       "Future Improvements/Plans": "Automate batch for historical records; two-way verification",
       "Data Entities Flowing": "Transcript PDFs, enrollment records, personal data, ID, enrollment status",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "EDRMS (Microsoft SharePoint)"
+      "From": "Student Records (Registrum)",
+      "To": "EDRMS (Docuvane)"
     },
     {
       "ID": "INT025",
@@ -1053,8 +1048,8 @@
       "Issues/Challenges": "New students not visible to housing until sync runs",
       "Future Improvements/Plans": "API for instant housing updates",
       "Data Entities Flowing": "Student name, ID, enrollment status, dorm preference, schedule info",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Accomm & Conf Sys (Kinetic Solutions)"
+      "From": "Student Records (Registrum)",
+      "To": "Accomm & Conf Sys (Roomvane)"
     },
     {
       "ID": "INT026",
@@ -1069,8 +1064,8 @@
       "Issues/Challenges": "Roster changes mid-term may be missed until next sync",
       "Future Improvements/Plans": "Real-time event push for adds/drops",
       "Data Entities Flowing": "Course IDs, student IDs, schedule info, transcripts",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Attendance Monitoring (SEAtS Analytics)"
+      "From": "Student Records (Registrum)",
+      "To": "Attendance Monitoring (Attendra)"
     },
     {
       "ID": "INT027",
@@ -1085,8 +1080,8 @@
       "Issues/Challenges": "Interoperability issues with partner data formats; network reliability",
       "Future Improvements/Plans": "Include digital transcripts; extend to more partners",
       "Data Entities Flowing": "Student mobility data, learning agreements, transcripts, status (active/inactive)",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Enterprise Web Portal (Liferay)"
+      "From": "Student Records (Registrum)",
+      "To": "Enterprise Web Portal (Portalis)"
     },
     {
       "ID": "INT028",
@@ -1102,8 +1097,8 @@
       "Issues/Challenges": "Missed notifications could leave student without access",
       "Future Improvements/Plans": "Add retry/confirmation for webhooks; integrate with IAM",
       "Data Entities Flowing": "Student ID, access permissions, status (active/inactive), project title",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Estates (Planon)"
+      "From": "Student Records (Registrum)",
+      "To": "Estates (Estatica)"
     },
     {
       "ID": "INT029",
@@ -1118,8 +1113,8 @@
       "Issues/Challenges": "Complex data mapping; possible duplicate records",
       "Future Improvements/Plans": "Use standard researcher IDs (ORCID); increase sync frequency",
       "Data Entities Flowing": "Student researcher details, supervisor, project title, attendance flag",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "CRIS (Elsevier Pure)"
+      "From": "Student Records (Registrum)",
+      "To": "CRIS (Scholarion)"
     },
     {
       "ID": "INT030",
@@ -1134,8 +1129,8 @@
       "Issues/Challenges": "Strict compliance deadlines; errors can lead to legal issues",
       "Future Improvements/Plans": "Automate acknowledgments from govt system; real-time monitoring",
       "Data Entities Flowing": "Student visa info, enrollment status, attendance flag",
-      "From": "Student Records (Ellucian Banner)",
-      "To": "Online ID Verification (TrustID)"
+      "From": "Student Records (Registrum)",
+      "To": "Online ID Verification (Provenid)"
     }
   ]
 }

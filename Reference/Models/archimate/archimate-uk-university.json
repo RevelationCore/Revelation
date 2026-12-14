@@ -1,0 +1,4943 @@
+{
+  "model": {
+    "TITLE": {
+      "value": "UK University — Enterprise Architecture"
+    },
+    "AUTHOR": {
+      "value": "Revelation reference models"
+    },
+    "MODELTYPE": {
+      "value": "ARCHIMATE",
+      "inputType": "select",
+      "refData": "MODELTYPE"
+    },
+    "LAYOUT": {
+      "value": "Drag&Drop",
+      "inputType": "select",
+      "refData": "LAYOUTTYPE"
+    },
+    "DESCRIPTION": {
+      "value": "Detailed illustrative architecture for a fictional England-based UK university. Shared definitions support 15 scoped ArchiMate viewpoints plus a whole-model view. All view geometry is intentionally omitted for automatic layout. Regulatory and funding arrangements vary across the UK; this is a reference architecture, not an institutional compliance statement.",
+      "inputType": "textarea"
+    },
+    "SCOPE": {
+      "value": "Education, student support, research, professional services, digital and data, infrastructure and transformation"
+    },
+    "ASSUMPTIONS": {
+      "value": "Illustrative logical architecture; products and sourcing are unspecified. Programme regulations, assessment arrangements, service ownership and regulatory applicability require local tailoring. No personal data or live institutional facts."
+    },
+    "SOURCES": {
+      "value": "https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing ; https://www.oiahe.org.uk/resources-and-publications/good-practice-framework/ ; https://www.hesa.ac.uk/support/help-guidance-tools ; https://www.ukri.org/manage-your-award/"
+    }
+  },
+  "systems": [
+    {
+      "ID": "UNI",
+      "TEXT": "University",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Fictional comprehensive university based in England, with regional, national and international partnerships.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "COUNCIL",
+      "TEXT": "Governing Council",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Oversight of institutional strategy, sustainability, risk and stewardship.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "SENATE",
+      "TEXT": "Academic Senate",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Oversight of academic standards, programme quality and academic regulations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "EXEC",
+      "TEXT": "University Executive",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Accountable for delivery of strategy and coordinated institutional operations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "STUDENTS",
+      "TEXT": "Students and applicants",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Learners across undergraduate, taught postgraduate, research and continuing education provision.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "STUDENT_VOICE",
+      "TEXT": "Student interests and representation",
+      "TYPE": "ARCHI_STAKEHOLDER",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Represents student interests in institutional strategy, access, education and support.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "STAFF",
+      "TEXT": "Academic and professional staff",
+      "TYPE": "ARCHI_STAKEHOLDER",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Staff delivering education, research and enabling services.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "COMMUNITY",
+      "TEXT": "Regional communities and employers",
+      "TYPE": "ARCHI_STAKEHOLDER",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Partners and beneficiaries of skills, research and civic engagement.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_ACCESS",
+      "TEXT": "Unequal access and outcomes",
+      "TYPE": "ARCHI_DRIVER",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Variation in participation, continuation and attainment informs institutional priorities.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "DRV_FINANCE",
+      "TEXT": "Financial sustainability pressure",
+      "TYPE": "ARCHI_DRIVER",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Funding, demand, costs and estate commitments require sustainable planning.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_DIGITAL",
+      "TEXT": "Digital and cyber expectations",
+      "TYPE": "ARCHI_DRIVER",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Students and staff depend on accessible, reliable and secure digital services.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "G_SUCCESS",
+      "TEXT": "Inclusive student success",
+      "TYPE": "ARCHI_GOAL",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Support participation, progression, achievement and graduate outcomes.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "G_RESEARCH",
+      "TEXT": "Responsible research and innovation",
+      "TYPE": "ARCHI_GOAL",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Deliver rigorous research with demonstrable scholarly, societal and economic benefit.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "G_RESILIENT",
+      "TEXT": "Sustainable and resilient institution",
+      "TYPE": "ARCHI_GOAL",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Maintain reliable operations, financial resilience and a lower environmental footprint.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "O_SUCCESS",
+      "TEXT": "Improved continuation and attainment",
+      "TYPE": "ARCHI_OUTCOME",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Illustrative intended outcome measured through institutionally agreed indicators.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "O_IMPACT",
+      "TEXT": "Research and civic impact",
+      "TYPE": "ARCHI_OUTCOME",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Illustrative intended outcome covering research outputs, partnerships and public benefit.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "P_ACCESS",
+      "TEXT": "Accessibility by design",
+      "TYPE": "ARCHI_PRINCIPLE",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Design learning, assessment and digital services for diverse needs from the outset.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "P_DATA",
+      "TEXT": "Authoritative data with stewardship",
+      "TYPE": "ARCHI_PRINCIPLE",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Named owners and governed definitions underpin trusted operational and analytical data.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "P_SECURE",
+      "TEXT": "Security and privacy by design",
+      "TYPE": "ARCHI_PRINCIPLE",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Build proportionate security, privacy and resilience into services and change.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "CAP_EDU",
+      "TEXT": "Education lifecycle capability",
+      "TYPE": "ARCHI_CAPABILITY",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Coordinate recruitment, teaching, assessment, progression and awards.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "CAP_SUPPORT",
+      "TEXT": "Student support capability",
+      "TYPE": "ARCHI_CAPABILITY",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Coordinate disability support, wellbeing, advice and engagement interventions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "CAP_RESEARCH",
+      "TEXT": "Research lifecycle capability",
+      "TYPE": "ARCHI_CAPABILITY",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Support proposals, awards, responsible research, outputs and impact.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "CAP_DIGITAL",
+      "TEXT": "Digital and data capability",
+      "TYPE": "ARCHI_CAPABILITY",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Provide dependable platforms, integration, identity, information and insight.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "CAP_OPERATIONS",
+      "TEXT": "Institutional operations capability",
+      "TYPE": "ARCHI_CAPABILITY",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "Operate finance, people, procurement, estates and governance.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "VS_EDU",
+      "TEXT": "Applicant to graduate value stream",
+      "TYPE": "ARCHI_VALUE_STREAM",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "End-to-end learner value across entry, study, support, qualification and transition to employment.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "VS_RESEARCH",
+      "TEXT": "Idea to impact value stream",
+      "TYPE": "ARCHI_VALUE_STREAM",
+      "Domain": "Strategy and governance",
+      "Owner": "University Executive",
+      "Description": "End-to-end research value across discovery, funding, delivery, dissemination and impact.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "FACULTIES",
+      "TEXT": "Faculties and schools",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Academic organisational units responsible for disciplines, programmes and research.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "REGISTRY",
+      "TEXT": "Academic Registry",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Coordinates student records, academic regulations, progression, awards and returns.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "ADMISSIONS",
+      "TEXT": "Admissions and recruitment",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Responsible for applicant engagement, selection, offers and confirmation.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TEACHERS",
+      "TEXT": "Programme and module teams",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Responsible for curriculum, teaching, feedback and academic support.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "ASSESSORS",
+      "TEXT": "Assessment boards and examiners",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Apply approved regulations to assessment, progression and awards with external scrutiny.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "SUPPORT",
+      "TEXT": "Student support team",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Coordinates disability, wellbeing, advice and support referrals.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "RESEARCH_OFFICE",
+      "TEXT": "Research and innovation office",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Provides research development, grants administration and innovation support.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "PI",
+      "TEXT": "Principal investigators and supervisors",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Lead research delivery and postgraduate researcher supervision.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "LIBRARY",
+      "TEXT": "Library and learning resources",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Provides discovery, scholarly resources, information literacy and repository support.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "IT",
+      "TEXT": "Digital and IT services",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Operates platforms, integration, infrastructure and technology support.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "DPO",
+      "TEXT": "Data governance and privacy office",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Coordinates data stewardship, privacy advice and information governance.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "FINANCE",
+      "TEXT": "Finance and procurement",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Responsible for planning, transactions, purchasing and financial control.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "HR",
+      "TEXT": "People and organisational development",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Responsible for employment, payroll inputs, development and workforce planning.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "ESTATES",
+      "TEXT": "Estates and facilities",
+      "TYPE": "ARCHI_BUSINESS_ROLE",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Manages spaces, maintenance, safety, energy and campus services.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "SU",
+      "TEXT": "Students' Union",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "Independent representation, advice and participation in university governance.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "UCAS",
+      "TEXT": "UCAS",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "External undergraduate admissions service, including applications and Clearing.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "SLC",
+      "TEXT": "Student Loans Company",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "External student finance partner for applicable funded students.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "HESA",
+      "TEXT": "HESA / Jisc",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "External sector data collection and data services partner.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "OFS",
+      "TEXT": "Office for Students",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "English higher education regulator; replace for a different UK jurisdiction.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "UKRI",
+      "TEXT": "UKRI and research funders",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "External providers of research funding with award and reporting conditions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "PSRB",
+      "TEXT": "Professional and statutory bodies",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "External course accreditation and professional standards partners where applicable.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "EMPLOYERS",
+      "TEXT": "Employers and placement partners",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "External partners for placements, employability, research and knowledge exchange.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "OIA",
+      "TEXT": "Office of the Independent Adjudicator",
+      "TYPE": "ARCHI_BUSINESS_ACTOR",
+      "Domain": "Organisation and partners",
+      "Owner": "University Secretary",
+      "Description": "External review of eligible student complaints in England and Wales after institutional procedures.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_RECRUIT",
+      "TEXT": "Recruitment and widening participation",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Engage prospective students, deliver outreach and provide accessible course information.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_APPLY",
+      "TEXT": "Receive and evaluate applications",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Handle UCAS and direct routes, qualifications, contextual information and academic selection.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_OFFER",
+      "TEXT": "Offer and applicant decisions",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Issue conditions, record replies and communicate decisions through the applicable route.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_CONFIRM",
+      "TEXT": "Confirmation and Clearing",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Match outcomes against offers and manage eligible alternative places and Clearing enquiries.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_ONBOARD",
+      "TEXT": "Registration and induction",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Establish the student engagement, verify entry requirements and orient the student to study.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_INTL",
+      "TEXT": "International student sponsorship support",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Coordinate specialist sponsorship, document and engagement checks under applicable policy.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "S_ADMISSION",
+      "TEXT": "Admissions service",
+      "TYPE": "ARCHI_BUSINESS_SERVICE",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Provides a managed route from enquiry through admission and registration.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_APPLICATION",
+      "TEXT": "Application and offer record",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Applicant identity, programme choices, qualifications, offers and replies.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_STUDENT",
+      "TEXT": "Student engagement record",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Authoritative identity, course engagement, registration, status and outcome data.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_CRM",
+      "TEXT": "Recruitment and admissions CRM",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Manages enquiries, outreach, applications and applicant communications.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_SRS",
+      "TEXT": "Student records platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Authoritative registration, curriculum enrolment, progression and award administration.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "I_APPLICANT",
+      "TEXT": "Applicant portal",
+      "TYPE": "ARCHI_APPLICATION_INTERFACE",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Accessible applicant entry point for enquiries, documents, decisions and communications.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_ADMISSIONS",
+      "TEXT": "Application processing service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Validates and exchanges applications, decisions and registration handovers.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_ADMISSIONS",
+      "TEXT": "Application workflow function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Recruitment and admissions",
+      "Owner": "Admissions and Registry",
+      "Description": "Orchestrates application checks, tasks, decisions and applicant notifications.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_DESIGN",
+      "TEXT": "Programme approval and review",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Approve curriculum, learning outcomes, assessment strategies and periodic review.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_TIMETABLE",
+      "TEXT": "Module enrolment and timetabling",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Allocate modules, cohorts, teaching activities, staff and suitable spaces.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_TEACH",
+      "TEXT": "Teaching and supervised learning",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Deliver lectures, seminars, tutorials, independent study and feedback.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_LABS",
+      "TEXT": "Laboratories and practical learning",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Coordinate practical teaching, equipment, safety and accessible participation.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_PLACEMENT",
+      "TEXT": "Placements and work-based learning",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Agree learning opportunities, partner responsibilities, supervision and assessment.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_COURSEWORK",
+      "TEXT": "Coursework and project assessment",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Publish briefs, accept submissions, mark, moderate and return feedback.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_EXAMS",
+      "TEXT": "Examinations and timed assessments",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Schedule and deliver examinations with approved arrangements and secure handling.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_PRACTICAL",
+      "TEXT": "Practical and oral assessment",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Assess laboratory, performance, clinical or oral outcomes using appropriate evidence.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_BOARD",
+      "TEXT": "Progression and award boards",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Consider moderated results and authorised decisions under programme regulations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_REASSESS",
+      "TEXT": "Reassessment and deferred assessment",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Schedule approved further or deferred attempts with the correct attempt status and conditions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_GRADUATE",
+      "TEXT": "Award certification and graduation",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Confirm eligible awards, issue records and coordinate graduation.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_INTEGRITY",
+      "TEXT": "Academic integrity casework",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Handle suspected misconduct through a fair process distinct from additional consideration.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "S_EDUCATION",
+      "TEXT": "Education and assessment service",
+      "TYPE": "ARCHI_BUSINESS_SERVICE",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Provides learning, assessment, feedback and recognised qualifications.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_CURRICULUM",
+      "TEXT": "Programme and module catalogue",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Approved structures, credits, learning outcomes, delivery and assessment patterns.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_RESULTS",
+      "TEXT": "Assessment and award record",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Submissions, marks, moderation, attempt status, decisions and awards.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_LEARNING",
+      "TEXT": "Learning content and activities",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Teaching resources, activities, feedback and accessible learning materials.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_VLE",
+      "TEXT": "Virtual learning environment",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Delivers learning resources, activities, submissions and feedback.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_ASSESS",
+      "TEXT": "Assessment and examination platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Supports secure exams, marking, moderation and assessment administration.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_TIMETABLE",
+      "TEXT": "Timetabling and space booking",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Coordinates teaching schedules, resources and suitable spaces.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_LIBRARY",
+      "TEXT": "Library discovery and resource platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Provides resource discovery, electronic access, circulation and reading lists.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_PLACEMENT",
+      "TEXT": "Placement management platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Coordinates partners, placement opportunities, records and supervision.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_LEARNING",
+      "TEXT": "Digital learning service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Provides authorised access to learning activities, materials and assessment tasks.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_ASSESS",
+      "TEXT": "Assessment administration service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Publishes assessments, captures outcomes and exchanges marks and arrangements.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_LEARNING",
+      "TEXT": "Learning activity delivery function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Publishes content and manages activity, submission and feedback workflows.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_ASSESS",
+      "TEXT": "Assessment workflow function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Education and assessment",
+      "Owner": "Academic Registry and Faculties",
+      "Description": "Coordinates exam sessions, marking, moderation and result transfer.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_ADJUST",
+      "TEXT": "Agree and implement reasonable adjustments",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Assess individual barriers, agree support plans and communicate relevant arrangements to delivery teams.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_EC",
+      "TEXT": "Additional consideration / EC casework",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Consider unexpected circumstances and communicate authorised extensions, deferrals or other outcomes without automatically increasing marks.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_APPEAL",
+      "TEXT": "Academic appeals and complaints",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Review concerns under published grounds, with appropriate independence and external signposting.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_WELLBEING",
+      "TEXT": "Wellbeing and safeguarding support",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Triage support needs, manage consent and make proportionate specialist referrals.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_ENGAGE",
+      "TEXT": "Engagement and continuation support",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Interpret engagement indicators with human oversight and offer timely support.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_CAREERS",
+      "TEXT": "Careers and graduate transitions",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Support career planning, employment opportunities, enterprise and alumni transition.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_ACCOM",
+      "TEXT": "Accommodation and residential services",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Manage applications, allocations, residential support and accommodation operations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "S_SUPPORT",
+      "TEXT": "Student advice and support service",
+      "TYPE": "ARCHI_BUSINESS_SERVICE",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Provides accessible advice, adjustments, wellbeing support and referral routes.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_SUPPORT",
+      "TEXT": "Support and adjustment plan",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Access-controlled agreed adjustments and operational instructions; restrict underlying sensitive evidence.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_EC",
+      "TEXT": "Additional consideration case record",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Restricted evidence, decisions, communications and review history for EC cases.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_CASE",
+      "TEXT": "Student support case record",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Restricted casework, referrals and relevant consent or disclosure records.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_CASE",
+      "TEXT": "Student case management platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Coordinates support, EC, complaints and referrals with role-based access.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_ENGAGE",
+      "TEXT": "Engagement and retention platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Combines proportionate engagement signals with staff-led support workflows.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_CAREERS",
+      "TEXT": "Careers and alumni platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Manages careers activity, opportunities, alumni engagement and relationships.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_HOUSING",
+      "TEXT": "Accommodation platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Manages residence applications, allocations and operational records.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_CASE",
+      "TEXT": "Student casework service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Routes restricted cases and shares authorised decisions and support instructions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_CASE",
+      "TEXT": "Case triage and decision function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Manages intake, permissions, workflow, decisions and audit history.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "I_STUDENT",
+      "TEXT": "Student self-service portal",
+      "TYPE": "ARCHI_APPLICATION_INTERFACE",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Accessible entry point to registration, timetable, learning, support and results.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "REQ_ADJUST",
+      "TEXT": "Deliver agreed assessment arrangements",
+      "TYPE": "ARCHI_REQUIREMENT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Operational plans must reach coursework, exam, practical and placement delivery teams in time.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "REQ_EC",
+      "TEXT": "Separate EC and academic judgement",
+      "TYPE": "ARCHI_REQUIREMENT",
+      "Domain": "Student support and success",
+      "Owner": "Student Services",
+      "Description": "Record circumstance decisions separately from marking, progression and appeal decisions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_PROPOSE",
+      "TEXT": "Research development and costing",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Develop proposals, cost resources, obtain approvals and submit to relevant funders.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_ETHICS",
+      "TEXT": "Ethics and research governance review",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Review proposed research, approvals, risks, consent and governance before relevant activity.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_AWARD",
+      "TEXT": "Award setup and grant management",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Accept awards, establish budgets and controls, monitor delivery and manage changes.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_RESEARCH",
+      "TEXT": "Research and postgraduate supervision",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Deliver research, manage research data and supervise postgraduate researchers.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_PUBLISH",
+      "TEXT": "Publish and preserve research outputs",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Deposit outputs and data with appropriate access, licensing, retention and metadata.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_IMPACT",
+      "TEXT": "Impact, knowledge exchange and reporting",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Manage partnerships, intellectual property, impact evidence and funder outcome reporting.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "S_RESEARCH",
+      "TEXT": "Research enablement service",
+      "TYPE": "ARCHI_BUSINESS_SERVICE",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Supports responsible research from proposal through outputs, reporting and impact.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_PROPOSAL",
+      "TEXT": "Proposal and grant record",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Applications, approvals, awards, budgets, expenditure and change records.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_ETHICS",
+      "TEXT": "Ethics and consent record",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Restricted approvals, conditions, participant information and relevant consent evidence.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_RESEARCH",
+      "TEXT": "Research datasets",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Governed research data with sensitivity, ownership, access and retention requirements.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_OUTPUT",
+      "TEXT": "Research outputs and impact evidence",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Publications, datasets, intellectual property and attributable impact evidence.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_CRIS",
+      "TEXT": "Research information and grants platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Tracks proposals, awards, researcher profiles, outputs and impact.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_ETHICS",
+      "TEXT": "Research ethics workflow platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Supports review, approval, conditions and amendments with audit trails.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_REPO",
+      "TEXT": "Institutional repository",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Preserves and disseminates research outputs and eligible datasets.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_RESEARCH",
+      "TEXT": "Research administration service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Provides governed proposal, award, output and reporting workflows.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_RESEARCH",
+      "TEXT": "Research administration function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Research and innovation",
+      "Owner": "Research and Innovation Office",
+      "Description": "Manages grants and research information workflows and exchanges.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_PLAN",
+      "TEXT": "Planning, budgeting and performance",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Set resource plans, budgets and performance measures with scenario analysis.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_FEES",
+      "TEXT": "Tuition fees and student funding",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Manage fee liability, scholarships, funded-student confirmations and collections.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_PROCURE",
+      "TEXT": "Procure to pay",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Select suppliers, approve purchases, receive goods and services and settle invoices.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_PEOPLE",
+      "TEXT": "Recruit to retire",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Manage recruitment, employment, development, payroll inputs and leavers.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_ESTATE",
+      "TEXT": "Maintain safe and sustainable campuses",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Plan maintenance, manage space, assess safety and monitor energy and emissions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_RETURNS",
+      "TEXT": "Statutory and regulatory reporting",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Prepare, reconcile, assure and submit applicable sector and regulatory returns.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_QUALITY",
+      "TEXT": "Academic quality assurance",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Monitor provision, student feedback, external review and enhancement actions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "S_OPERATIONS",
+      "TEXT": "Institutional operations service",
+      "TYPE": "ARCHI_BUSINESS_SERVICE",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Provides controlled financial, people, procurement, estates and reporting support.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_FINANCE",
+      "TEXT": "Finance and supplier records",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Budgets, ledgers, purchases, invoices, suppliers and controls.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_PEOPLE",
+      "TEXT": "Workforce and payroll records",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Restricted employment, payroll, development and organisation records.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_ESTATE",
+      "TEXT": "Estate, space and energy records",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Assets, spaces, maintenance, safety inspections and energy consumption.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_RETURN",
+      "TEXT": "Assured reporting dataset",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Versioned and reconciled submission data with definitions, ownership and sign-off.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_ERP",
+      "TEXT": "Finance and procurement ERP",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Manages financial planning, transactions, suppliers and purchasing.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_HR",
+      "TEXT": "HR and payroll platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Manages employment, organisation, payroll and staff self-service.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_ESTATE",
+      "TEXT": "Estates and facilities platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Manages space, assets, maintenance and energy operations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_OPERATIONS",
+      "TEXT": "Corporate administration service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Provides controlled transactions and information for corporate operations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_OPERATIONS",
+      "TEXT": "Corporate transaction function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Institutional operations",
+      "Owner": "Chief Operating Officer",
+      "Description": "Processes finance, procurement, people and estate transactions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_INTEGRATION",
+      "TEXT": "Integration and API platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Provides governed APIs, messaging, transformation and monitoring across institutional platforms.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_IDENTITY",
+      "TEXT": "Identity and access platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Coordinates identities, authentication, account lifecycle and access controls.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_ANALYTICS",
+      "TEXT": "Data and analytics platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Provides governed reporting, data quality, lineage and analytical products.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "A_ITSM",
+      "TEXT": "IT service management platform",
+      "TYPE": "ARCHI_APPLICATION_COMPONENT",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Manages incidents, requests, problems, changes and service ownership.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_INTEGRATE",
+      "TEXT": "Integration service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Exposes reliable system-to-system exchanges and monitored event delivery.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_IDENTITY",
+      "TEXT": "Identity and access service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Provides authentication and authorised access to institutional services.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AS_INSIGHT",
+      "TEXT": "Trusted information service",
+      "TYPE": "ARCHI_APPLICATION_SERVICE",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Provides governed definitions, reporting products and data quality results.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_INTEGRATE",
+      "TEXT": "API and event mediation function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Validates contracts, transforms payloads and handles retries and integration exceptions.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_IDENTITY",
+      "TEXT": "Identity lifecycle function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Provisions and removes access from authoritative student and staff events.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "AF_INSIGHT",
+      "TEXT": "Data quality and reporting function",
+      "TYPE": "ARCHI_APPLICATION_FUNCTION",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Ingests, reconciles, transforms and publishes governed data products.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_IDENTITY",
+      "TEXT": "Identity and entitlement record",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Institutional identifiers, affiliations, entitlements and account lifecycle events.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "D_CATALOGUE",
+      "TEXT": "Data catalogue and lineage",
+      "TYPE": "ARCHI_DATA_OBJECT",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Definitions, ownership, classification, provenance and quality rules.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_DATA",
+      "TEXT": "Data stewardship and privacy management",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Define data ownership, access, retention, sharing and privacy assessment arrangements.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "B_SECURITY",
+      "TEXT": "Security monitoring and incident response",
+      "TYPE": "ARCHI_BUSINESS_PROCESS",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Detect, assess, contain and recover from cyber events with coordinated communications.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "REQ_PRIVACY",
+      "TEXT": "Protect sensitive student and research data",
+      "TYPE": "ARCHI_REQUIREMENT",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Apply purpose-specific access, data minimisation and proportionate retention to sensitive information.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "REQ_RECOVERY",
+      "TEXT": "Test service recovery and continuity",
+      "TYPE": "ARCHI_REQUIREMENT",
+      "Domain": "Digital services and information governance",
+      "Owner": "Chief Information Officer",
+      "Description": "Agree service recovery needs and verify restoration and continuity arrangements.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "T_CLOUD",
+      "TEXT": "Managed cloud tenancy",
+      "TYPE": "ARCHI_TECH_NODE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Logical hosting environment for contracted cloud workloads with clear responsibility boundaries.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "T_CAMPUS",
+      "TEXT": "Campus compute platform",
+      "TYPE": "ARCHI_TECH_NODE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "On-premises or managed compute supporting workloads with local requirements.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "T_HPC",
+      "TEXT": "Research computing cluster",
+      "TYPE": "ARCHI_TECH_NODE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Specialist computing capacity for authorised research workloads.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "T_DEVICE",
+      "TEXT": "Managed staff and student endpoints",
+      "TYPE": "ARCHI_TECH_DEVICE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Managed laptops, desktops and shared teaching devices.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "T_RUNTIME",
+      "TEXT": "Managed application runtime",
+      "TYPE": "ARCHI_SYSTEM_SOFTWARE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Supported operating systems, container platforms and application runtime services.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "T_DB",
+      "TEXT": "Managed database service software",
+      "TYPE": "ARCHI_SYSTEM_SOFTWARE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Supported database engines with controlled access, backup and monitoring.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "T_NETWORK",
+      "TEXT": "Campus and research network",
+      "TYPE": "ARCHI_COMMUNICATION_NETWORK",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Campus wired and wireless connectivity and research-network interconnection.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "T_BACKUP",
+      "TEXT": "Isolated backup and recovery platform",
+      "TYPE": "ARCHI_TECH_NODE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Separated recovery capability with tested restoration procedures.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TS_HOST",
+      "TEXT": "Managed hosting service",
+      "TYPE": "ARCHI_TECH_SERVICE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Provides monitored application hosting and platform operations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TS_CONNECT",
+      "TEXT": "Network connectivity service",
+      "TYPE": "ARCHI_TECH_SERVICE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Provides campus, remote and research connectivity.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TS_RECOVER",
+      "TEXT": "Backup and recovery service",
+      "TYPE": "ARCHI_TECH_SERVICE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Provides protected backup, restoration and recovery support.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TS_COMPUTE",
+      "TEXT": "Research compute service",
+      "TYPE": "ARCHI_TECH_SERVICE",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Provides scheduled and governed research compute capacity.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TF_HOST",
+      "TEXT": "Platform operations function",
+      "TYPE": "ARCHI_TECH_FUNCTION",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Maintains runtime, capacity, patching, monitoring and database operations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TF_CONNECT",
+      "TEXT": "Network operations function",
+      "TYPE": "ARCHI_TECH_FUNCTION",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Operates campus connectivity, segmentation and remote access.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TF_RECOVER",
+      "TEXT": "Backup and restoration function",
+      "TYPE": "ARCHI_TECH_FUNCTION",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Runs protected backups, recovery validation and restore workflows.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "TF_COMPUTE",
+      "TEXT": "Research compute scheduling function",
+      "TYPE": "ARCHI_TECH_FUNCTION",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Schedules specialist jobs and manages research compute allocations.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "ART_SRS",
+      "TEXT": "Student records deployment artifact",
+      "TYPE": "ARCHI_ARTIFACT",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Deployable package or managed-service deployment specification for student records.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "ART_VLE",
+      "TEXT": "Learning platform deployment artifact",
+      "TYPE": "ARCHI_ARTIFACT",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Deployable package or managed-service deployment specification for the VLE.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "CAMPUS",
+      "TEXT": "Teaching and research campus",
+      "TYPE": "ARCHI_LOCATION",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Illustrative campus location bringing together learning, research and student services.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "FAC_TEACH",
+      "TEXT": "Accessible teaching facilities",
+      "TYPE": "ARCHI_FACILITY",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Lecture, seminar and study spaces with appropriate access and teaching facilities.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "FAC_LAB",
+      "TEXT": "Specialist laboratories",
+      "TYPE": "ARCHI_FACILITY",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Discipline-specific laboratories with controlled access and safety arrangements.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "EQUIP",
+      "TEXT": "Laboratory and research equipment",
+      "TYPE": "ARCHI_EQUIPMENT",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Specialist equipment maintained and operated by appropriately trained staff.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "MATERIAL",
+      "TEXT": "Laboratory materials",
+      "TYPE": "ARCHI_MATERIAL",
+      "Domain": "Technology and physical campus",
+      "Owner": "Digital Services and Estates",
+      "Description": "Materials managed with suitable procurement, storage, safety and disposal controls.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "PL_BASE",
+      "TEXT": "Current fragmented service landscape",
+      "TYPE": "ARCHI_PLATEAU",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Illustrative baseline with disconnected processes, duplicate data and uneven digital experiences.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "GAP_DATA",
+      "TEXT": "Fragmented identity and student data",
+      "TYPE": "ARCHI_GAP",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Difference between fragmented records and governed authoritative identity and student information.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "GAP_SUPPORT",
+      "TEXT": "Inconsistent accessible support journeys",
+      "TYPE": "ARCHI_GAP",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Difference between disconnected support workflows and consistent accessible end-to-end delivery.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "CA_TRANSFORM",
+      "TEXT": "Integrated student and data transformation",
+      "TYPE": "ARCHI_COURSE_OF_ACTION",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Sequence service redesign, data foundations, integration and accessible digital journeys.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "WP_DATA",
+      "TEXT": "Establish data and identity foundations",
+      "TYPE": "ARCHI_WORK_PACKAGE",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Agree stewardship, definitions, identity lifecycle and integration contracts.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "WP_STUDENT",
+      "TEXT": "Modernise the student service journey",
+      "TYPE": "ARCHI_WORK_PACKAGE",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Redesign admissions, records, self-service and service handovers.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "WP_SUPPORT",
+      "TEXT": "Improve accessible learning and support",
+      "TYPE": "ARCHI_WORK_PACKAGE",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Coordinate support plans, assessment arrangements and casework across delivery teams.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "WP_RESILIENCE",
+      "TEXT": "Strengthen digital resilience",
+      "TYPE": "ARCHI_WORK_PACKAGE",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Improve recovery, monitoring, access controls and operational readiness.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "DEL_DATA",
+      "TEXT": "Governed data and identity baseline",
+      "TYPE": "ARCHI_DELIVERABLE",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Agreed ownership, definitions, quality rules and identity lifecycle design.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "DEL_STUDENT",
+      "TEXT": "Integrated student service release",
+      "TYPE": "ARCHI_DELIVERABLE",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Accepted service release with integrated handovers and usable student interfaces.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "DEL_SUPPORT",
+      "TEXT": "Accessible support operating model",
+      "TYPE": "ARCHI_DELIVERABLE",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Agreed workflows, responsibilities, permissions and delivery assurance for support arrangements.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "DEL_RECOVERY",
+      "TEXT": "Tested recovery capability",
+      "TYPE": "ARCHI_DELIVERABLE",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Accepted recovery procedures, exercises and evidence against agreed service needs.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "PL_TARGET",
+      "TEXT": "Integrated and resilient service landscape",
+      "TYPE": "ARCHI_PLATEAU",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Illustrative target with governed data, coordinated support and dependable digital services.",
+      "Status": "Illustrative baseline"
+    },
+    {
+      "ID": "EV_READY",
+      "TEXT": "Operational readiness accepted",
+      "TYPE": "ARCHI_IMPLEMENTATION_EVENT",
+      "Domain": "Implementation and migration",
+      "Owner": "Transformation Portfolio Office",
+      "Description": "Formal acceptance of service ownership, support, training, controls and migration readiness.",
+      "Status": "Illustrative baseline"
+    }
+  ],
+  "interactions": [
+    {
+      "ID": "R001",
+      "FROMID": "UNI",
+      "TOID": "COUNCIL",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "undertakes governance role"
+    },
+    {
+      "ID": "R002",
+      "FROMID": "UNI",
+      "TOID": "SENATE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "undertakes governance role"
+    },
+    {
+      "ID": "R003",
+      "FROMID": "UNI",
+      "TOID": "EXEC",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "undertakes governance role"
+    },
+    {
+      "ID": "R004",
+      "FROMID": "UNI",
+      "TOID": "FACULTIES",
+      "TYPE": "COMPOSITION",
+      "TEXT": "comprises"
+    },
+    {
+      "ID": "R005",
+      "FROMID": "UNI",
+      "TOID": "REGISTRY",
+      "TYPE": "COMPOSITION",
+      "TEXT": "comprises"
+    },
+    {
+      "ID": "R006",
+      "FROMID": "REGISTRY",
+      "TOID": "ADMISSIONS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "coordinates responsibility"
+    },
+    {
+      "ID": "R007",
+      "FROMID": "REGISTRY",
+      "TOID": "ASSESSORS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "coordinates responsibility"
+    },
+    {
+      "ID": "R008",
+      "FROMID": "FACULTIES",
+      "TOID": "TEACHERS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides programme teams"
+    },
+    {
+      "ID": "R009",
+      "FROMID": "FACULTIES",
+      "TOID": "PI",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides research leadership"
+    },
+    {
+      "ID": "R010",
+      "FROMID": "UNI",
+      "TOID": "SUPPORT",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides institutional role"
+    },
+    {
+      "ID": "R011",
+      "FROMID": "UNI",
+      "TOID": "RESEARCH_OFFICE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides institutional role"
+    },
+    {
+      "ID": "R012",
+      "FROMID": "UNI",
+      "TOID": "LIBRARY",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides institutional role"
+    },
+    {
+      "ID": "R013",
+      "FROMID": "UNI",
+      "TOID": "IT",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides institutional role"
+    },
+    {
+      "ID": "R014",
+      "FROMID": "UNI",
+      "TOID": "DPO",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides institutional role"
+    },
+    {
+      "ID": "R015",
+      "FROMID": "UNI",
+      "TOID": "FINANCE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides institutional role"
+    },
+    {
+      "ID": "R016",
+      "FROMID": "UNI",
+      "TOID": "HR",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides institutional role"
+    },
+    {
+      "ID": "R017",
+      "FROMID": "UNI",
+      "TOID": "ESTATES",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "provides institutional role"
+    },
+    {
+      "ID": "R018",
+      "FROMID": "STUDENT_VOICE",
+      "TOID": "D_ACCESS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R019",
+      "FROMID": "STAFF",
+      "TOID": "D_DIGITAL",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R020",
+      "FROMID": "COMMUNITY",
+      "TOID": "G_RESEARCH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R021",
+      "FROMID": "D_ACCESS",
+      "TOID": "G_SUCCESS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R022",
+      "FROMID": "DRV_FINANCE",
+      "TOID": "G_RESILIENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R023",
+      "FROMID": "D_DIGITAL",
+      "TOID": "G_RESILIENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R024",
+      "FROMID": "COUNCIL",
+      "TOID": "G_RESILIENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R025",
+      "FROMID": "SENATE",
+      "TOID": "G_SUCCESS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R026",
+      "FROMID": "EXEC",
+      "TOID": "G_RESEARCH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs priority"
+    },
+    {
+      "ID": "R027",
+      "FROMID": "O_SUCCESS",
+      "TOID": "G_SUCCESS",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises goal"
+    },
+    {
+      "ID": "R028",
+      "FROMID": "O_IMPACT",
+      "TOID": "G_RESEARCH",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises goal"
+    },
+    {
+      "ID": "R029",
+      "FROMID": "CAP_EDU",
+      "TOID": "G_SUCCESS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R030",
+      "FROMID": "CAP_SUPPORT",
+      "TOID": "G_SUCCESS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R031",
+      "FROMID": "CAP_RESEARCH",
+      "TOID": "G_RESEARCH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R032",
+      "FROMID": "CAP_DIGITAL",
+      "TOID": "G_RESILIENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R033",
+      "FROMID": "CAP_OPERATIONS",
+      "TOID": "G_RESILIENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R034",
+      "FROMID": "P_ACCESS",
+      "TOID": "G_SUCCESS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R035",
+      "FROMID": "P_DATA",
+      "TOID": "CAP_DIGITAL",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R036",
+      "FROMID": "P_SECURE",
+      "TOID": "G_RESILIENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R037",
+      "FROMID": "VS_EDU",
+      "TOID": "CAP_EDU",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R038",
+      "FROMID": "VS_RESEARCH",
+      "TOID": "CAP_RESEARCH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R039",
+      "FROMID": "ADMISSIONS",
+      "TOID": "B_RECRUIT",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R040",
+      "FROMID": "B_RECRUIT",
+      "TOID": "S_ADMISSION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R041",
+      "FROMID": "ADMISSIONS",
+      "TOID": "B_APPLY",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R042",
+      "FROMID": "B_APPLY",
+      "TOID": "S_ADMISSION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R043",
+      "FROMID": "ADMISSIONS",
+      "TOID": "B_OFFER",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R044",
+      "FROMID": "B_OFFER",
+      "TOID": "S_ADMISSION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R045",
+      "FROMID": "ADMISSIONS",
+      "TOID": "B_CONFIRM",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R046",
+      "FROMID": "B_CONFIRM",
+      "TOID": "S_ADMISSION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R047",
+      "FROMID": "REGISTRY",
+      "TOID": "B_ONBOARD",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R048",
+      "FROMID": "B_ONBOARD",
+      "TOID": "S_ADMISSION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R049",
+      "FROMID": "REGISTRY",
+      "TOID": "B_INTL",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R050",
+      "FROMID": "B_INTL",
+      "TOID": "S_ADMISSION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R051",
+      "FROMID": "TEACHERS",
+      "TOID": "B_DESIGN",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R052",
+      "FROMID": "B_DESIGN",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R053",
+      "FROMID": "TEACHERS",
+      "TOID": "B_TIMETABLE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R054",
+      "FROMID": "B_TIMETABLE",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R055",
+      "FROMID": "TEACHERS",
+      "TOID": "B_TEACH",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R056",
+      "FROMID": "B_TEACH",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R057",
+      "FROMID": "TEACHERS",
+      "TOID": "B_LABS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R058",
+      "FROMID": "B_LABS",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R059",
+      "FROMID": "TEACHERS",
+      "TOID": "B_PLACEMENT",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R060",
+      "FROMID": "B_PLACEMENT",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R061",
+      "FROMID": "TEACHERS",
+      "TOID": "B_COURSEWORK",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R062",
+      "FROMID": "B_COURSEWORK",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R063",
+      "FROMID": "TEACHERS",
+      "TOID": "B_EXAMS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R064",
+      "FROMID": "B_EXAMS",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R065",
+      "FROMID": "TEACHERS",
+      "TOID": "B_PRACTICAL",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R066",
+      "FROMID": "B_PRACTICAL",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R067",
+      "FROMID": "ASSESSORS",
+      "TOID": "B_BOARD",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R068",
+      "FROMID": "B_BOARD",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R069",
+      "FROMID": "ASSESSORS",
+      "TOID": "B_REASSESS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R070",
+      "FROMID": "B_REASSESS",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R071",
+      "FROMID": "ASSESSORS",
+      "TOID": "B_INTEGRITY",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R072",
+      "FROMID": "B_INTEGRITY",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R073",
+      "FROMID": "REGISTRY",
+      "TOID": "B_GRADUATE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R074",
+      "FROMID": "B_GRADUATE",
+      "TOID": "S_EDUCATION",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R075",
+      "FROMID": "SUPPORT",
+      "TOID": "B_ADJUST",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R076",
+      "FROMID": "B_ADJUST",
+      "TOID": "S_SUPPORT",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R077",
+      "FROMID": "SUPPORT",
+      "TOID": "B_EC",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R078",
+      "FROMID": "B_EC",
+      "TOID": "S_SUPPORT",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R079",
+      "FROMID": "SUPPORT",
+      "TOID": "B_WELLBEING",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R080",
+      "FROMID": "B_WELLBEING",
+      "TOID": "S_SUPPORT",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R081",
+      "FROMID": "SUPPORT",
+      "TOID": "B_ENGAGE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R082",
+      "FROMID": "B_ENGAGE",
+      "TOID": "S_SUPPORT",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R083",
+      "FROMID": "SUPPORT",
+      "TOID": "B_CAREERS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R084",
+      "FROMID": "B_CAREERS",
+      "TOID": "S_SUPPORT",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R085",
+      "FROMID": "SUPPORT",
+      "TOID": "B_ACCOM",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R086",
+      "FROMID": "B_ACCOM",
+      "TOID": "S_SUPPORT",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R087",
+      "FROMID": "REGISTRY",
+      "TOID": "B_APPEAL",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R088",
+      "FROMID": "B_APPEAL",
+      "TOID": "S_SUPPORT",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R089",
+      "FROMID": "RESEARCH_OFFICE",
+      "TOID": "B_PROPOSE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R090",
+      "FROMID": "B_PROPOSE",
+      "TOID": "S_RESEARCH",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R091",
+      "FROMID": "RESEARCH_OFFICE",
+      "TOID": "B_ETHICS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R092",
+      "FROMID": "B_ETHICS",
+      "TOID": "S_RESEARCH",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R093",
+      "FROMID": "RESEARCH_OFFICE",
+      "TOID": "B_AWARD",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R094",
+      "FROMID": "B_AWARD",
+      "TOID": "S_RESEARCH",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R095",
+      "FROMID": "RESEARCH_OFFICE",
+      "TOID": "B_IMPACT",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R096",
+      "FROMID": "B_IMPACT",
+      "TOID": "S_RESEARCH",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R097",
+      "FROMID": "PI",
+      "TOID": "B_RESEARCH",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R098",
+      "FROMID": "B_RESEARCH",
+      "TOID": "S_RESEARCH",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R099",
+      "FROMID": "LIBRARY",
+      "TOID": "B_PUBLISH",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R100",
+      "FROMID": "B_PUBLISH",
+      "TOID": "S_RESEARCH",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R101",
+      "FROMID": "FINANCE",
+      "TOID": "B_PLAN",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R102",
+      "FROMID": "B_PLAN",
+      "TOID": "S_OPERATIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R103",
+      "FROMID": "FINANCE",
+      "TOID": "B_FEES",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R104",
+      "FROMID": "B_FEES",
+      "TOID": "S_OPERATIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R105",
+      "FROMID": "FINANCE",
+      "TOID": "B_PROCURE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R106",
+      "FROMID": "B_PROCURE",
+      "TOID": "S_OPERATIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R107",
+      "FROMID": "HR",
+      "TOID": "B_PEOPLE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R108",
+      "FROMID": "B_PEOPLE",
+      "TOID": "S_OPERATIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R109",
+      "FROMID": "ESTATES",
+      "TOID": "B_ESTATE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R110",
+      "FROMID": "B_ESTATE",
+      "TOID": "S_OPERATIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R111",
+      "FROMID": "REGISTRY",
+      "TOID": "B_RETURNS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R112",
+      "FROMID": "B_RETURNS",
+      "TOID": "S_OPERATIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R113",
+      "FROMID": "REGISTRY",
+      "TOID": "B_QUALITY",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R114",
+      "FROMID": "B_QUALITY",
+      "TOID": "S_OPERATIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "contributes service behaviour"
+    },
+    {
+      "ID": "R115",
+      "FROMID": "S_ADMISSION",
+      "TOID": "STUDENTS",
+      "TYPE": "SERVING",
+      "TEXT": "serves"
+    },
+    {
+      "ID": "R116",
+      "FROMID": "S_EDUCATION",
+      "TOID": "STUDENTS",
+      "TYPE": "SERVING",
+      "TEXT": "serves"
+    },
+    {
+      "ID": "R117",
+      "FROMID": "S_SUPPORT",
+      "TOID": "STUDENTS",
+      "TYPE": "SERVING",
+      "TEXT": "serves"
+    },
+    {
+      "ID": "R118",
+      "FROMID": "S_RESEARCH",
+      "TOID": "PI",
+      "TYPE": "SERVING",
+      "TEXT": "serves"
+    },
+    {
+      "ID": "R119",
+      "FROMID": "S_OPERATIONS",
+      "TOID": "UNI",
+      "TYPE": "SERVING",
+      "TEXT": "serves"
+    },
+    {
+      "ID": "R120",
+      "FROMID": "CAP_EDU",
+      "TOID": "S_ADMISSION",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R121",
+      "FROMID": "CAP_EDU",
+      "TOID": "S_EDUCATION",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R122",
+      "FROMID": "CAP_SUPPORT",
+      "TOID": "S_SUPPORT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R123",
+      "FROMID": "CAP_RESEARCH",
+      "TOID": "S_RESEARCH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R124",
+      "FROMID": "CAP_OPERATIONS",
+      "TOID": "S_OPERATIONS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R125",
+      "FROMID": "B_RECRUIT",
+      "TOID": "B_APPLY",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R126",
+      "FROMID": "B_APPLY",
+      "TOID": "B_OFFER",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R127",
+      "FROMID": "B_OFFER",
+      "TOID": "B_CONFIRM",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R128",
+      "FROMID": "B_CONFIRM",
+      "TOID": "B_ONBOARD",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R129",
+      "FROMID": "B_DESIGN",
+      "TOID": "B_TIMETABLE",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R130",
+      "FROMID": "B_TIMETABLE",
+      "TOID": "B_TEACH",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R131",
+      "FROMID": "B_BOARD",
+      "TOID": "B_GRADUATE",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R132",
+      "FROMID": "B_PROPOSE",
+      "TOID": "B_ETHICS",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R133",
+      "FROMID": "B_ETHICS",
+      "TOID": "B_AWARD",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R134",
+      "FROMID": "B_AWARD",
+      "TOID": "B_RESEARCH",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R135",
+      "FROMID": "B_RESEARCH",
+      "TOID": "B_PUBLISH",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R136",
+      "FROMID": "B_PUBLISH",
+      "TOID": "B_IMPACT",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables next stage"
+    },
+    {
+      "ID": "R137",
+      "FROMID": "B_TEACH",
+      "TOID": "B_COURSEWORK",
+      "TYPE": "TRIGGERING",
+      "TEXT": "prepares for assessment"
+    },
+    {
+      "ID": "R138",
+      "FROMID": "B_COURSEWORK",
+      "TOID": "B_BOARD",
+      "TYPE": "FLOW",
+      "TEXT": "moderated outcomes"
+    },
+    {
+      "ID": "R139",
+      "FROMID": "B_TEACH",
+      "TOID": "B_EXAMS",
+      "TYPE": "TRIGGERING",
+      "TEXT": "prepares for assessment"
+    },
+    {
+      "ID": "R140",
+      "FROMID": "B_EXAMS",
+      "TOID": "B_BOARD",
+      "TYPE": "FLOW",
+      "TEXT": "moderated outcomes"
+    },
+    {
+      "ID": "R141",
+      "FROMID": "B_TEACH",
+      "TOID": "B_PRACTICAL",
+      "TYPE": "TRIGGERING",
+      "TEXT": "prepares for assessment"
+    },
+    {
+      "ID": "R142",
+      "FROMID": "B_PRACTICAL",
+      "TOID": "B_BOARD",
+      "TYPE": "FLOW",
+      "TEXT": "moderated outcomes"
+    },
+    {
+      "ID": "R143",
+      "FROMID": "B_TEACH",
+      "TOID": "B_LABS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "complements learning"
+    },
+    {
+      "ID": "R144",
+      "FROMID": "B_TEACH",
+      "TOID": "B_PLACEMENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "complements learning"
+    },
+    {
+      "ID": "R145",
+      "FROMID": "B_BOARD",
+      "TOID": "B_REASSESS",
+      "TYPE": "TRIGGERING",
+      "TEXT": "authorises where required"
+    },
+    {
+      "ID": "R146",
+      "FROMID": "B_REASSESS",
+      "TOID": "B_BOARD",
+      "TYPE": "FLOW",
+      "TEXT": "further assessment outcomes"
+    },
+    {
+      "ID": "R147",
+      "FROMID": "B_EC",
+      "TOID": "B_REASSESS",
+      "TYPE": "FLOW",
+      "TEXT": "authorised deferral decisions"
+    },
+    {
+      "ID": "R148",
+      "FROMID": "B_EC",
+      "TOID": "B_BOARD",
+      "TYPE": "FLOW",
+      "TEXT": "authorised circumstance decisions"
+    },
+    {
+      "ID": "R149",
+      "FROMID": "B_EC",
+      "TOID": "B_COURSEWORK",
+      "TYPE": "FLOW",
+      "TEXT": "authorised extensions"
+    },
+    {
+      "ID": "R150",
+      "FROMID": "B_EC",
+      "TOID": "B_APPEAL",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "review route"
+    },
+    {
+      "ID": "R151",
+      "FROMID": "B_ADJUST",
+      "TOID": "REQ_ADJUST",
+      "TYPE": "REALIZATION",
+      "TEXT": "implements"
+    },
+    {
+      "ID": "R152",
+      "FROMID": "B_EC",
+      "TOID": "REQ_EC",
+      "TYPE": "REALIZATION",
+      "TEXT": "implements"
+    },
+    {
+      "ID": "R153",
+      "FROMID": "B_ADJUST",
+      "TOID": "B_COURSEWORK",
+      "TYPE": "FLOW",
+      "TEXT": "agreed support instructions"
+    },
+    {
+      "ID": "R154",
+      "FROMID": "B_ADJUST",
+      "TOID": "B_EXAMS",
+      "TYPE": "FLOW",
+      "TEXT": "agreed support instructions"
+    },
+    {
+      "ID": "R155",
+      "FROMID": "B_ADJUST",
+      "TOID": "B_PRACTICAL",
+      "TYPE": "FLOW",
+      "TEXT": "agreed support instructions"
+    },
+    {
+      "ID": "R156",
+      "FROMID": "B_ADJUST",
+      "TOID": "B_LABS",
+      "TYPE": "FLOW",
+      "TEXT": "agreed support instructions"
+    },
+    {
+      "ID": "R157",
+      "FROMID": "B_ADJUST",
+      "TOID": "B_PLACEMENT",
+      "TYPE": "FLOW",
+      "TEXT": "agreed support instructions"
+    },
+    {
+      "ID": "R158",
+      "FROMID": "B_ENGAGE",
+      "TOID": "B_WELLBEING",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates with"
+    },
+    {
+      "ID": "R159",
+      "FROMID": "B_WELLBEING",
+      "TOID": "B_ADJUST",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates with"
+    },
+    {
+      "ID": "R160",
+      "FROMID": "B_GRADUATE",
+      "TOID": "B_CAREERS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates with"
+    },
+    {
+      "ID": "R161",
+      "FROMID": "SU",
+      "TOID": "S_SUPPORT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates with"
+    },
+    {
+      "ID": "R162",
+      "FROMID": "B_INTEGRITY",
+      "TOID": "B_APPEAL",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates with"
+    },
+    {
+      "ID": "R163",
+      "FROMID": "SENATE",
+      "TOID": "B_QUALITY",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates with"
+    },
+    {
+      "ID": "R164",
+      "FROMID": "A_CRM",
+      "TOID": "AF_ADMISSIONS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R165",
+      "FROMID": "AF_ADMISSIONS",
+      "TOID": "AS_ADMISSIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R166",
+      "FROMID": "AS_ADMISSIONS",
+      "TOID": "B_APPLY",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R167",
+      "FROMID": "AS_ADMISSIONS",
+      "TOID": "B_OFFER",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R168",
+      "FROMID": "AS_ADMISSIONS",
+      "TOID": "B_CONFIRM",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R169",
+      "FROMID": "AS_ADMISSIONS",
+      "TOID": "B_ONBOARD",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R170",
+      "FROMID": "A_VLE",
+      "TOID": "AF_LEARNING",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R171",
+      "FROMID": "AF_LEARNING",
+      "TOID": "AS_LEARNING",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R172",
+      "FROMID": "AS_LEARNING",
+      "TOID": "B_TEACH",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R173",
+      "FROMID": "AS_LEARNING",
+      "TOID": "B_LABS",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R174",
+      "FROMID": "AS_LEARNING",
+      "TOID": "B_COURSEWORK",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R175",
+      "FROMID": "A_ASSESS",
+      "TOID": "AF_ASSESS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R176",
+      "FROMID": "AF_ASSESS",
+      "TOID": "AS_ASSESS",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R177",
+      "FROMID": "AS_ASSESS",
+      "TOID": "B_EXAMS",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R178",
+      "FROMID": "AS_ASSESS",
+      "TOID": "B_PRACTICAL",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R179",
+      "FROMID": "AS_ASSESS",
+      "TOID": "B_BOARD",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R180",
+      "FROMID": "AS_ASSESS",
+      "TOID": "B_REASSESS",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R181",
+      "FROMID": "A_CASE",
+      "TOID": "AF_CASE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R182",
+      "FROMID": "AF_CASE",
+      "TOID": "AS_CASE",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R183",
+      "FROMID": "AS_CASE",
+      "TOID": "B_ADJUST",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R184",
+      "FROMID": "AS_CASE",
+      "TOID": "B_EC",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R185",
+      "FROMID": "AS_CASE",
+      "TOID": "B_APPEAL",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R186",
+      "FROMID": "AS_CASE",
+      "TOID": "B_WELLBEING",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R187",
+      "FROMID": "A_CRIS",
+      "TOID": "AF_RESEARCH",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R188",
+      "FROMID": "AF_RESEARCH",
+      "TOID": "AS_RESEARCH",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R189",
+      "FROMID": "AS_RESEARCH",
+      "TOID": "B_PROPOSE",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R190",
+      "FROMID": "AS_RESEARCH",
+      "TOID": "B_AWARD",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R191",
+      "FROMID": "AS_RESEARCH",
+      "TOID": "B_IMPACT",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R192",
+      "FROMID": "A_ERP",
+      "TOID": "AF_OPERATIONS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R193",
+      "FROMID": "AF_OPERATIONS",
+      "TOID": "AS_OPERATIONS",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R194",
+      "FROMID": "AS_OPERATIONS",
+      "TOID": "B_PLAN",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R195",
+      "FROMID": "AS_OPERATIONS",
+      "TOID": "B_FEES",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R196",
+      "FROMID": "AS_OPERATIONS",
+      "TOID": "B_PROCURE",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R197",
+      "FROMID": "A_INTEGRATION",
+      "TOID": "AF_INTEGRATE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R198",
+      "FROMID": "AF_INTEGRATE",
+      "TOID": "AS_INTEGRATE",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R199",
+      "FROMID": "A_IDENTITY",
+      "TOID": "AF_IDENTITY",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R200",
+      "FROMID": "AF_IDENTITY",
+      "TOID": "AS_IDENTITY",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R201",
+      "FROMID": "A_ANALYTICS",
+      "TOID": "AF_INSIGHT",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R202",
+      "FROMID": "AF_INSIGHT",
+      "TOID": "AS_INSIGHT",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R203",
+      "FROMID": "AS_INSIGHT",
+      "TOID": "B_RETURNS",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R204",
+      "FROMID": "AS_INSIGHT",
+      "TOID": "B_PLAN",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R205",
+      "FROMID": "AS_INSIGHT",
+      "TOID": "B_QUALITY",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R206",
+      "FROMID": "A_SRS",
+      "TOID": "B_ONBOARD",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R207",
+      "FROMID": "A_SRS",
+      "TOID": "B_BOARD",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R208",
+      "FROMID": "A_SRS",
+      "TOID": "B_GRADUATE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R209",
+      "FROMID": "A_TIMETABLE",
+      "TOID": "B_TIMETABLE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R210",
+      "FROMID": "A_LIBRARY",
+      "TOID": "B_TEACH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R211",
+      "FROMID": "A_PLACEMENT",
+      "TOID": "B_PLACEMENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R212",
+      "FROMID": "A_ENGAGE",
+      "TOID": "B_ENGAGE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R213",
+      "FROMID": "A_CAREERS",
+      "TOID": "B_CAREERS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R214",
+      "FROMID": "A_HOUSING",
+      "TOID": "B_ACCOM",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R215",
+      "FROMID": "A_ETHICS",
+      "TOID": "B_ETHICS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R216",
+      "FROMID": "A_REPO",
+      "TOID": "B_PUBLISH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R217",
+      "FROMID": "A_HR",
+      "TOID": "B_PEOPLE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R218",
+      "FROMID": "A_ESTATE",
+      "TOID": "B_ESTATE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R219",
+      "FROMID": "A_ITSM",
+      "TOID": "B_SECURITY",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "operational platform"
+    },
+    {
+      "ID": "R220",
+      "FROMID": "A_CRM",
+      "TOID": "D_APPLICATION",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R221",
+      "FROMID": "A_SRS",
+      "TOID": "D_STUDENT",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R222",
+      "FROMID": "A_SRS",
+      "TOID": "D_CURRICULUM",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R223",
+      "FROMID": "A_SRS",
+      "TOID": "D_RESULTS",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R224",
+      "FROMID": "A_VLE",
+      "TOID": "D_LEARNING",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R225",
+      "FROMID": "A_ASSESS",
+      "TOID": "D_RESULTS",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R226",
+      "FROMID": "A_CASE",
+      "TOID": "D_SUPPORT",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R227",
+      "FROMID": "A_CASE",
+      "TOID": "D_EC",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R228",
+      "FROMID": "A_CASE",
+      "TOID": "D_CASE",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R229",
+      "FROMID": "A_CRIS",
+      "TOID": "D_PROPOSAL",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R230",
+      "FROMID": "A_CRIS",
+      "TOID": "D_OUTPUT",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R231",
+      "FROMID": "A_ETHICS",
+      "TOID": "D_ETHICS",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R232",
+      "FROMID": "A_REPO",
+      "TOID": "D_OUTPUT",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R233",
+      "FROMID": "A_REPO",
+      "TOID": "D_RESEARCH",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R234",
+      "FROMID": "A_ERP",
+      "TOID": "D_FINANCE",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R235",
+      "FROMID": "A_HR",
+      "TOID": "D_PEOPLE",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R236",
+      "FROMID": "A_ESTATE",
+      "TOID": "D_ESTATE",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R237",
+      "FROMID": "A_ANALYTICS",
+      "TOID": "D_RETURN",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R238",
+      "FROMID": "A_ANALYTICS",
+      "TOID": "D_CATALOGUE",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R239",
+      "FROMID": "A_IDENTITY",
+      "TOID": "D_IDENTITY",
+      "TYPE": "ACCESS",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R240",
+      "FROMID": "B_APPLY",
+      "TOID": "D_APPLICATION",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R241",
+      "FROMID": "B_ONBOARD",
+      "TOID": "D_STUDENT",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R242",
+      "FROMID": "B_DESIGN",
+      "TOID": "D_CURRICULUM",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R243",
+      "FROMID": "B_BOARD",
+      "TOID": "D_RESULTS",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R244",
+      "FROMID": "B_ADJUST",
+      "TOID": "D_SUPPORT",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R245",
+      "FROMID": "B_EC",
+      "TOID": "D_EC",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R246",
+      "FROMID": "B_WELLBEING",
+      "TOID": "D_CASE",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R247",
+      "FROMID": "B_PROPOSE",
+      "TOID": "D_PROPOSAL",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R248",
+      "FROMID": "B_ETHICS",
+      "TOID": "D_ETHICS",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R249",
+      "FROMID": "B_RESEARCH",
+      "TOID": "D_RESEARCH",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R250",
+      "FROMID": "B_PUBLISH",
+      "TOID": "D_OUTPUT",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R251",
+      "FROMID": "B_RETURNS",
+      "TOID": "D_RETURN",
+      "TYPE": "ACCESS",
+      "TEXT": "records outcome"
+    },
+    {
+      "ID": "R252",
+      "FROMID": "A_CRM",
+      "TOID": "I_APPLICANT",
+      "TYPE": "COMPOSITION",
+      "TEXT": "exposes interface"
+    },
+    {
+      "ID": "R253",
+      "FROMID": "A_SRS",
+      "TOID": "I_STUDENT",
+      "TYPE": "COMPOSITION",
+      "TEXT": "exposes interface"
+    },
+    {
+      "ID": "R254",
+      "FROMID": "I_APPLICANT",
+      "TOID": "AS_ADMISSIONS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "exposes service"
+    },
+    {
+      "ID": "R255",
+      "FROMID": "I_STUDENT",
+      "TOID": "AS_CASE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "exposes service"
+    },
+    {
+      "ID": "R256",
+      "FROMID": "I_STUDENT",
+      "TOID": "AS_LEARNING",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "exposes service"
+    },
+    {
+      "ID": "R257",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_CRM",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R258",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_SRS",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R259",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_VLE",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R260",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_ASSESS",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R261",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_CASE",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R262",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_CRIS",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R263",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_ERP",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R264",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_HR",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R265",
+      "FROMID": "AS_INTEGRATE",
+      "TOID": "A_ANALYTICS",
+      "TYPE": "SERVING",
+      "TEXT": "enables governed exchange"
+    },
+    {
+      "ID": "R266",
+      "FROMID": "AS_IDENTITY",
+      "TOID": "A_SRS",
+      "TYPE": "SERVING",
+      "TEXT": "authenticates access"
+    },
+    {
+      "ID": "R267",
+      "FROMID": "AS_IDENTITY",
+      "TOID": "A_VLE",
+      "TYPE": "SERVING",
+      "TEXT": "authenticates access"
+    },
+    {
+      "ID": "R268",
+      "FROMID": "AS_IDENTITY",
+      "TOID": "A_CASE",
+      "TYPE": "SERVING",
+      "TEXT": "authenticates access"
+    },
+    {
+      "ID": "R269",
+      "FROMID": "AS_IDENTITY",
+      "TOID": "A_CRIS",
+      "TYPE": "SERVING",
+      "TEXT": "authenticates access"
+    },
+    {
+      "ID": "R270",
+      "FROMID": "AS_IDENTITY",
+      "TOID": "A_ERP",
+      "TYPE": "SERVING",
+      "TEXT": "authenticates access"
+    },
+    {
+      "ID": "R271",
+      "FROMID": "AS_IDENTITY",
+      "TOID": "A_HR",
+      "TYPE": "SERVING",
+      "TEXT": "authenticates access"
+    },
+    {
+      "ID": "R272",
+      "FROMID": "AS_IDENTITY",
+      "TOID": "I_STUDENT",
+      "TYPE": "SERVING",
+      "TEXT": "authenticates access"
+    },
+    {
+      "ID": "R273",
+      "FROMID": "A_CRM",
+      "TOID": "A_SRS",
+      "TYPE": "FLOW",
+      "TEXT": "confirmed applicant handover"
+    },
+    {
+      "ID": "R274",
+      "FROMID": "A_SRS",
+      "TOID": "A_VLE",
+      "TYPE": "FLOW",
+      "TEXT": "module enrolments"
+    },
+    {
+      "ID": "R275",
+      "FROMID": "A_ASSESS",
+      "TOID": "A_SRS",
+      "TYPE": "FLOW",
+      "TEXT": "approved results"
+    },
+    {
+      "ID": "R276",
+      "FROMID": "A_CASE",
+      "TOID": "A_ASSESS",
+      "TYPE": "FLOW",
+      "TEXT": "authorised arrangements"
+    },
+    {
+      "ID": "R277",
+      "FROMID": "A_CASE",
+      "TOID": "A_VLE",
+      "TYPE": "FLOW",
+      "TEXT": "authorised support instructions"
+    },
+    {
+      "ID": "R278",
+      "FROMID": "A_SRS",
+      "TOID": "A_IDENTITY",
+      "TYPE": "FLOW",
+      "TEXT": "student lifecycle events"
+    },
+    {
+      "ID": "R279",
+      "FROMID": "A_HR",
+      "TOID": "A_IDENTITY",
+      "TYPE": "FLOW",
+      "TEXT": "staff lifecycle events"
+    },
+    {
+      "ID": "R280",
+      "FROMID": "A_SRS",
+      "TOID": "A_ANALYTICS",
+      "TYPE": "FLOW",
+      "TEXT": "governed student data"
+    },
+    {
+      "ID": "R281",
+      "FROMID": "A_ERP",
+      "TOID": "A_ANALYTICS",
+      "TYPE": "FLOW",
+      "TEXT": "governed financial data"
+    },
+    {
+      "ID": "R282",
+      "FROMID": "A_CRIS",
+      "TOID": "A_REPO",
+      "TYPE": "FLOW",
+      "TEXT": "output metadata"
+    },
+    {
+      "ID": "R283",
+      "FROMID": "UCAS",
+      "TOID": "B_APPLY",
+      "TYPE": "FLOW",
+      "TEXT": "applications"
+    },
+    {
+      "ID": "R284",
+      "FROMID": "B_OFFER",
+      "TOID": "UCAS",
+      "TYPE": "FLOW",
+      "TEXT": "offer decisions"
+    },
+    {
+      "ID": "R285",
+      "FROMID": "UCAS",
+      "TOID": "B_CONFIRM",
+      "TYPE": "FLOW",
+      "TEXT": "confirmation and Clearing exchanges"
+    },
+    {
+      "ID": "R286",
+      "FROMID": "B_FEES",
+      "TOID": "SLC",
+      "TYPE": "FLOW",
+      "TEXT": "applicable registration and attendance confirmations"
+    },
+    {
+      "ID": "R287",
+      "FROMID": "B_RETURNS",
+      "TOID": "HESA",
+      "TYPE": "FLOW",
+      "TEXT": "assured sector submissions"
+    },
+    {
+      "ID": "R288",
+      "FROMID": "B_RETURNS",
+      "TOID": "OFS",
+      "TYPE": "FLOW",
+      "TEXT": "applicable regulatory information"
+    },
+    {
+      "ID": "R289",
+      "FROMID": "B_PROPOSE",
+      "TOID": "UKRI",
+      "TYPE": "FLOW",
+      "TEXT": "funding applications"
+    },
+    {
+      "ID": "R290",
+      "FROMID": "B_IMPACT",
+      "TOID": "UKRI",
+      "TYPE": "FLOW",
+      "TEXT": "award outcomes and impact"
+    },
+    {
+      "ID": "R291",
+      "FROMID": "B_QUALITY",
+      "TOID": "PSRB",
+      "TYPE": "FLOW",
+      "TEXT": "accreditation evidence"
+    },
+    {
+      "ID": "R292",
+      "FROMID": "B_PLACEMENT",
+      "TOID": "EMPLOYERS",
+      "TYPE": "FLOW",
+      "TEXT": "placement agreements and coordination"
+    },
+    {
+      "ID": "R293",
+      "FROMID": "B_APPEAL",
+      "TOID": "OIA",
+      "TYPE": "FLOW",
+      "TEXT": "eligible external review information"
+    },
+    {
+      "ID": "R294",
+      "FROMID": "DPO",
+      "TOID": "B_DATA",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "coordinates"
+    },
+    {
+      "ID": "R295",
+      "FROMID": "IT",
+      "TOID": "B_SECURITY",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "operates"
+    },
+    {
+      "ID": "R296",
+      "FROMID": "B_DATA",
+      "TOID": "REQ_PRIVACY",
+      "TYPE": "REALIZATION",
+      "TEXT": "implements"
+    },
+    {
+      "ID": "R297",
+      "FROMID": "B_SECURITY",
+      "TOID": "REQ_RECOVERY",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "informs continuity needs"
+    },
+    {
+      "ID": "R298",
+      "FROMID": "P_DATA",
+      "TOID": "B_DATA",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "guides or governs"
+    },
+    {
+      "ID": "R299",
+      "FROMID": "P_SECURE",
+      "TOID": "B_SECURITY",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "guides or governs"
+    },
+    {
+      "ID": "R300",
+      "FROMID": "P_ACCESS",
+      "TOID": "B_ADJUST",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "guides or governs"
+    },
+    {
+      "ID": "R301",
+      "FROMID": "REQ_PRIVACY",
+      "TOID": "A_CASE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "guides or governs"
+    },
+    {
+      "ID": "R302",
+      "FROMID": "REQ_PRIVACY",
+      "TOID": "A_ETHICS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "guides or governs"
+    },
+    {
+      "ID": "R303",
+      "FROMID": "B_DATA",
+      "TOID": "D_CATALOGUE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "guides or governs"
+    },
+    {
+      "ID": "R304",
+      "FROMID": "IT",
+      "TOID": "A_ITSM",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "guides or governs"
+    },
+    {
+      "ID": "R305",
+      "FROMID": "LIBRARY",
+      "TOID": "A_LIBRARY",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "guides or governs"
+    },
+    {
+      "ID": "R306",
+      "FROMID": "T_CLOUD",
+      "TOID": "TF_HOST",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R307",
+      "FROMID": "TF_HOST",
+      "TOID": "TS_HOST",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R308",
+      "FROMID": "T_NETWORK",
+      "TOID": "TF_CONNECT",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R309",
+      "FROMID": "TF_CONNECT",
+      "TOID": "TS_CONNECT",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R310",
+      "FROMID": "T_BACKUP",
+      "TOID": "TF_RECOVER",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R311",
+      "FROMID": "TF_RECOVER",
+      "TOID": "TS_RECOVER",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R312",
+      "FROMID": "T_HPC",
+      "TOID": "TF_COMPUTE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "performs"
+    },
+    {
+      "ID": "R313",
+      "FROMID": "TF_COMPUTE",
+      "TOID": "TS_COMPUTE",
+      "TYPE": "REALIZATION",
+      "TEXT": "realises"
+    },
+    {
+      "ID": "R314",
+      "FROMID": "T_CLOUD",
+      "TOID": "T_RUNTIME",
+      "TYPE": "COMPOSITION",
+      "TEXT": "hosts platform software"
+    },
+    {
+      "ID": "R315",
+      "FROMID": "T_CAMPUS",
+      "TOID": "T_DB",
+      "TYPE": "COMPOSITION",
+      "TEXT": "hosts platform software"
+    },
+    {
+      "ID": "R316",
+      "FROMID": "TS_HOST",
+      "TOID": "A_SRS",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R317",
+      "FROMID": "TS_HOST",
+      "TOID": "A_VLE",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R318",
+      "FROMID": "TS_HOST",
+      "TOID": "A_INTEGRATION",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R319",
+      "FROMID": "TS_HOST",
+      "TOID": "A_CASE",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R320",
+      "FROMID": "TS_CONNECT",
+      "TOID": "A_VLE",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R321",
+      "FROMID": "TS_CONNECT",
+      "TOID": "A_SRS",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R322",
+      "FROMID": "TS_CONNECT",
+      "TOID": "T_DEVICE",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R323",
+      "FROMID": "TS_CONNECT",
+      "TOID": "T_HPC",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R324",
+      "FROMID": "TS_RECOVER",
+      "TOID": "A_SRS",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R325",
+      "FROMID": "TS_RECOVER",
+      "TOID": "A_CRIS",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R326",
+      "FROMID": "TS_RECOVER",
+      "TOID": "A_ERP",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R327",
+      "FROMID": "TS_COMPUTE",
+      "TOID": "B_RESEARCH",
+      "TYPE": "SERVING",
+      "TEXT": "supports"
+    },
+    {
+      "ID": "R328",
+      "FROMID": "T_CLOUD",
+      "TOID": "ART_SRS",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "deploys"
+    },
+    {
+      "ID": "R329",
+      "FROMID": "ART_SRS",
+      "TOID": "A_SRS",
+      "TYPE": "REALIZATION",
+      "TEXT": "implements"
+    },
+    {
+      "ID": "R330",
+      "FROMID": "T_CAMPUS",
+      "TOID": "ART_VLE",
+      "TYPE": "ASSIGNMENT",
+      "TEXT": "deploys"
+    },
+    {
+      "ID": "R331",
+      "FROMID": "ART_VLE",
+      "TOID": "A_VLE",
+      "TYPE": "REALIZATION",
+      "TEXT": "implements"
+    },
+    {
+      "ID": "R332",
+      "FROMID": "CAMPUS",
+      "TOID": "FAC_TEACH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "locates"
+    },
+    {
+      "ID": "R333",
+      "FROMID": "CAMPUS",
+      "TOID": "FAC_LAB",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "locates"
+    },
+    {
+      "ID": "R334",
+      "FROMID": "FAC_LAB",
+      "TOID": "EQUIP",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "houses"
+    },
+    {
+      "ID": "R335",
+      "FROMID": "EQUIP",
+      "TOID": "MATERIAL",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "uses materials"
+    },
+    {
+      "ID": "R336",
+      "FROMID": "FAC_TEACH",
+      "TOID": "B_TEACH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "provides learning space"
+    },
+    {
+      "ID": "R337",
+      "FROMID": "FAC_LAB",
+      "TOID": "B_LABS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "provides practical space"
+    },
+    {
+      "ID": "R338",
+      "FROMID": "EQUIP",
+      "TOID": "B_RESEARCH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "enables experimentation"
+    },
+    {
+      "ID": "R339",
+      "FROMID": "B_ESTATE",
+      "TOID": "FAC_TEACH",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R340",
+      "FROMID": "B_ESTATE",
+      "TOID": "FAC_LAB",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "maintains"
+    },
+    {
+      "ID": "R341",
+      "FROMID": "T_NETWORK",
+      "TOID": "T_CAMPUS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "connects"
+    },
+    {
+      "ID": "R342",
+      "FROMID": "T_NETWORK",
+      "TOID": "T_CLOUD",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "connects"
+    },
+    {
+      "ID": "R343",
+      "FROMID": "T_DEVICE",
+      "TOID": "I_STUDENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "accesses"
+    },
+    {
+      "ID": "R344",
+      "FROMID": "REQ_RECOVERY",
+      "TOID": "TS_RECOVER",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "sets recovery needs"
+    },
+    {
+      "ID": "R345",
+      "FROMID": "GAP_DATA",
+      "TOID": "PL_BASE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "describes baseline difference"
+    },
+    {
+      "ID": "R346",
+      "FROMID": "GAP_DATA",
+      "TOID": "PL_TARGET",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "describes target difference"
+    },
+    {
+      "ID": "R347",
+      "FROMID": "GAP_SUPPORT",
+      "TOID": "PL_BASE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "describes baseline difference"
+    },
+    {
+      "ID": "R348",
+      "FROMID": "GAP_SUPPORT",
+      "TOID": "PL_TARGET",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "describes target difference"
+    },
+    {
+      "ID": "R349",
+      "FROMID": "CA_TRANSFORM",
+      "TOID": "WP_DATA",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates"
+    },
+    {
+      "ID": "R350",
+      "FROMID": "WP_DATA",
+      "TOID": "DEL_DATA",
+      "TYPE": "REALIZATION",
+      "TEXT": "produces"
+    },
+    {
+      "ID": "R351",
+      "FROMID": "PL_TARGET",
+      "TOID": "DEL_DATA",
+      "TYPE": "AGGREGATION",
+      "TEXT": "includes delivered change"
+    },
+    {
+      "ID": "R352",
+      "FROMID": "CA_TRANSFORM",
+      "TOID": "WP_STUDENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates"
+    },
+    {
+      "ID": "R353",
+      "FROMID": "WP_STUDENT",
+      "TOID": "DEL_STUDENT",
+      "TYPE": "REALIZATION",
+      "TEXT": "produces"
+    },
+    {
+      "ID": "R354",
+      "FROMID": "PL_TARGET",
+      "TOID": "DEL_STUDENT",
+      "TYPE": "AGGREGATION",
+      "TEXT": "includes delivered change"
+    },
+    {
+      "ID": "R355",
+      "FROMID": "CA_TRANSFORM",
+      "TOID": "WP_SUPPORT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates"
+    },
+    {
+      "ID": "R356",
+      "FROMID": "WP_SUPPORT",
+      "TOID": "DEL_SUPPORT",
+      "TYPE": "REALIZATION",
+      "TEXT": "produces"
+    },
+    {
+      "ID": "R357",
+      "FROMID": "PL_TARGET",
+      "TOID": "DEL_SUPPORT",
+      "TYPE": "AGGREGATION",
+      "TEXT": "includes delivered change"
+    },
+    {
+      "ID": "R358",
+      "FROMID": "CA_TRANSFORM",
+      "TOID": "WP_RESILIENCE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "coordinates"
+    },
+    {
+      "ID": "R359",
+      "FROMID": "WP_RESILIENCE",
+      "TOID": "DEL_RECOVERY",
+      "TYPE": "REALIZATION",
+      "TEXT": "produces"
+    },
+    {
+      "ID": "R360",
+      "FROMID": "PL_TARGET",
+      "TOID": "DEL_RECOVERY",
+      "TYPE": "AGGREGATION",
+      "TEXT": "includes delivered change"
+    },
+    {
+      "ID": "R361",
+      "FROMID": "WP_DATA",
+      "TOID": "WP_STUDENT",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R362",
+      "FROMID": "WP_DATA",
+      "TOID": "WP_SUPPORT",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R363",
+      "FROMID": "WP_STUDENT",
+      "TOID": "EV_READY",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R364",
+      "FROMID": "WP_SUPPORT",
+      "TOID": "EV_READY",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R365",
+      "FROMID": "WP_RESILIENCE",
+      "TOID": "EV_READY",
+      "TYPE": "TRIGGERING",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R366",
+      "FROMID": "DEL_DATA",
+      "TOID": "P_DATA",
+      "TYPE": "REALIZATION",
+      "TEXT": "satisfies"
+    },
+    {
+      "ID": "R367",
+      "FROMID": "DEL_SUPPORT",
+      "TOID": "REQ_ADJUST",
+      "TYPE": "REALIZATION",
+      "TEXT": "satisfies"
+    },
+    {
+      "ID": "R368",
+      "FROMID": "DEL_RECOVERY",
+      "TOID": "REQ_RECOVERY",
+      "TYPE": "REALIZATION",
+      "TEXT": "satisfies"
+    },
+    {
+      "ID": "R369",
+      "FROMID": "DEL_STUDENT",
+      "TOID": "A_SRS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports target change"
+    },
+    {
+      "ID": "R370",
+      "FROMID": "DEL_DATA",
+      "TOID": "A_IDENTITY",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports target change"
+    },
+    {
+      "ID": "R371",
+      "FROMID": "DEL_SUPPORT",
+      "TOID": "A_CASE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports target change"
+    },
+    {
+      "ID": "R372",
+      "FROMID": "PL_TARGET",
+      "TOID": "O_SUCCESS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports target change"
+    },
+    {
+      "ID": "R373",
+      "FROMID": "PL_TARGET",
+      "TOID": "G_RESILIENT",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports target change"
+    },
+    {
+      "ID": "R374",
+      "FROMID": "EXEC",
+      "TOID": "CA_TRANSFORM",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "supports target change"
+    },
+    {
+      "ID": "R375",
+      "FROMID": "STUDENT_VOICE",
+      "TOID": "STUDENTS",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "represents interests"
+    },
+    {
+      "ID": "R376",
+      "FROMID": "SU",
+      "TOID": "B_APPEAL",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "offers independent advice"
+    },
+    {
+      "ID": "R377",
+      "FROMID": "A_INTEGRATION",
+      "TOID": "AS_INTEGRATE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "provides platform for service"
+    },
+    {
+      "ID": "R378",
+      "FROMID": "CAP_DIGITAL",
+      "TOID": "AS_INTEGRATE",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "enables"
+    },
+    {
+      "ID": "R379",
+      "FROMID": "IT",
+      "TOID": "A_INTEGRATION",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "owns service operation"
+    },
+    {
+      "ID": "R380",
+      "FROMID": "UNI",
+      "TOID": "S_EDUCATION",
+      "TYPE": "ASSOCIATION",
+      "TEXT": "provides institutional service"
+    }
+  ],
+  "views": [
+    {
+      "key": "01-strategy",
+      "title": "01 Strategy and outcomes",
+      "description": "Motivation and capability viewpoint for Council and the Executive. Shows intended outcomes, drivers, principles and enabling capabilities.",
+      "kind": "all",
+      "include": [
+        "UNI",
+        "COUNCIL",
+        "SENATE",
+        "EXEC",
+        "STUDENTS",
+        "STUDENT_VOICE",
+        "STAFF",
+        "COMMUNITY",
+        "D_ACCESS",
+        "DRV_FINANCE",
+        "D_DIGITAL",
+        "G_SUCCESS",
+        "G_RESEARCH",
+        "G_RESILIENT",
+        "O_SUCCESS",
+        "O_IMPACT",
+        "P_ACCESS",
+        "P_DATA",
+        "P_SECURE",
+        "CAP_EDU",
+        "CAP_SUPPORT",
+        "CAP_RESEARCH",
+        "CAP_DIGITAL",
+        "CAP_OPERATIONS",
+        "VS_EDU",
+        "VS_RESEARCH"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "02-organisation",
+      "title": "02 Organisation and accountability",
+      "description": "Organisation viewpoint showing institutional actors and assigned governance and delivery roles.",
+      "kind": "all",
+      "include": [
+        "UNI",
+        "COUNCIL",
+        "SENATE",
+        "EXEC",
+        "FACULTIES",
+        "REGISTRY",
+        "ADMISSIONS",
+        "TEACHERS",
+        "ASSESSORS",
+        "SUPPORT",
+        "RESEARCH_OFFICE",
+        "PI",
+        "LIBRARY",
+        "IT",
+        "DPO",
+        "FINANCE",
+        "HR",
+        "ESTATES"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "03-admissions",
+      "title": "03 Recruitment, admissions and registration",
+      "description": "Layered business/application viewpoint covering UCAS and direct admission, confirmation, Clearing and registration handovers.",
+      "kind": "all",
+      "include": [
+        "ADMISSIONS",
+        "REGISTRY",
+        "STUDENTS",
+        "UCAS",
+        "B_RECRUIT",
+        "B_APPLY",
+        "B_OFFER",
+        "B_CONFIRM",
+        "B_ONBOARD",
+        "B_INTL",
+        "S_ADMISSION",
+        "A_CRM",
+        "A_SRS",
+        "I_APPLICANT",
+        "AF_ADMISSIONS",
+        "AS_ADMISSIONS",
+        "D_APPLICATION",
+        "D_STUDENT"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "04-education",
+      "title": "04 Learning, assessment and awards",
+      "description": "Education service realisation viewpoint spanning taught learning, laboratories, placements, assessment methods, progression, reassessment and graduation.",
+      "kind": "all",
+      "include": [
+        "TEACHERS",
+        "ASSESSORS",
+        "REGISTRY",
+        "STUDENTS",
+        "B_DESIGN",
+        "B_TIMETABLE",
+        "B_TEACH",
+        "B_LABS",
+        "B_PLACEMENT",
+        "B_COURSEWORK",
+        "B_EXAMS",
+        "B_PRACTICAL",
+        "B_BOARD",
+        "B_REASSESS",
+        "B_GRADUATE",
+        "B_INTEGRITY",
+        "S_EDUCATION",
+        "D_CURRICULUM",
+        "D_RESULTS",
+        "A_SRS",
+        "A_VLE",
+        "A_ASSESS",
+        "AS_LEARNING",
+        "AS_ASSESS",
+        "A_TIMETABLE",
+        "A_PLACEMENT",
+        "EMPLOYERS"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "05-inclusive-assessment",
+      "title": "05 Inclusive assessment and additional consideration",
+      "description": "Cross-cutting viewpoint distinguishing planned reasonable adjustments, unexpected circumstances, delivery instructions, board decisions and appeals. Sensitive case data is separated from operational instructions.",
+      "kind": "all",
+      "include": [
+        "SUPPORT",
+        "REGISTRY",
+        "ASSESSORS",
+        "SU",
+        "P_ACCESS",
+        "REQ_ADJUST",
+        "REQ_EC",
+        "REQ_PRIVACY",
+        "B_ADJUST",
+        "B_EC",
+        "B_APPEAL",
+        "B_COURSEWORK",
+        "B_EXAMS",
+        "B_PRACTICAL",
+        "B_LABS",
+        "B_PLACEMENT",
+        "B_REASSESS",
+        "B_BOARD",
+        "B_INTEGRITY",
+        "A_CASE",
+        "AF_CASE",
+        "AS_CASE",
+        "A_ASSESS",
+        "A_VLE",
+        "D_SUPPORT",
+        "D_EC",
+        "OIA"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "06-student-support",
+      "title": "06 Student support and graduate success",
+      "description": "Student services viewpoint covering advice, wellbeing, continuation, accommodation, careers and self-service.",
+      "kind": "all",
+      "include": [
+        "STUDENTS",
+        "SUPPORT",
+        "SU",
+        "S_SUPPORT",
+        "B_ADJUST",
+        "B_EC",
+        "B_APPEAL",
+        "B_WELLBEING",
+        "B_ENGAGE",
+        "B_CAREERS",
+        "B_ACCOM",
+        "B_GRADUATE",
+        "A_CASE",
+        "A_ENGAGE",
+        "A_CAREERS",
+        "A_HOUSING",
+        "AF_CASE",
+        "AS_CASE",
+        "I_STUDENT",
+        "D_SUPPORT",
+        "D_EC",
+        "D_CASE"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "07-research",
+      "title": "07 Research, knowledge exchange and impact",
+      "description": "Research service realisation viewpoint from proposal and ethics through award delivery, outputs, open dissemination and funder reporting.",
+      "kind": "all",
+      "include": [
+        "RESEARCH_OFFICE",
+        "PI",
+        "LIBRARY",
+        "UKRI",
+        "CAP_RESEARCH",
+        "S_RESEARCH",
+        "B_PROPOSE",
+        "B_ETHICS",
+        "B_AWARD",
+        "B_RESEARCH",
+        "B_PUBLISH",
+        "B_IMPACT",
+        "A_CRIS",
+        "A_ETHICS",
+        "A_REPO",
+        "AF_RESEARCH",
+        "AS_RESEARCH",
+        "D_PROPOSAL",
+        "D_ETHICS",
+        "D_RESEARCH",
+        "D_OUTPUT",
+        "TS_COMPUTE"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "08-operations",
+      "title": "08 Finance, people, estates and assurance",
+      "description": "Institutional operations viewpoint covering fees, procurement, workforce, estate management, quality assurance and assured external reporting.",
+      "kind": "all",
+      "include": [
+        "FINANCE",
+        "HR",
+        "ESTATES",
+        "REGISTRY",
+        "SENATE",
+        "S_OPERATIONS",
+        "B_PLAN",
+        "B_FEES",
+        "B_PROCURE",
+        "B_PEOPLE",
+        "B_ESTATE",
+        "B_RETURNS",
+        "B_QUALITY",
+        "A_ERP",
+        "A_HR",
+        "A_ESTATE",
+        "A_ANALYTICS",
+        "AF_OPERATIONS",
+        "AS_OPERATIONS",
+        "AS_INSIGHT",
+        "D_FINANCE",
+        "D_PEOPLE",
+        "D_ESTATE",
+        "D_RETURN",
+        "SLC",
+        "HESA",
+        "OFS",
+        "PSRB"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "09-applications",
+      "title": "09 Application cooperation and integration",
+      "description": "Application cooperation viewpoint showing shared integration and identity services, important data exchanges and authoritative records.",
+      "kind": "all",
+      "include": [
+        "A_CRM",
+        "A_SRS",
+        "A_VLE",
+        "A_ASSESS",
+        "A_CASE",
+        "A_CRIS",
+        "A_REPO",
+        "A_ERP",
+        "A_HR",
+        "A_ANALYTICS",
+        "A_INTEGRATION",
+        "A_IDENTITY",
+        "I_STUDENT",
+        "AS_INTEGRATE",
+        "AS_IDENTITY",
+        "D_APPLICATION",
+        "D_STUDENT",
+        "D_RESULTS",
+        "D_SUPPORT",
+        "D_PROPOSAL",
+        "D_IDENTITY"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "10-data-security",
+      "title": "10 Data governance, privacy and resilience",
+      "description": "Information and security viewpoint covering stewardship, sensitive case information, identity, reporting and recovery responsibilities.",
+      "kind": "all",
+      "include": [
+        "DPO",
+        "IT",
+        "P_DATA",
+        "P_SECURE",
+        "REQ_PRIVACY",
+        "REQ_RECOVERY",
+        "B_DATA",
+        "B_SECURITY",
+        "B_RETURNS",
+        "A_CASE",
+        "A_ETHICS",
+        "A_ITSM",
+        "A_IDENTITY",
+        "A_ANALYTICS",
+        "AF_IDENTITY",
+        "AS_IDENTITY",
+        "AF_INSIGHT",
+        "AS_INSIGHT",
+        "D_IDENTITY",
+        "D_CATALOGUE",
+        "D_RETURN",
+        "D_CASE",
+        "D_ETHICS",
+        "TS_RECOVER"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "11-technology",
+      "title": "11 Technology deployment and campus",
+      "description": "Technology usage and physical viewpoint showing hosting, deployment artifacts, networks, recovery, research compute, campus spaces and equipment.",
+      "kind": "all",
+      "include": [
+        "T_CLOUD",
+        "T_CAMPUS",
+        "T_HPC",
+        "T_DEVICE",
+        "T_RUNTIME",
+        "T_DB",
+        "T_NETWORK",
+        "T_BACKUP",
+        "TF_HOST",
+        "TF_CONNECT",
+        "TF_RECOVER",
+        "TF_COMPUTE",
+        "TS_HOST",
+        "TS_CONNECT",
+        "TS_RECOVER",
+        "TS_COMPUTE",
+        "ART_SRS",
+        "ART_VLE",
+        "A_SRS",
+        "A_VLE",
+        "A_CRIS",
+        "A_ERP",
+        "B_RESEARCH",
+        "B_TEACH",
+        "B_LABS",
+        "CAMPUS",
+        "FAC_TEACH",
+        "FAC_LAB",
+        "EQUIP",
+        "MATERIAL"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "12-transformation",
+      "title": "12 Implementation and migration",
+      "description": "Implementation/migration viewpoint with baseline and target plateaus, gaps, work packages, deliverables and readiness dependencies. It is an illustrative change portfolio, not a dated delivery commitment.",
+      "kind": "all",
+      "include": [
+        "EXEC",
+        "PL_BASE",
+        "GAP_DATA",
+        "GAP_SUPPORT",
+        "CA_TRANSFORM",
+        "WP_DATA",
+        "WP_STUDENT",
+        "WP_SUPPORT",
+        "WP_RESILIENCE",
+        "DEL_DATA",
+        "DEL_STUDENT",
+        "DEL_SUPPORT",
+        "DEL_RECOVERY",
+        "EV_READY",
+        "PL_TARGET",
+        "P_DATA",
+        "REQ_ADJUST",
+        "REQ_RECOVERY",
+        "O_SUCCESS",
+        "G_RESILIENT",
+        "A_SRS",
+        "A_IDENTITY",
+        "A_CASE"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "13-digital-services",
+      "title": "13 Digital service realisation",
+      "description": "Application behaviour viewpoint showing which components perform functions, which functions realise services, and the business processes those services support.",
+      "kind": "all",
+      "include": [
+        "IT",
+        "CAP_DIGITAL",
+        "A_INTEGRATION",
+        "AF_INTEGRATE",
+        "AS_INTEGRATE",
+        "A_IDENTITY",
+        "AF_IDENTITY",
+        "AS_IDENTITY",
+        "A_ANALYTICS",
+        "AF_INSIGHT",
+        "AS_INSIGHT",
+        "A_VLE",
+        "AF_LEARNING",
+        "AS_LEARNING",
+        "A_ASSESS",
+        "AF_ASSESS",
+        "AS_ASSESS",
+        "A_LIBRARY",
+        "D_LEARNING",
+        "B_TEACH",
+        "B_EXAMS",
+        "B_RETURNS"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "14-sector-ecosystem",
+      "title": "14 UK sector and partner ecosystem",
+      "description": "Cooperation viewpoint for the applicable England-based provider context, covering admissions, student finance, sector data, regulation, research, professional recognition and student review.",
+      "kind": "all",
+      "include": [
+        "UNI",
+        "STUDENTS",
+        "UCAS",
+        "SLC",
+        "HESA",
+        "OFS",
+        "UKRI",
+        "PSRB",
+        "EMPLOYERS",
+        "OIA",
+        "SU",
+        "B_APPLY",
+        "B_OFFER",
+        "B_CONFIRM",
+        "B_FEES",
+        "B_RETURNS",
+        "B_PROPOSE",
+        "B_IMPACT",
+        "B_QUALITY",
+        "B_PLACEMENT",
+        "B_APPEAL",
+        "S_ADMISSION",
+        "S_EDUCATION",
+        "S_SUPPORT"
+      ],
+      "layout": "Drag&Drop"
+    },
+    {
+      "key": "15-application-inventory",
+      "title": "15 Application inventory",
+      "description": "Inventory of application components and their responsibilities; System Grid intentionally omits connectors.",
+      "kind": "all",
+      "include": [
+        "A_CRM",
+        "A_SRS",
+        "A_VLE",
+        "A_ASSESS",
+        "A_TIMETABLE",
+        "A_LIBRARY",
+        "A_PLACEMENT",
+        "A_CASE",
+        "A_ENGAGE",
+        "A_CAREERS",
+        "A_HOUSING",
+        "A_CRIS",
+        "A_ETHICS",
+        "A_REPO",
+        "A_ERP",
+        "A_HR",
+        "A_ESTATE",
+        "A_INTEGRATION",
+        "A_IDENTITY",
+        "A_ANALYTICS",
+        "A_ITSM"
+      ],
+      "layout": "SystemGrid"
+    },
+    {
+      "key": "All",
+      "title": "All elements",
+      "description": "Whole-model overview; use the scoped viewpoints for readable working diagrams.",
+      "kind": "all",
+      "include": [
+        "*"
+      ]
+    }
+  ],
+  "activeView": "01-strategy"
+}

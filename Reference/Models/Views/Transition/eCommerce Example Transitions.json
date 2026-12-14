@@ -10,14 +10,9 @@
       "refData": "MODELTYPE"
     },
     "LAYOUT": {
-      "value": "HorizontalFlow",
+      "value": "Drag&Drop",
       "inputType": "select",
       "refData": "LAYOUTTYPE"
-    },
-    "VIEW": {
-      "value": "Transition",
-      "inputType": "select",
-      "refData": "VIEWTYPE"
     },
     "Author": {
       "value": "RevelationCore Team",
@@ -30,6 +25,9 @@
     "Last Updated": {
       "value": "20250521",
       "inputType": "text"
+    },
+    "VIEW": {
+      "value": "Roadmap"
     }
   },
   "systems": [
@@ -37,7 +35,6 @@
       "ID": "S1",
       "TEXT": "On-Prem Website",
       "TYPE": "SYSTEM",
-      "END": "T3",
       "Description": "Initial public-facing site for browsing/orders",
       "Owner/Department": "Digital/Web Team",
       "Primary Function": "E-commerce storefront",
@@ -63,7 +60,6 @@
       "ID": "S2",
       "TEXT": "Legacy CRM",
       "TYPE": "SYSTEM",
-      "END": "T2",
       "Description": "Manages customer records (legacy)",
       "Owner/Department": "Sales & Marketing",
       "Primary Function": "Customer management",
@@ -89,16 +85,15 @@
       "ID": "S3",
       "TEXT": "Legacy ERP",
       "TYPE": "SYSTEM",
-      "END": "T3",
       "Description": "Core backend for orders, inventory, billing",
       "Owner/Department": "Operations",
       "Primary Function": "Enterprise resource mgmt",
-      "Technology Stack": "On-Prem ERP (SAP)",
-      "Product/Vendor": "SAP",
+      "Technology Stack": "On-Prem ERP (Corvant)",
+      "Product/Vendor": "Corvant",
       "Number of Users": 200,
       "License Information": "Annual subscription",
       "Cost": "$200,000/year",
-      "Support Provider": "SAP Support",
+      "Support Provider": "Corvant Support",
       "Support Hours": 45497,
       "TIME Status": "Migrate",
       "Issues/Challenges": "High customization cost",
@@ -115,16 +110,15 @@
       "ID": "S4",
       "TEXT": "On-Prem Data Warehouse",
       "TYPE": "SYSTEM",
-      "END": "T3",
       "Description": "Centralized reporting & analytics store",
       "Owner/Department": "BI/Analytics",
       "Primary Function": "Reporting & Analytics",
-      "Technology Stack": "On-Prem DW (Oracle)",
-      "Product/Vendor": "Oracle",
+      "Technology Stack": "On-Prem DW (Orvane)",
+      "Product/Vendor": "Orvane",
       "Number of Users": 50,
       "License Information": "Annual license",
       "Cost": "$80,000/year",
-      "Support Provider": "Oracle Support",
+      "Support Provider": "Orvane Support",
       "Support Hours": "9-5 M-F",
       "TIME Status": "Migrate",
       "Issues/Challenges": "Delayed reporting",
@@ -144,12 +138,12 @@
       "Description": "External service to process payments",
       "Owner/Department": "Finance/External",
       "Primary Function": "Payment processing",
-      "Technology Stack": "External Gateway (Stripe)",
-      "Product/Vendor": "Stripe",
+      "Technology Stack": "External Gateway (Paventa)",
+      "Product/Vendor": "Paventa",
       "Number of Users": "N/A",
       "License Information": "Transaction-based",
       "Cost": "Variable",
-      "Support Provider": "Stripe Support",
+      "Support Provider": "Paventa Support",
       "Support Hours": 45497,
       "TIME Status": "Tolerate",
       "Issues/Challenges": "Integration complexity",
@@ -166,16 +160,15 @@
       "ID": "S6",
       "TEXT": "API Gateway",
       "TYPE": "SYSTEM",
-      "START": "T1",
       "Description": "Central API management layer",
       "Owner/Department": "IT Architecture",
       "Primary Function": "Integration & Security",
-      "Technology Stack": "AWS API Gateway",
-      "Product/Vendor": "AWS",
+      "Technology Stack": "Nimbara API Gateway",
+      "Product/Vendor": "Nimbara Cloud",
       "Number of Users": "N/A",
       "License Information": "N/A",
       "Cost": "$20,000/year",
-      "Support Provider": "AWS Support",
+      "Support Provider": "Nimbara Support",
       "Support Hours": 45497,
       "TIME Status": "Invest",
       "Issues/Challenges": "Initial integration",
@@ -193,7 +186,6 @@
       "ID": "S7",
       "TEXT": "Product Microservice",
       "TYPE": "SYSTEM",
-      "START": "T1",
       "Description": "Serves product catalog data",
       "Owner/Department": "Product Management",
       "Primary Function": "Product data service",
@@ -220,16 +212,15 @@
       "ID": "S8",
       "TEXT": "SaaS CRM",
       "TYPE": "SYSTEM",
-      "START": "T2",
       "Description": "Cloud-based CRM replacing Legacy CRM",
       "Owner/Department": "Sales & Marketing",
       "Primary Function": "Customer management",
-      "Technology Stack": "Salesforce Cloud",
-      "Product/Vendor": "Salesforce",
+      "Technology Stack": "Relatia Cloud",
+      "Product/Vendor": "Relatia",
       "Number of Users": 120,
       "License Information": "Per user/month",
       "Cost": "$150,000/year",
-      "Support Provider": "Salesforce Support",
+      "Support Provider": "Relatia Support",
       "Support Hours": 45497,
       "TIME Status": "Invest",
       "Issues/Challenges": "Integration w/ microservices",
@@ -246,7 +237,6 @@
       "ID": "S9",
       "TEXT": "Order Microservice",
       "TYPE": "SYSTEM",
-      "START": "T3",
       "Description": "Orchestrates order placement & fulfillment logic",
       "Owner/Department": "Sales & Operations",
       "Primary Function": "Order management",
@@ -272,7 +262,6 @@
       "ID": "S10",
       "TEXT": "Payment Microservice",
       "TYPE": "SYSTEM",
-      "START": "T3",
       "Description": "Handles payments and integrates w/ Payment Processor",
       "Owner/Department": "Finance/IT",
       "Primary Function": "Payment orchestration",
@@ -298,7 +287,6 @@
       "ID": "S11",
       "TEXT": "Inventory Microservice",
       "TYPE": "SYSTEM",
-      "START": "T3",
       "Description": "Manages and tracks inventory in real-time",
       "Owner/Department": "Operations",
       "Primary Function": "Inventory tracking",
@@ -324,12 +312,11 @@
       "ID": "S12",
       "TEXT": "Modern Cloud Data WH",
       "TYPE": "SYSTEM",
-      "START": "T3",
       "Description": "Cloud-based, scalable analytics and reporting",
       "Owner/Department": "BI/Analytics",
       "Primary Function": "Analytics & Insights",
-      "Technology Stack": "Snowflake/BigQuery",
-      "Product/Vendor": "Snowflake/Google",
+      "Technology Stack": "Strataform",
+      "Product/Vendor": "Strataform",
       "Number of Users": 50,
       "License Information": "Annual subscription",
       "Cost": "$90,000/year",
@@ -350,11 +337,10 @@
       "ID": "S13",
       "TEXT": "Cloud-Native Website",
       "TYPE": "SYSTEM",
-      "START": "T3",
       "Description": "New responsive front-end for customers",
       "Owner/Department": "Digital/Web Team",
       "Primary Function": "E-commerce storefront",
-      "Technology Stack": "React/Next.js on AWS",
+      "Technology Stack": "React/Next.js on Nimbara Cloud",
       "Product/Vendor": "In-house",
       "Number of Users": "N/A",
       "License Information": "N/A",
@@ -455,7 +441,6 @@
       "TOID": "S1",
       "TYPE": "->",
       "TEXT": "Browsing, Order placement (as-is)",
-      "END": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "HTTP (Web UI)",
       "Security Measures": "Encrypted (HTTPS)",
@@ -471,7 +456,6 @@
       "TOID": "S3",
       "TYPE": "->",
       "TEXT": "Product catalog, Order submission",
-      "END": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "Direct API",
       "Security Measures": "Encrypted",
@@ -487,7 +471,6 @@
       "TOID": "S2",
       "TYPE": "->",
       "TEXT": "Batch customer/order sync (as-is)",
-      "END": "T2",
       "Frequency": "Nightly",
       "Method of Integration": "Batch ETL",
       "Security Measures": "Secure ETL",
@@ -503,7 +486,6 @@
       "TOID": "S5",
       "TYPE": "->",
       "TEXT": "Payment authorization",
-      "END": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "API",
       "Security Measures": "Encrypted (TLS)",
@@ -519,7 +501,6 @@
       "TOID": "S4",
       "TYPE": "->",
       "TEXT": "Batch updates for reporting (ERP to DW)",
-      "END": "T3",
       "Frequency": "Daily",
       "Method of Integration": "Batch ETL",
       "Security Measures": "Secure ETL",
@@ -535,7 +516,6 @@
       "TOID": "S4",
       "TYPE": "->",
       "TEXT": "Batch updates for reporting (CRM to DW)",
-      "END": "T3",
       "Frequency": "Daily",
       "Method of Integration": "Batch ETL",
       "Security Measures": "Secure ETL",
@@ -551,7 +531,6 @@
       "TOID": "S7",
       "TYPE": "->",
       "TEXT": "Product browsing (introduced at T1 via API Gateway)",
-      "START": "T1",
       "Frequency": "Real-time",
       "Method of Integration": "API (via Gateway)",
       "Security Measures": "Encrypted (TLS)",
@@ -568,8 +547,6 @@
       "TOID": "S7",
       "TYPE": "->",
       "TEXT": "Product Data Sync Tool (temp at T1)",
-      "START": "T1",
-      "END": "T1",
       "Frequency": "Hourly",
       "Method of Integration": "Script + Secure Transfer",
       "Security Measures": "Encrypted file transfer",
@@ -586,8 +563,6 @@
       "TOID": "S8",
       "TYPE": "->",
       "TEXT": "Real-time customer/order updates (T2)",
-      "START": "T2",
-      "END": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "API (via Gateway)",
       "Security Measures": "Encrypted (TLS)",
@@ -603,7 +578,6 @@
       "TOID": "S8",
       "TYPE": "->",
       "TEXT": "Customer management interface (T2)",
-      "START": "T2",
       "Frequency": "On-demand",
       "Method of Integration": "Web UI (SaaS portal)",
       "Security Measures": "Encrypted (HTTPS)",
@@ -619,8 +593,6 @@
       "TOID": "S4",
       "TYPE": "->",
       "TEXT": "Customer data for reporting (T2)",
-      "START": "T2",
-      "END": "T3",
       "Frequency": "Daily",
       "Method of Integration": "Batch ETL",
       "Security Measures": "Secure ETL",
@@ -636,7 +608,6 @@
       "TOID": "S13",
       "TYPE": "->",
       "TEXT": "Browsing, orders (T3)",
-      "START": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "HTTPS (Cloud Frontend)",
       "Security Measures": "Encrypted (TLS)",
@@ -652,7 +623,6 @@
       "TOID": "S9",
       "TYPE": "->",
       "TEXT": "Order placement (T3 via API Gateway)",
-      "START": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "API (via Gateway)",
       "Security Measures": "Encrypted (TLS)",
@@ -668,7 +638,6 @@
       "TOID": "S10",
       "TYPE": "->",
       "TEXT": "Payment authorization flow (T3)",
-      "START": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "API",
       "Security Measures": "Encrypted (TLS)",
@@ -684,7 +653,6 @@
       "TOID": "S7",
       "TYPE": "->",
       "TEXT": "Check product availability (T3)",
-      "START": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "API",
       "Security Measures": "Encrypted (TLS)",
@@ -700,7 +668,6 @@
       "TOID": "S11",
       "TYPE": "->",
       "TEXT": "Update inventory post-order (T3)",
-      "START": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "API",
       "Security Measures": "Encrypted (TLS)",
@@ -716,7 +683,6 @@
       "TOID": "S12",
       "TYPE": "->",
       "TEXT": "Customer/Order data for analytics (T3)",
-      "START": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "Streaming/ETL",
       "Security Measures": "Encrypted stream",
@@ -732,7 +698,6 @@
       "TOID": "S12",
       "TYPE": "->",
       "TEXT": "Product data for analytics (T3)",
-      "START": "T3",
       "Frequency": "Hourly",
       "Method of Integration": "ETL/API",
       "Security Measures": "Secure ETL",
@@ -748,7 +713,6 @@
       "TOID": "S5",
       "TYPE": "->",
       "TEXT": "Payment authorization & settlement (T3)",
-      "START": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "API",
       "Security Measures": "Encrypted (TLS)",
@@ -764,7 +728,6 @@
       "TOID": "S12",
       "TYPE": "->",
       "TEXT": "Inventory snapshots (T3)",
-      "START": "T3",
       "Frequency": "Hourly",
       "Method of Integration": "ETL/API",
       "Security Measures": "Secure ETL",
@@ -780,7 +743,6 @@
       "TOID": "S12",
       "TYPE": "->",
       "TEXT": "Order history for analytics (T3)",
-      "START": "T3",
       "Frequency": "Real-time",
       "Method of Integration": "Stream/ETL",
       "Security Measures": "Encrypted streaming",
@@ -790,5 +752,93 @@
       "From": "Order Microservice",
       "To": "Modern Cloud Data WH"
     }
-  ]
+  ],
+  "views": [
+    {
+      "key": "All",
+      "kind": "all",
+      "include": [
+        "*"
+      ]
+    },
+    {
+      "key": "Roadmap",
+      "kind": "all",
+      "include": [
+        "*"
+      ],
+      "layout": "Drag&Drop",
+      "animation": [
+        {
+          "label": "T1",
+          "add": [
+            "S6",
+            "S7"
+          ],
+          "addInteractions": [
+            "I6",
+            "I7"
+          ],
+          "removeInteractions": [
+            "I7"
+          ]
+        },
+        {
+          "label": "T2",
+          "add": [
+            "S8"
+          ],
+          "remove": [
+            "S2"
+          ],
+          "addInteractions": [
+            "I8",
+            "I9",
+            "I10"
+          ],
+          "removeInteractions": [
+            "I3"
+          ]
+        },
+        {
+          "label": "T3",
+          "add": [
+            "S9",
+            "S10",
+            "S11",
+            "S12",
+            "S13"
+          ],
+          "remove": [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          "addInteractions": [
+            "I11",
+            "I12",
+            "I13",
+            "I14",
+            "I15",
+            "I16",
+            "I17",
+            "I18",
+            "I19",
+            "I20"
+          ],
+          "removeInteractions": [
+            "I1",
+            "I2",
+            "I4",
+            "I5",
+            "I21",
+            "I8",
+            "I10"
+          ]
+        }
+      ],
+      "openAt": "initial"
+    }
+  ],
+  "activeView": "Roadmap"
 }

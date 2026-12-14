@@ -18,8 +18,12 @@
     },
     "LAYOUT": {
       "inputType": "select",
-      "value": "HorizontalFlow",
+      "value": "Drag&Drop",
       "refData": "LAYOUTTYPE"
+    },
+    "VIEW": {
+      "inputType": "text",
+      "value": "default"
     }
   },
   "systems": [
@@ -27,106 +31,91 @@
       "ID": "1",
       "TEXT": "ERP",
       "TYPE": "SYSTEM",
-      "Description": "Central software system for managing core business processes.",
-      "selected": true
+      "Description": "Central software system for managing core business processes."
     },
     {
       "ID": "2",
       "TEXT": "MES",
       "TYPE": "SYSTEM",
-      "Description": "Controls and monitors the production process on the factory floor.",
-      "selected": false
+      "Description": "Controls and monitors the production process on the factory floor."
     },
     {
       "ID": "3",
       "TEXT": "SCADA",
       "TYPE": "SYSTEM",
-      "Description": "Provides real-time process control and monitors plant floor machinery.",
-      "selected": false
+      "Description": "Provides real-time process control and monitors plant floor machinery."
     },
     {
       "ID": "4",
       "TEXT": "PLM",
       "TYPE": "SYSTEM",
-      "Description": "Manages the entire lifecycle of a product from inception to disposal.",
-      "selected": false
+      "Description": "Manages the entire lifecycle of a product from inception to disposal."
     },
     {
       "ID": "5",
       "TEXT": "CRM",
       "TYPE": "SYSTEM",
-      "Description": "Helps manage a company’s interactions with current and potential customers.",
-      "selected": false
+      "Description": "Helps manage a company’s interactions with current and potential customers."
     },
     {
       "ID": "6",
       "TEXT": "WMS",
       "TYPE": "SYSTEM",
-      "Description": "Supports day-to-day operations in a warehouse.",
-      "selected": false
+      "Description": "Supports day-to-day operations in a warehouse."
     },
     {
       "ID": "7",
       "TEXT": "Quality Management System",
       "TYPE": "SYSTEM",
-      "Description": "Manages and improves quality processes for products.",
-      "selected": false
+      "Description": "Manages and improves quality processes for products."
     },
     {
       "ID": "8",
       "TEXT": "Supply Chain Management System",
       "TYPE": "SYSTEM",
-      "Description": "Manages the flow of goods and services in the supply chain.",
-      "selected": false
+      "Description": "Manages the flow of goods and services in the supply chain."
     },
     {
       "ID": "9",
       "TEXT": "Maintenance Management System",
       "TYPE": "SYSTEM",
-      "Description": "Manages maintenance activities and schedules repairs.",
-      "selected": false
+      "Description": "Manages maintenance activities and schedules repairs."
     },
     {
       "ID": "10",
       "TEXT": "Operators",
       "TYPE": "ACTOR",
-      "Description": "Individuals working on the factory floor.",
-      "selected": false
+      "Description": "Individuals working on the factory floor."
     },
     {
       "ID": "11",
       "TEXT": "Engineers",
       "TYPE": "ACTOR",
-      "Description": "Use systems for product design and quality assurance.",
-      "selected": false
+      "Description": "Use systems for product design and quality assurance."
     },
     {
       "ID": "12",
       "TEXT": "Supply Chain Managers",
       "TYPE": "ACTOR",
-      "Description": "Utilize systems for logistics and inventory management.",
-      "selected": false
+      "Description": "Utilize systems for logistics and inventory management."
     },
     {
       "ID": "13",
       "TEXT": "Sales and Marketing Professionals",
       "TYPE": "ACTOR",
-      "Description": "Use the CRM system to manage customer relationships and sales.",
-      "selected": false
+      "Description": "Use the CRM system to manage customer relationships and sales."
     },
     {
       "ID": "14",
       "TEXT": "Executive Management",
       "TYPE": "ACTOR",
-      "Description": "Relies on ERP and CRM for strategic planning and decision-making.",
-      "selected": false
+      "Description": "Relies on ERP and CRM for strategic planning and decision-making."
     },
     {
       "ID": "15",
       "TEXT": "IT Support Staff",
       "TYPE": "ACTOR",
-      "Description": "Provides technical support for all IT systems.",
-      "selected": false
+      "Description": "Provides technical support for all IT systems."
     }
   ],
   "interactions": [
@@ -137,7 +126,8 @@
       "TEXT": "Send Orders",
       "TYPE": "->",
       "Description": "production orders",
-      "selected": true
+      "From": "CRM",
+      "To": "ERP"
     },
     {
       "ID": "2",
@@ -146,7 +136,8 @@
       "TEXT": "Report Results",
       "TYPE": "->",
       "Description": "production updates",
-      "selected": true
+      "From": "MES",
+      "To": "ERP"
     },
     {
       "ID": "3",
@@ -155,7 +146,8 @@
       "TEXT": "Send Instructions",
       "TYPE": "->",
       "Description": "control instructions",
-      "selected": true
+      "From": "MES",
+      "To": "SCADA"
     },
     {
       "ID": "4",
@@ -164,7 +156,8 @@
       "TEXT": "Report Data",
       "TYPE": "->",
       "Description": "real-time data",
-      "selected": true
+      "From": "SCADA",
+      "To": "MES"
     },
     {
       "ID": "5",
@@ -173,7 +166,8 @@
       "TEXT": "Send Data",
       "TYPE": "->",
       "Description": "product data",
-      "selected": true
+      "From": "PLM",
+      "To": "ERP"
     },
     {
       "ID": "6",
@@ -182,7 +176,8 @@
       "TEXT": "Guide Production",
       "TYPE": "->",
       "Description": "production guidance",
-      "selected": true
+      "From": "PLM",
+      "To": "MES"
     },
     {
       "ID": "7",
@@ -191,7 +186,8 @@
       "TEXT": "Integrate Orders",
       "TYPE": "->",
       "Description": "customer orders",
-      "selected": true
+      "From": "CRM",
+      "To": "ERP"
     },
     {
       "ID": "8",
@@ -200,7 +196,8 @@
       "TEXT": "Send Data",
       "TYPE": "->",
       "Description": "inventory data",
-      "selected": true
+      "From": "ERP",
+      "To": "WMS"
     },
     {
       "ID": "9",
@@ -209,7 +206,8 @@
       "TEXT": "Update Inventory",
       "TYPE": "->",
       "Description": "inventory levels",
-      "selected": true
+      "From": "WMS",
+      "To": "ERP"
     },
     {
       "ID": "10",
@@ -218,7 +216,8 @@
       "TEXT": "Exchange Data",
       "TYPE": "->",
       "Description": "supply chain data",
-      "selected": true
+      "From": "ERP",
+      "To": "Supply Chain Management System"
     },
     {
       "ID": "11",
@@ -227,7 +226,8 @@
       "TEXT": "Report Quality",
       "TYPE": "->",
       "Description": "quality reports",
-      "selected": true
+      "From": "Quality Management System",
+      "To": "ERP"
     },
     {
       "ID": "21",
@@ -236,7 +236,8 @@
       "TEXT": "Operate",
       "TYPE": "->",
       "Description": "operate",
-      "selected": true
+      "From": "Operators",
+      "To": "MES"
     },
     {
       "ID": "22",
@@ -245,7 +246,8 @@
       "TEXT": "Configure",
       "TYPE": "->",
       "Description": "configure and manage",
-      "selected": true
+      "From": "Engineers",
+      "To": "MES"
     },
     {
       "ID": "23",
@@ -254,7 +256,8 @@
       "TEXT": "Manage Logistics",
       "TYPE": "->",
       "Description": "manage logistics",
-      "selected": true
+      "From": "Supply Chain Managers",
+      "To": "Supply Chain Management System"
     },
     {
       "ID": "24",
@@ -263,8 +266,9 @@
       "TEXT": "Manage Customer Relationships",
       "TYPE": "->",
       "Description": "manage customer relationships",
-      "selected": true
-   },
+      "From": "Sales and Marketing Professionals",
+      "To": "CRM"
+    },
     {
       "ID": "25",
       "FROMID": "14",
@@ -272,7 +276,8 @@
       "TEXT": "Strategic Planning",
       "TYPE": "->",
       "Description": "strategic planning and decision-making.",
-      "selected": true
+      "From": "Executive Management",
+      "To": "ERP"
     },
     {
       "ID": "26",
@@ -281,7 +286,8 @@
       "TEXT": "Support",
       "TYPE": "->",
       "Description": "Itechnical support",
-      "selected": true
+      "From": "IT Support Staff",
+      "To": "ERP"
     },
     {
       "ID": "27",
@@ -290,7 +296,8 @@
       "TEXT": "Monitor",
       "TYPE": "->",
       "Description": "monitor production processes",
-      "selected": true
+      "From": "Operators",
+      "To": "SCADA"
     },
     {
       "ID": "28",
@@ -299,7 +306,8 @@
       "TEXT": "Design",
       "TYPE": "->",
       "Description": "product design and development.",
-      "selected": true
+      "From": "Engineers",
+      "To": "PLM"
     },
     {
       "ID": "29",
@@ -308,7 +316,8 @@
       "TEXT": "Inventory Management",
       "TYPE": "->",
       "Description": "oversee inventory management",
-      "selected": true
+      "From": "Supply Chain Managers",
+      "To": "WMS"
     },
     {
       "ID": "30",
@@ -317,7 +326,215 @@
       "TEXT": "Quality Assurance",
       "TYPE": "->",
       "Description": "ensure product quality",
-      "selected": true
+      "From": "Sales and Marketing Professionals",
+      "To": "Quality Management System"
     }
-  ]
+  ],
+  "layouts": {
+    "default": {
+      "systems": {
+        "1": {
+          "isSelected": true,
+          "geometry": {
+            "x": 590,
+            "y": 420,
+            "width": 240,
+            "height": 160
+          }
+        },
+        "2": {
+          "isSelected": true,
+          "geometry": {
+            "x": 370,
+            "y": 120,
+            "width": 120,
+            "height": 80
+          }
+        },
+        "3": {
+          "isSelected": true,
+          "geometry": {
+            "x": 660,
+            "y": 120,
+            "width": 120,
+            "height": 80
+          }
+        },
+        "4": {
+          "isSelected": true,
+          "geometry": {
+            "x": 150,
+            "y": 290.0046875,
+            "width": 120,
+            "height": 80
+          }
+        },
+        "5": {
+          "isSelected": true,
+          "geometry": {
+            "x": 150,
+            "y": 578.5546875,
+            "width": 120,
+            "height": 80
+          }
+        },
+        "6": {
+          "isSelected": true,
+          "geometry": {
+            "x": 930,
+            "y": 357.5,
+            "width": 120,
+            "height": 80
+          }
+        },
+        "7": {
+          "isSelected": true,
+          "geometry": {
+            "x": 150,
+            "y": 783.5546875,
+            "width": 120,
+            "height": 80
+          }
+        },
+        "8": {
+          "isSelected": true,
+          "geometry": {
+            "x": 930,
+            "y": 582.5,
+            "width": 120,
+            "height": 80
+          }
+        },
+        "9": {
+          "isSelected": true,
+          "geometry": {
+            "x": 0,
+            "y": 1100,
+            "width": 120,
+            "height": 80
+          }
+        },
+        "10": {
+          "isSelected": true,
+          "geometry": {
+            "x": 0,
+            "y": 40,
+            "width": 50,
+            "height": 80
+          }
+        },
+        "11": {
+          "isSelected": true,
+          "geometry": {
+            "x": 0,
+            "y": 290.0046875,
+            "width": 50,
+            "height": 80
+          }
+        },
+        "12": {
+          "isSelected": true,
+          "geometry": {
+            "x": 685,
+            "y": 705,
+            "width": 50,
+            "height": 80
+          }
+        },
+        "13": {
+          "isSelected": true,
+          "geometry": {
+            "x": 0,
+            "y": 681.0546875,
+            "width": 50,
+            "height": 80
+          }
+        },
+        "14": {
+          "isSelected": true,
+          "geometry": {
+            "x": 405,
+            "y": 715,
+            "width": 50,
+            "height": 80
+          }
+        },
+        "15": {
+          "isSelected": true,
+          "geometry": {
+            "x": 405,
+            "y": 920,
+            "width": 50,
+            "height": 80
+          }
+        }
+      },
+      "edges": {
+        "1": {
+          "isSelected": true
+        },
+        "2": {
+          "isSelected": true
+        },
+        "3": {
+          "isSelected": true
+        },
+        "4": {
+          "isSelected": true
+        },
+        "5": {
+          "isSelected": true
+        },
+        "6": {
+          "isSelected": true
+        },
+        "7": {
+          "isSelected": true
+        },
+        "8": {
+          "isSelected": true
+        },
+        "9": {
+          "isSelected": true
+        },
+        "10": {
+          "isSelected": true
+        },
+        "11": {
+          "isSelected": true
+        },
+        "21": {
+          "isSelected": true
+        },
+        "22": {
+          "isSelected": true
+        },
+        "23": {
+          "isSelected": true
+        },
+        "24": {
+          "isSelected": true
+        },
+        "25": {
+          "isSelected": true
+        },
+        "26": {
+          "isSelected": true
+        },
+        "27": {
+          "isSelected": true
+        },
+        "28": {
+          "isSelected": true
+        },
+        "29": {
+          "isSelected": true
+        },
+        "30": {
+          "isSelected": true
+        }
+      },
+      "isHydrated": true
+    }
+  }
 }

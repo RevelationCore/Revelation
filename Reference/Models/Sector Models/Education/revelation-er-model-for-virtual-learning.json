@@ -10,14 +10,9 @@
       "refData": "MODELTYPE"
     },
     "LAYOUT": {
-      "value": "HorizontalFlow",
+      "value": "Drag&Drop",
       "inputType": "select",
       "refData": "LAYOUTTYPE"
-    },
-    "VIEW": {
-      "value": "Architecture",
-      "inputType": "select",
-      "refData": "VIEWTYPE"
     },
     "SYSTEMS": {
       "value": "Entities",
@@ -33,7 +28,7 @@
     },
     "Description": {
       "inputType": "text",
-      "value": "A high-level model describing entity relationships for  Moodle type Virtual Learning Environment "
+      "value": "A high-level model describing entity relationships for  typical Virtual Learning Environment "
     },
     "RevelationCore": {
       "inputType": "url",

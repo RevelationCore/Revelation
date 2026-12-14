@@ -14,11 +14,6 @@
       "inputType": "select",
       "refData": "LAYOUTTYPE"
     },
-    "VIEW": {
-      "value": "Architecture",
-      "inputType": "select",
-      "refData": "VIEWTYPE"
-    },
     "Detailed Description": {
       "value": "https://revelationcore.com/blogs/d2c-startup-to-multi-million-buyout-a-systems-blueprint.html",
       "inputType": "url"
@@ -33,7 +28,6 @@
       "ID": "ACCT",
       "TEXT": "Accounting",
       "TYPE": "SYSTEM",
-      "Example Products": "QuickBooks, Xero, NetSuite",
       "Description": "Central finance system for managing ledgers, invoices, and financial statements",
       "Key Capabilities": "General ledger, AP/AR, Bank reconciliation, Financial reporting",
       "Business Domain": "Finance & Accounting"
@@ -42,7 +36,6 @@
       "ID": "AFF",
       "TEXT": "Affiliate Network",
       "TYPE": "SYSTEM",
-      "Example Products": "Impact, Partnerize, Rakuten Advertising",
       "Description": "Tracks affiliate-driven sales and manages commission payouts",
       "Key Capabilities": "Affiliate tracking, Commission calculations, Partner management",
       "Business Domain": "Sales & Marketing"
@@ -51,7 +44,6 @@
       "ID": "AIR",
       "TEXT": "Flexible Database",
       "TYPE": "SYSTEM",
-      "Example Products": "Airtable, Knack, Caspio",
       "Description": "Cloud-based no-code database/spreadsheet for custom data tracking and workflows",
       "Key Capabilities": "Data modeling, Collaboration, Automation, Form-based inputs",
       "Business Domain": "Product & Project Management"
@@ -60,7 +52,6 @@
       "ID": "AMZ",
       "TEXT": "Marketplace Platform",
       "TYPE": "SYSTEM",
-      "Example Products": "Amazon, eBay, Walmart Marketplace",
       "Description": "Online storefront listing and order management for products",
       "Key Capabilities": "Product listings, Order processing, Shipping updates, Seller metrics",
       "Business Domain": "Sales Operations"
@@ -69,7 +60,6 @@
       "ID": "APP",
       "TEXT": "Finance Approvals",
       "TYPE": "SYSTEM",
-      "Example Products": "ApprovalMax, Tipalti",
       "Description": "Facilitates multi-step approvals for bills, invoices, or purchase orders",
       "Key Capabilities": "Approval workflows, Audit trail, Integration with accounting",
       "Business Domain": "Finance & Accounting"
@@ -78,7 +68,6 @@
       "ID": "BNK",
       "TEXT": "Banking",
       "TYPE": "SYSTEM",
-      "Example Products": "Chase, Wells Fargo, Bank of America",
       "Description": "Manages business bank accounts and processes incoming/outgoing transactions",
       "Key Capabilities": "Funds transfer, Bank statements, Payment processing, Balance tracking",
       "Business Domain": "Finance & Accounting"
@@ -87,7 +76,6 @@
       "ID": "CHAT",
       "TEXT": "Team Communication",
       "TYPE": "SYSTEM",
-      "Example Products": "Slack, Microsoft Teams, Discord",
       "Description": "Real-time messaging and channels for internal collaboration",
       "Key Capabilities": "Chat rooms, File sharing, Notifications, Bot integrations",
       "Business Domain": "Internal Communication"
@@ -96,7 +84,6 @@
       "ID": "CMS",
       "TEXT": "Headless CMS",
       "TYPE": "SYSTEM",
-      "Example Products": "DatoCMS, Contentful, Strapi",
       "Description": "Central repository for website or app content delivered via APIs",
       "Key Capabilities": "Content modeling, Editorial workflow, Multi-channel publishing, Versioning",
       "Business Domain": "Sales & Marketing"
@@ -105,7 +92,6 @@
       "ID": "CS",
       "TEXT": "Customer Support",
       "TYPE": "SYSTEM",
-      "Example Products": "Zendesk, Freshdesk, ServiceNow",
       "Description": "Manages customer inquiries, tickets, and service interactions",
       "Key Capabilities": "Ticketing, Multi-channel support, Knowledge base, SLA tracking",
       "Business Domain": "Customer Support & Service"
@@ -114,7 +100,6 @@
       "ID": "CUS",
       "TEXT": "Customers",
       "TYPE": "ACTOR",
-      "Example Products": "N/A",
       "Description": "End consumers purchasing products or subscriptions",
       "Key Capabilities": "N/A",
       "Business Domain": "Customer & Sales"
@@ -123,7 +108,6 @@
       "ID": "DWH",
       "TEXT": "Data Warehouse",
       "TYPE": "SYSTEM",
-      "Example Products": "Snowflake, Amazon Redshift, Google BigQuery",
       "Description": "Centralized storage of consolidated enterprise data for analysis and reporting",
       "Key Capabilities": "ETL/ELT, Historical data, Integration with BI tools, Scalable queries",
       "Business Domain": "Analytics & Reporting"
@@ -132,7 +116,6 @@
       "ID": "ECP",
       "TEXT": "E-Commerce Platform",
       "TYPE": "SYSTEM",
-      "Example Products": "Shopify, Magento, WooCommerce",
       "Description": "Online storefront with product catalog, checkout, and order tracking",
       "Key Capabilities": "Direct-to-consumer sales, Payment integration, Promotions, Order management",
       "Business Domain": "Sales Operations"
@@ -141,7 +124,6 @@
       "ID": "ERP",
       "TEXT": "ERP & Fulfillment",
       "TYPE": "SYSTEM",
-      "Example Products": "Fulfil, NetSuite ERP, SAP Business One",
       "Description": "Coordinates inventory, procurement, and order fulfillment across channels",
       "Key Capabilities": "Inventory mgmt, Multi-channel orders, Warehouse operations, Purchasing",
       "Business Domain": "Operations & Supply Chain"
@@ -150,7 +132,6 @@
       "ID": "FIN",
       "TEXT": "Finance",
       "TYPE": "ACTOR",
-      "Example Products": "N/A",
       "Description": "Finance team handling budgets, reporting, and manual financial processes",
       "Key Capabilities": "Budget oversight, Financial analysis, Payments, Compliance",
       "Business Domain": "Finance & Accounting"
@@ -159,7 +140,6 @@
       "ID": "HRG",
       "TEXT": "Human Resources",
       "TYPE": "ACTOR",
-      "Example Products": "N/A",
       "Description": "HR team handling hiring, onboarding, and other manual HR activities",
       "Key Capabilities": "Recruitment, Policy compliance, Performance management, Employee relations",
       "Business Domain": "Human Resources"
@@ -168,7 +148,6 @@
       "ID": "HRIS",
       "TEXT": "HR Information System",
       "TYPE": "SYSTEM",
-      "Example Products": "Workday, BambooHR, ADP Workforce Now",
       "Description": "Maintains employee records, roles, and HR workflows",
       "Key Capabilities": "Employee data, Onboarding, Time-off tracking, Org charts",
       "Business Domain": "Human Resources"
@@ -177,7 +156,6 @@
       "ID": "KB",
       "TEXT": "Knowledge Base",
       "TYPE": "SYSTEM",
-      "Example Products": "Confluence, Notion, SharePoint",
       "Description": "Central documentation platform for internal knowledge sharing",
       "Key Capabilities": "Wiki pages, Document collaboration, Version history, Search",
       "Business Domain": "Internal Communication"
@@ -186,7 +164,6 @@
       "ID": "MA",
       "TEXT": "Marketing Automation",
       "TYPE": "SYSTEM",
-      "Example Products": "Klaviyo, HubSpot, Marketo",
       "Description": "Manages email, SMS, and other automated campaigns based on customer behavior",
       "Key Capabilities": "Segmentation, Campaign triggers, Analytics, Personalization",
       "Business Domain": "Sales & Marketing"
@@ -195,7 +172,6 @@
       "ID": "PAY",
       "TEXT": "Payment Processor",
       "TYPE": "SYSTEM",
-      "Example Products": "Stripe, PayPal, Adyen",
       "Description": "External gateway for card or digital payments authorization and settlement",
       "Key Capabilities": "Payment authorization, Refunds, Secure tokenization, Fraud checks",
       "Business Domain": "Finance & Accounting"
@@ -204,7 +180,6 @@
       "ID": "PLN",
       "TEXT": "Enterprise Planning",
       "TYPE": "SYSTEM",
-      "Example Products": "Anaplan, Adaptive Insights, Oracle Hyperion",
       "Description": "Budgeting, forecasting, and scenario modeling across finance and operations",
       "Key Capabilities": "Multi-dimensional modeling, What-if analysis, Collaboration, Reporting",
       "Business Domain": "Finance & Strategy"
@@ -213,7 +188,6 @@
       "ID": "POS",
       "TEXT": "POS Terminal",
       "TYPE": "SYSTEM",
-      "Example Products": "Square, Lightspeed, Toast",
       "Description": "Physical device for in-person card transactions and payment capture",
       "Key Capabilities": "Card processing, Payment approvals, Receipt printing, Offline mode",
       "Business Domain": "Sales Operations"
@@ -222,7 +196,6 @@
       "ID": "PRG",
       "TEXT": "Payroll",
       "TYPE": "ACTOR",
-      "Example Products": "N/A",
       "Description": "Payroll function for managing employee compensation and compliance",
       "Key Capabilities": "Manual wage calculations, Payslip distribution, Tax compliance",
       "Business Domain": "HR & Finance"
@@ -231,7 +204,6 @@
       "ID": "PRL",
       "TEXT": "Payroll System",
       "TYPE": "SYSTEM",
-      "Example Products": "IRIS, ADP Payroll, Paychex",
       "Description": "Calculates employee wages, taxes, and generates payslips",
       "Key Capabilities": "Pay runs, Tax & pension processing, Payslip generation, Compliance reporting",
       "Business Domain": "HR & Finance"
@@ -240,7 +212,6 @@
       "ID": "REV",
       "TEXT": "Reviews Platform",
       "TYPE": "SYSTEM",
-      "Example Products": "Trustpilot, Yotpo, Feefo",
       "Description": "Collects and displays customer feedback and product/service ratings",
       "Key Capabilities": "Review invitations, Rating widgets, Reputation management, Analytics",
       "Business Domain": "Customer Service & Marketing"
@@ -249,7 +220,6 @@
       "ID": "RTP",
       "TEXT": "Retail Partners",
       "TYPE": "ACTOR",
-      "Example Products": "N/A",
       "Description": "Wholesale or retail partners that carry or resell the company’s products",
       "Key Capabilities": "N/A",
       "Business Domain": "B2B Sales & Distribution"
@@ -258,7 +228,6 @@
       "ID": "SEA",
       "TEXT": "Search Ads",
       "TYPE": "SYSTEM",
-      "Example Products": "Google Ads, Bing Ads, Yahoo Gemini",
       "Description": "Paid search advertising platform for keyword bidding and campaign management",
       "Key Capabilities": "Keyword targeting, Ad creation, Conversion tracking, Reporting",
       "Business Domain": "Sales & Marketing"
@@ -267,7 +236,6 @@
       "ID": "SCM",
       "TEXT": "Social Commerce",
       "TYPE": "SYSTEM",
-      "Example Products": "TikTok Shop, Instagram Shopping, Facebook Shop",
       "Description": "In-app product listings, checkout, and promotions on social media platforms",
       "Key Capabilities": "Product feeds, In-app checkout, Influencer campaigns, Order sync",
       "Business Domain": "Sales & Marketing"
@@ -276,7 +244,6 @@
       "ID": "SOC",
       "TEXT": "Social Ads Platform",
       "TYPE": "SYSTEM",
-      "Example Products": "Meta Ads Manager, LinkedIn Ads, Twitter Ads",
       "Description": "Runs advertising campaigns on social media networks and tracks performance",
       "Key Capabilities": "Audience targeting, Retargeting, Creative management, Conversion metrics",
       "Business Domain": "Sales & Marketing"
@@ -285,7 +252,6 @@
       "ID": "SHT",
       "TEXT": "Spreadsheets",
       "TYPE": "SYSTEM",
-      "Example Products": "Microsoft Excel, Google Sheets, Apple Numbers",
       "Description": "Manual data entry and collaboration tool for ad hoc reporting or analysis",
       "Key Capabilities": "Flexible data tables, Formulas, Shared editing, Quick exports",
       "Business Domain": "General Productivity"
@@ -294,7 +260,6 @@
       "ID": "SUB",
       "TEXT": "Subscription Management",
       "TYPE": "SYSTEM",
-      "Example Products": "Recharge, Zuora, Chargebee",
       "Description": "Oversees recurring billing and subscription-based product orders",
       "Key Capabilities": "Recurring payments, Plan management, Customer portal, Billing cycles",
       "Business Domain": "Sales Operations"
@@ -303,7 +268,6 @@
       "ID": "SUP",
       "TEXT": "Suppliers",
       "TYPE": "ACTOR",
-      "Example Products": "N/A",
       "Description": "External vendors providing materials or finished goods for production",
       "Key Capabilities": "N/A",
       "Business Domain": "Supply Chain"
@@ -312,7 +276,6 @@
       "ID": "TPL",
       "TEXT": "3PL Fulfillment",
       "TYPE": "ACTOR",
-      "Example Products": "N/A",
       "Description": "Third-party logistics provider handling warehousing and shipping",
       "Key Capabilities": "Inventory storage, Pick/pack/ship, Returns processing, Delivery tracking",
       "Business Domain": "Operations & Logistics"
@@ -321,7 +284,6 @@
       "ID": "WAN",
       "TEXT": "Web Analytics",
       "TYPE": "SYSTEM",
-      "Example Products": "Google Analytics, Adobe Analytics, Mixpanel",
       "Description": "Tracks website visitor behavior, conversions, and performance metrics",
       "Key Capabilities": "Traffic analysis, Funnel reports, E-commerce tracking, Real-time data",
       "Business Domain": "Sales & Marketing"
@@ -330,7 +292,6 @@
       "ID": "PM",
       "TEXT": "Project Management",
       "TYPE": "SYSTEM",
-      "Example Products": "Jira, Asana, Trello",
       "Description": "Central platform for planning, tracking, and managing projects and tasks",
       "Key Capabilities": "Task tracking, Project planning, Collaboration, Deadline management",
       "Business Domain": "Product & Project Management"
@@ -339,7 +300,6 @@
       "ID": "BI",
       "TEXT": "Business Intelligence",
       "TYPE": "SYSTEM",
-      "Example Products": "Tableau, Microsoft Power BI, Looker",
       "Description": "Analytics and reporting tools for visualizing data and insights",
       "Key Capabilities": "Data visualization, Dashboarding, Ad-hoc analysis, Reporting",
       "Business Domain": "Analytics & Reporting"

@@ -10,14 +10,9 @@
       "refData": "MODELTYPE"
     },
     "LAYOUT": {
-      "value": "HorizontalFlow",
+      "value": "Drag&Drop",
       "inputType": "select",
       "refData": "LAYOUTTYPE"
-    },
-    "VIEW": {
-      "value": "Capability",
-      "inputType": "select",
-      "refData": "VIEWTYPE"
     },
     "Description": {
       "inputType": "text",
