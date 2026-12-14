@@ -75,7 +75,7 @@ The schema is versioned (currently 2.0.0); see [`schema/README.md`](schema/READM
 ## Quick start
 
 ```
-1. Copy reference/models/Getting Started/basic.json from this repo
+1. Copy reference/models/getting-started/basic.json from this repo
 2. Edit the JSON to describe your system
 3. Open https://revelationcore.com/app/index.html and drag the file in
 ```

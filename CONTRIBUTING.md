@@ -8,7 +8,7 @@ There are two ways to contribute: (a) submit a reference model, or (b) report a 
 
 ```
 1. Fork this repository
-2. Copy reference/models/Getting Started/basic.json to models/<sector>/<your-model-name>.json
+2. Copy reference/models/getting-started/basic.json to models/<sector>/<your-model-name>.json
    Example: models/healthcare/patient-journey.json
 3. Edit the JSON to represent your architecture
 4. Validate your model against the schema: schema/revelation-model.schema.json
