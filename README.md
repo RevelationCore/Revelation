@@ -75,7 +75,7 @@ The schema is versioned (currently 2.0.0); see [`schema/README.md`](schema/READM
 ## Quick start
 
 ```
-1. Copy Reference/Models/Getting Started/basic.json from this repo
+1. Copy reference/Models/Getting Started/basic.json from this repo
 2. Edit the JSON to describe your system
 3. Open https://revelationcore.com/app/index.html and drag the file in
 ```
@@ -90,7 +90,7 @@ Because the model is flat JSON, any LLM can generate valid Revelation models. Se
 
 ## Reference models
 
-This repository contains 55+ curated reference models in [`Reference/Models/`](Reference/Models/), covering sector models (Education, Retail, Manufacturing, Travel, Legal, Public Sector), diagram type examples (ArchiMate, BPMN-Lite, Sequence, ER, Flowchart), view demonstrations, a routing test suite, and tutorial models. Vendor and product names in the models are fictional. Community-contributed models live in [`models/`](models/).
+This repository contains 55+ curated reference models in [`reference/Models/`](reference/Models/), covering sector models (Education, Retail, Manufacturing, Travel, Legal, Public Sector), diagram type examples (ArchiMate, BPMN-Lite, Sequence, ER, Flowchart), view demonstrations, a routing test suite, and tutorial models. Vendor and product names in the models are fictional. Community-contributed models live in [`models/`](models/).
 
 ---
 
